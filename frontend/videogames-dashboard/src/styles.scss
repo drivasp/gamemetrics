@@ -92,9 +92,13 @@ html.theme-light {
 }
 
 html.theme-dark {
-  --auth-bg-primary: #16213e;
-  --auth-bg-secondary: #0f3460;
-  --auth-border-color: #2a2a3e;
+  // Ajustado tras revisar los archivos reales (auth-modal/profile/store-catalog):
+  // #0f0f0f es el fondo de página real, #16213e la superficie elevada
+  // (inputs/botones), #0f3460 el borde/hover -- no #2a2a3e como se supuso
+  // en la Fase 0 inicial (ese token todavía no se usaba en ningún archivo).
+  --auth-bg-primary: #0f0f0f;
+  --auth-bg-secondary: #16213e;
+  --auth-border-color: #0f3460;
   --auth-text-primary: #e0e0e0;
   --auth-text-secondary: #aaa;
 }
