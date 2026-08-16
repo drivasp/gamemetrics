@@ -1,4 +1,5 @@
 @use '@angular/material' as mat;
+@use 'primeicons/primeicons.css';
 
 html {
   @include mat.theme((
@@ -11,7 +12,18 @@ html {
   ));
 }
 
+// ── Tokens de marca GameMetrics — PILOTO theming (reportes + toggle global) ──
+//
+// Estos NO cambian entre temas: identidad de marca fija.
 :root {
+  --accent: #6366f1;      // índigo — marca principal (ya existía, se mantiene)
+  --brand-data: #06b6d4;  // cian — marca para gráficos/datos
+  --positive: #10b981;
+  --negative: #ef4444;
+  --warning: #f59e0b;
+
+  // Fallback dark (igual a .theme-dark) para el instante antes de que
+  // ThemeService aplique la clase real en <html>. Default oscuro.
   --bg-primary: #0f0f1a;
   --bg-secondary: #1a1a2e;
   --bg-tertiary: #22223a;
@@ -19,7 +31,26 @@ html {
   --text-primary: #e0e0e0;
   --text-secondary: #aaa;
   --text-muted: #888;
-  --accent: #6366f1;
+}
+
+html.theme-dark {
+  --bg-primary: #0f0f1a;
+  --bg-secondary: #1a1a2e;
+  --bg-tertiary: #22223a;
+  --border-color: #2a2a3e;
+  --text-primary: #e0e0e0;
+  --text-secondary: #aaa;
+  --text-muted: #888;
+}
+
+html.theme-light {
+  --bg-primary: #f7f8fc;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #eef0f7;
+  --border-color: #dde1ea;
+  --text-primary: #1a1a2e;
+  --text-secondary: #555;
+  --text-muted: #777;
 }
 
 * {
@@ -104,6 +135,29 @@ body {
 
     &:hover { color: #fff; background: rgba(255,255,255,0.06); }
     &.active { color: #fff; background: rgba(103,193,245,0.15); }
+  }
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+
+  .pi { font-size: 1rem; }
+
+  &:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(99, 102, 241, 0.1);
   }
 }
 

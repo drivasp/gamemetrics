@@ -10,6 +10,7 @@ import { SocialService } from '../../services/social.service';
 import { LocaleService, CountryLocale, UserLocale } from '../../services/locale.service';
 import { MatIconModule } from '@angular/material/icon';
 import { ModalService } from '../../services/modal.service';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-navbar',
@@ -27,6 +28,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
   private modal = inject(ModalService);
   private router = inject(Router);
   private cdr = inject(ChangeDetectorRef);
+  readonly themeSvc = inject(ThemeService);
 
   user: User | null = null;
   dropdownOpen = false;

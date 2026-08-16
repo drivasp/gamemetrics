@@ -54,6 +54,15 @@
 
     <div class="navbar-auth">
 
+      <button
+        type="button"
+        class="theme-toggle"
+        (click)="themeSvc.toggle()"
+        [attr.aria-label]="themeSvc.theme() === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"
+        [title]="themeSvc.theme() === 'dark' ? 'Tema claro' : 'Tema oscuro'">
+        <i class="pi" [class.pi-sun]="themeSvc.theme() === 'dark'" [class.pi-moon]="themeSvc.theme() === 'light'"></i>
+      </button>
+
       <div *ngIf="user && isStoreArea" class="region-menu">
         <button
           type="button"

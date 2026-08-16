@@ -1,14 +1,26 @@
-<div class="viewer-page" *ngIf="true">
+<div class="viewer-page">
   <div class="no-print toolbar-top">
     <a routerLink="/reports" class="back">
-      <mat-icon>arrow_back</mat-icon> Centro de Reportes
+      <i class="pi pi-arrow-left"></i> Centro de Reportes
     </a>
   </div>
 
-  <div class="state" *ngIf="loading">Generando informe…</div>
-  <div class="state err" *ngIf="!loading && error">{{ error }}</div>
+  <!-- Loading: skeleton, no texto plano -->
+  <div class="report-sheet skeleton-sheet" *ngIf="loading">
+    <div class="skeleton-header">
+      <p-skeleton width="10rem" height="0.9rem" styleClass="mb-2" />
+      <p-skeleton width="60%" height="1.6rem" styleClass="mb-2" />
+      <p-skeleton width="40%" height="0.9rem" />
+    </div>
+    <div class="skeleton-kpis">
+      <p-skeleton width="100%" height="4.5rem" *ngFor="let _ of [1, 2, 3, 4]" />
+    </div>
+    <p-skeleton width="100%" height="18rem" styleClass="mb-3" />
+  </div>
 
-  <article class="report-sheet" *ngIf="!loading && payload as p">
+  <p-message *ngIf="!loading && error" severity="error" [text]="error" styleClass="w-full" />
+
+  <article class="report-sheet" *ngIf="!loading && !error && payload as p">
     <header class="sheet-header">
       <div class="left">
         <p class="corp">GAME METRICS S.A.</p>
@@ -34,59 +46,49 @@
       <div class="filters" *ngIf="code === 'GM-S01' || code === 'GM-S03'">
         <label>
           Estado
-          <select [(ngModel)]="statusFilter" (ngModelChange)="reload()">
-            <ng-container *ngIf="code === 'GM-S01'">
-              <option value="pending">pending</option>
-              <option value="approved">approved</option>
-              <option value="rejected">rejected</option>
-            </ng-container>
-            <ng-container *ngIf="code === 'GM-S03'">
-              <option value="open">open</option>
-              <option value="closed">closed</option>
-            </ng-container>
-          </select>
+          <p-select
+            [options]="code === 'GM-S01' ? statusOptionsS01 : statusOptionsS03"
+            [(ngModel)]="statusFilter"
+            (ngModelChange)="reload()"
+          />
         </label>
       </div>
 
       <div class="filters" *ngIf="partnerFilterCodes.has(code)">
         <label>
           Estudio
-          <select [(ngModel)]="partnerId" (ngModelChange)="reload()">
-            <option value="">Selecciona un estudio…</option>
-            <option *ngFor="let partner of p.partners" [value]="partner.partner_id">
-              {{ partner.company_name }}
-            </option>
-          </select>
+          <p-select
+            [options]="p.partners"
+            optionLabel="company_name"
+            optionValue="partner_id"
+            placeholder="Selecciona un estudio…"
+            [(ngModel)]="partnerId"
+            (ngModelChange)="reload()"
+          />
         </label>
       </div>
 
       <div class="filters" *ngIf="weekFilterCodes.has(code)">
         <label>
           Semana ETL
-          <select [(ngModel)]="week" (ngModelChange)="reload()">
-            <option *ngFor="let w of weeks" [ngValue]="w">Semana {{ w }}</option>
-          </select>
+          <p-select [options]="weeks" [(ngModel)]="week" (ngModelChange)="reload()" />
         </label>
       </div>
 
       <div class="filters" *ngIf="dateRangeFilterCodes.has(code)">
         <label>
           Desde
-          <input type="date" [(ngModel)]="dateFrom" (ngModelChange)="reload()" />
+          <input type="date" class="date-input" [(ngModel)]="dateFrom" (ngModelChange)="reload()" />
         </label>
         <label>
           Hasta
-          <input type="date" [(ngModel)]="dateTo" (ngModelChange)="reload()" />
+          <input type="date" class="date-input" [(ngModel)]="dateTo" (ngModelChange)="reload()" />
         </label>
       </div>
 
       <div class="actions">
-        <button type="button" class="btn ghost" (click)="exportCsv()" [disabled]="csvBusy">
-          <mat-icon>download</mat-icon> Exportar CSV
-        </button>
-        <button type="button" class="btn primary" (click)="exportPdf()">
-          <mat-icon>picture_as_pdf</mat-icon> Exportar PDF
-        </button>
+        <p-button label="Exportar CSV" icon="pi pi-download" severity="secondary" [outlined]="true" [loading]="csvBusy" (onClick)="exportCsv()" />
+        <p-button label="Exportar PDF" icon="pi pi-file-pdf" (onClick)="exportPdf()" />
       </div>
     </div>
 
@@ -97,38 +99,56 @@
       </div>
     </section>
 
+    <section class="chart-section no-print" *ngIf="chart">
+      <p-chart [type]="chart.type" [data]="chart.data" [options]="chart.options" styleClass="report-chart" />
+    </section>
+
     <div class="table-wrap" *ngIf="p.rows.length; else empty">
-      <table class="data-table">
-        <thead>
+      <p-table
+        #dt
+        [value]="p.rows"
+        [columns]="p.meta.columns"
+        [paginator]="p.rows.length > 15"
+        [rows]="15"
+        [rowsPerPageOptions]="[15, 30, 50]"
+        [globalFilterFields]="columnKeys"
+        styleClass="p-datatable-sm gm-table"
+      >
+        <ng-template pTemplate="caption">
+          <div class="table-caption no-print">
+            <p-iconfield>
+              <p-inputicon styleClass="pi pi-search" />
+              <input pInputText type="text" placeholder="Buscar en la tabla…" (input)="onGlobalFilter(dt, $event)" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template pTemplate="header" let-columns>
           <tr>
-            <th *ngFor="let col of p.meta.columns"
-                [class.num]="col.align === 'right'">{{ col.label }}</th>
+            <th *ngFor="let col of columns" [pSortableColumn]="col.key" [class.num]="col.align === 'right'">
+              {{ col.label }}
+              <p-sortIcon [field]="col.key" />
+            </th>
           </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let row of p.rows">
-            <td *ngFor="let col of p.meta.columns"
-                [class.num]="col.align === 'right'"
-                [class.money]="isMoneyKey(col.key) || (col.key === 'value' && row['unit'] === 'USD')">
+        </ng-template>
+        <ng-template pTemplate="body" let-row let-columns="columns">
+          <tr>
+            <td *ngFor="let col of columns" [class.num]="col.align === 'right'">
               <ng-container [ngSwitch]="cellKind(col.key, row)">
-                <ng-container *ngSwitchCase="'money'">
+                <span *ngSwitchCase="'money'" class="money">
                   {{ cellValue(row, col.key) | currency:'USD':'symbol':'1.2-2' }}
-                </ng-container>
-                <span *ngSwitchCase="'pill'" class="pill" [attr.data-v]="cellValue(row, col.key)">
-                  {{ cellValue(row, col.key) }}
                 </span>
-                <ng-container *ngSwitchDefault>
-                  {{ cellValue(row, col.key) }}
-                </ng-container>
+                <p-tag *ngSwitchCase="'pill'" [value]="asString(cellValue(row, col.key))" [severity]="tagSeverity(cellValue(row, col.key))" />
+                <ng-container *ngSwitchDefault>{{ cellValue(row, col.key) }}</ng-container>
               </ng-container>
             </td>
           </tr>
-        </tbody>
-      </table>
+        </ng-template>
+      </p-table>
     </div>
 
     <ng-template #empty>
       <div class="empty">
+        <i class="pi pi-inbox"></i>
         <p>No hay registros para los filtros seleccionados.</p>
         <p class="hint" *ngIf="partnerFilterCodes.has(code) && !partnerId">Selecciona un estudio para cargar el informe.</p>
       </div>
