@@ -59,9 +59,16 @@ html.theme-light {
   box-sizing: border-box;
 }
 
+// Fijo (NO usa los tokens de tema): el resto de la app (Dashboard, Empresa,
+// Dimensiones, Tienda...) está diseñado a mano para un fondo oscuro fijo y
+// no fue rediseñado en este piloto. Si body leyera --bg-primary, cambiaría
+// de blanco/oscuro con el toggle y esas páginas quedarían con su propio
+// texto/tarjetas oscuros ilegibles sobre un fondo claro que no esperan.
+// Los componentes de reportes SÍ leen var(--bg-primary) directamente en su
+// propio contenedor raíz (.reports-page / .viewer-page) y por eso sí cambian.
 body {
-  background: var(--bg-primary);
-  color: var(--text-primary);
+  background: #0f0f1a;
+  color: #e0e0e0;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   min-height: 100vh;
 }
@@ -145,9 +152,13 @@ body {
   width: 34px;
   height: 34px;
   background: transparent;
-  border: 1px solid var(--border-color);
+  // Fijo, como el resto del navbar (siempre oscuro): #2a2a3e/#aaa son los
+  // valores del tema oscuro para --border-color/--text-secondary -- si
+  // leyera el token, en tema claro quedaría un gris casi ilegible sobre
+  // la barra que sigue oscura.
+  border: 1px solid #2a2a3e;
   border-radius: 50%;
-  color: var(--text-secondary);
+  color: #aaa;
   cursor: pointer;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
   flex-shrink: 0;
@@ -155,8 +166,8 @@ body {
   .pi { font-size: 1rem; }
 
   &:hover {
-    color: var(--accent);
-    border-color: var(--accent);
+    color: #6366f1;
+    border-color: #6366f1;
     background: rgba(99, 102, 241, 0.1);
   }
 }
@@ -451,7 +462,11 @@ body {
 .navbar-brand {
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--text-primary);
+  // Fijo: el navbar en sí es siempre oscuro (.navbar { background: #08080f }
+  // más arriba, sin variables), en ambos temas -- no está en el alcance del
+  // piloto. Si esto leyera --text-primary, el "S.A." quedaría casi invisible
+  // (texto casi negro del tema claro) sobre la barra que sigue oscura.
+  color: #e0e0e0;
   letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
@@ -595,17 +610,19 @@ body {
 
 .dropdown-divider { border: none; border-top: 1px solid #2a2a3e; margin: 4px 0; }
 
-// Angular Material dark overrides
+// Angular Material dark overrides -- fijos a propósito (no leen los tokens
+// de tema): Empresa/Dimensiones y otras pantallas siguen usando Material
+// sobre fondo oscuro fijo, fuera del alcance de este piloto.
 .mat-mdc-form-field {
-  --mdc-outlined-text-field-outline-color: var(--border-color);
-  --mdc-outlined-text-field-focus-outline-color: var(--accent);
-  --mdc-outlined-text-field-label-text-color: var(--text-muted);
-  --mdc-outlined-text-field-input-text-color: var(--text-primary);
+  --mdc-outlined-text-field-outline-color: #2a2a3e;
+  --mdc-outlined-text-field-focus-outline-color: #6366f1;
+  --mdc-outlined-text-field-label-text-color: #888;
+  --mdc-outlined-text-field-input-text-color: #e0e0e0;
 }
 
 .mat-mdc-paginator {
   background: transparent !important;
-  color: var(--text-secondary) !important;
+  color: #aaa !important;
 }
 
 .back, .btn-link.back-style {
