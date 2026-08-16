@@ -17,6 +17,7 @@ html {
 // Estos NO cambian entre temas: identidad de marca fija.
 :root {
   --accent: #6366f1;      // índigo — marca principal (ya existía, se mantiene)
+  --accent-secondary: #a78bfa; // lila claro — segundo stop de los gradientes de marca (Dashboard/Empresa/Dimensiones)
   --brand-data: #06b6d4;  // cian — marca para gráficos/datos
   --positive: #10b981;
   --negative: #ef4444;
@@ -51,6 +52,59 @@ html.theme-light {
   --text-primary: #1a1a2e;
   --text-secondary: #555;
   --text-muted: #777;
+}
+
+// ── Familia "Steam" — tienda, carrito, checkout, biblioteca, wallet, gifts,
+// social (amigos/familia), partner, soporte, logros. Acentos de marca fijos
+// (azul/verde Steam), fondos/texto por tema con la misma convención que la
+// familia base de arriba.
+:root {
+  --steam-accent: #66c0f4;
+  --steam-price: #beee11;
+  --steam-negative: #ff6b6b;
+}
+
+html.theme-dark {
+  --steam-bg-primary: #171a21;
+  --steam-bg-secondary: #1b2838;
+  --steam-bg-tertiary: #2a475e;
+  --steam-border-color: #2a475e;
+  --steam-text-primary: #ffffff;
+  --steam-text-secondary: #c7d5e0;
+  --steam-text-muted: #8f98a0;
+}
+
+html.theme-light {
+  --steam-bg-primary: #f7f8fc;
+  --steam-bg-secondary: #ffffff;
+  --steam-bg-tertiary: #eef0f7;
+  --steam-border-color: #d7dee7;
+  --steam-text-primary: #16202b;
+  --steam-text-secondary: #3d4f5f;
+  --steam-text-muted: #6b7684;
+}
+
+// ── Familia "Auth/Carmesí" — modal de login/registro, perfil, catálogo de
+// tienda. Acento carmesí fijo; fondo marino propio (distinto del gris admin
+// y del azul Steam).
+:root {
+  --auth-accent: #e94560;
+}
+
+html.theme-dark {
+  --auth-bg-primary: #16213e;
+  --auth-bg-secondary: #0f3460;
+  --auth-border-color: #2a2a3e;
+  --auth-text-primary: #e0e0e0;
+  --auth-text-secondary: #aaa;
+}
+
+html.theme-light {
+  --auth-bg-primary: #f7f8fc;
+  --auth-bg-secondary: #ffffff;
+  --auth-border-color: #dde1ea;
+  --auth-text-primary: #1a1a2e;
+  --auth-text-secondary: #555;
 }
 
 * {

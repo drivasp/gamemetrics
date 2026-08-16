@@ -70,14 +70,15 @@ import { AuthService } from '../../services/auth.service';
     </div>
   `,
   styles: [`
-    .page { max-width: 900px; margin: 0 auto; padding: 24px; color: #c7d5e0; }
-    header a { color: #66c0f4; text-decoration: none; }
-    h1 { display: flex; align-items: center; gap: 8px; color: #fff; }
-    .sub, .hint, small { color: #8f98a0; font-size: 0.85rem; }
-    .card { background: #1b2838; border-radius: 4px; padding: 16px; margin: 16px 0; }
-    .row { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid #2a475e; flex-wrap: wrap; }
-    input { background: #0e1621; border: 1px solid #2a475e; color: #fff; padding: 6px 8px; border-radius: 3px; }
-    button { background: #66c0f4; border: none; padding: 6px 12px; border-radius: 3px; font-weight: 700; cursor: pointer; }
+    :host { display: block; width: 100%; background: var(--steam-bg-primary); min-height: 100vh; }
+    .page { max-width: 900px; margin: 0 auto; padding: 24px; color: var(--steam-text-secondary); }
+    header a { color: var(--steam-accent); text-decoration: none; }
+    h1 { display: flex; align-items: center; gap: 8px; color: var(--steam-text-primary); }
+    .sub, .hint, small { color: var(--steam-text-muted); font-size: 0.85rem; }
+    .card { background: var(--steam-bg-secondary); border-radius: 4px; padding: 16px; margin: 16px 0; }
+    .row { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--steam-border-color); flex-wrap: wrap; }
+    input { background: var(--steam-bg-primary); border: 1px solid var(--steam-border-color); color: var(--steam-text-primary); padding: 6px 8px; border-radius: 3px; }
+    button { background: var(--steam-accent); border: none; padding: 6px 12px; border-radius: 3px; font-weight: 700; cursor: pointer; }
     button:disabled { opacity: 0.5; }
     .err { color: #ff9b9b; } .ok { color: #a4d007; } .empty { color: #6b7785; }
   `],

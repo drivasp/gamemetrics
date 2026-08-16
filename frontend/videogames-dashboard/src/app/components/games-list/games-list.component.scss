@@ -1,11 +1,12 @@
 :host {
   display: block;
   padding: 1.5rem;
+  background: var(--bg-primary);
 }
 
 .games-container {
   h2 {
-    color: #e0e0e0;
+    color: var(--text-primary);
     margin: 0 0 1.5rem;
   }
 }
@@ -18,9 +19,9 @@
 
 .table-wrapper {
   overflow-x: auto;
-  background: #1a1a2e;
+  background: var(--bg-secondary);
   border-radius: 12px;
-  border: 1px solid #2a2a3e;
+  border: 1px solid var(--border-color);
 }
 
 .games-table {
@@ -28,23 +29,23 @@
   background: transparent;
 
   th {
-    color: #888 !important;
+    color: var(--text-muted) !important;
     font-size: 0.8rem;
     text-transform: uppercase;
-    background: #1a1a2e;
+    background: var(--bg-secondary);
   }
 
   td {
-    color: #ccc;
-    border-bottom-color: #2a2a3e;
+    color: var(--text-secondary);
+    border-bottom-color: var(--border-color);
   }
 
   tr:hover td {
-    background: #22223a;
+    background: var(--bg-tertiary);
   }
 }
 
 mat-paginator {
   background: transparent;
-  color: #ccc;
+  color: var(--text-secondary);
 }
