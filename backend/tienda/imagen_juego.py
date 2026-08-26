@@ -1,11 +1,23 @@
-"""Resolución de portadas: RAWG (gratis con API key) + placeholder SVG local."""
+"""Resolución de portadas: SteamGridDB (principal) + RAWG (respaldo, si algún
+día vuelve a estar disponible) + placeholder SVG local."""
 from __future__ import annotations
 
 import urllib.parse
 
-from tienda.cliente_rawg import get_cover_url
+from tienda.cliente_rawg import get_cover_url as _get_cover_url_rawg
+from tienda.cliente_steamgriddb import get_cover_url as _get_cover_url_sgdb
 
 _cover_cache: dict[str, str] = {}
+
+
+async def get_cover_url(slug: str, name: str = "") -> str | None:
+    """SteamGridDB primero (fuente activa); RAWG como respaldo secundario --
+    ambos tienen su propio circuit breaker, así que probar los dos cuando el
+    primero falla no añade latencia perceptible (timeout corto + cooldown)."""
+    url = await _get_cover_url_sgdb(slug, name)
+    if url:
+        return url
+    return await _get_cover_url_rawg(slug, name)
 
 
 def placeholder_image(name: str, slug: str = "") -> str:
