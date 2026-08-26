@@ -43,9 +43,10 @@
           type="button"
           class="mega-menu-trigger"
           (click)="toggleMegaMenu($event)"
-          [attr.aria-expanded]="megaMenuOpen">
+          [attr.aria-expanded]="megaMenuOpen"
+          [attr.aria-label]="'NAVBAR.BROWSE_TRIGGER' | translate"
+          [attr.title]="'NAVBAR.BROWSE_TRIGGER' | translate">
           <mat-icon class="gm-icon-sm">apps</mat-icon>
-          {{ 'NAVBAR.BROWSE_TRIGGER' | translate }}
           <mat-icon class="gm-icon-sm chevron-icon" [class.open]="megaMenuOpen">expand_more</mat-icon>
         </button>
 
@@ -91,15 +92,17 @@
         </div>
       </div>
 
-      <a routerLink="/store" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'NAVBAR.STORE_TAB' | translate }}</a>
+      <div class="tabs-scroll">
+        <a routerLink="/store" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'NAVBAR.STORE_TAB' | translate }}</a>
 
-      <a *ngIf="user" routerLink="/my-library" routerLinkActive="active">{{ 'NAVBAR.LIBRARY_TAB' | translate }}</a>
+        <a *ngIf="user" routerLink="/my-library" routerLinkActive="active">{{ 'NAVBAR.LIBRARY_TAB' | translate }}</a>
 
-      <a *ngIf="user" routerLink="/my-friends" routerLinkActive="active">{{ 'NAVBAR.FRIENDS_TAB' | translate }}</a>
+        <a *ngIf="user" routerLink="/my-friends" routerLinkActive="active">{{ 'NAVBAR.FRIENDS_TAB' | translate }}</a>
 
-      <a routerLink="/store/catalog" routerLinkActive="active">{{ 'NAVBAR.CATALOG_TAB' | translate }}</a>
+        <a routerLink="/store/catalog" routerLinkActive="active">{{ 'NAVBAR.CATALOG_TAB' | translate }}</a>
 
-      <a *ngIf="user" routerLink="/profile" routerLinkActive="active">{{ 'NAVBAR.WISHLIST_TAB' | translate }}</a>
+        <a *ngIf="user" routerLink="/profile" routerLinkActive="active">{{ 'NAVBAR.WISHLIST_TAB' | translate }}</a>
+      </div>
 
     </div>
 
@@ -239,19 +242,23 @@
 
       <a *ngIf="user && isStoreArea" routerLink="/my-gifts" routerLinkActive="active" class="gifts-link"
 
-         [class.has-pending]="giftPending > 0">
+         [class.has-pending]="giftPending > 0"
+         [attr.title]="'NAVBAR.GIFTS' | translate"
+         [attr.aria-label]="'NAVBAR.GIFTS' | translate">
 
-        {{ 'NAVBAR.GIFTS' | translate }}
+        <mat-icon class="gm-icon-sm">card_giftcard</mat-icon>
 
         <span class="gift-badge" *ngIf="giftPending > 0">{{ giftPending }}</span>
 
       </a>
 
-      <a *ngIf="user" routerLink="/my-cart" routerLinkActive="active" class="cart-link steam-cart">
+      <a *ngIf="user" routerLink="/my-cart" routerLinkActive="active" class="cart-link steam-cart"
+         [attr.title]="'NAVBAR.CART' | translate"
+         [attr.aria-label]="'NAVBAR.CART' | translate">
 
         <mat-icon class="gm-icon-sm">shopping_cart</mat-icon>
 
-        {{ 'NAVBAR.CART' | translate }} <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+        <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
 
       </a>
 
