@@ -21,6 +21,7 @@ class UserDTO(BaseModel):
     bio: str | None = None
     country_code: str | None = None
     role: str = "player"
+    auth_provider: str = "email"
 
 
 class AuthResponseDTO(BaseModel):
@@ -43,3 +44,16 @@ class BootstrapAdminDTO(BaseModel):
 
 class SetRoleDTO(BaseModel):
     role: str = Field(min_length=4, max_length=20)
+
+
+class ForgotPasswordDTO(BaseModel):
+    email: str
+
+
+class ResetPasswordDTO(BaseModel):
+    token: str
+    new_password: str = Field(min_length=8)
+
+
+class MessageDTO(BaseModel):
+    message: str

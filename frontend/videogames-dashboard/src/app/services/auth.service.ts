@@ -10,12 +10,19 @@ export interface User {
   bio: string | null;
   country_code?: string | null;
   role?: 'player' | 'publisher' | 'admin' | string;
+  auth_provider?: 'email' | 'google' | 'discord' | string;
 }
 
 export interface AuthResponse {
   token: string;
   user: User;
 }
+
+export interface MessageResponse {
+  message: string;
+}
+
+export type OAuthProviderId = 'google' | 'discord';
 
 const TOKEN_KEY = 'gamemetrics_token';
 const USER_KEY = 'gamemetrics_user';
@@ -62,6 +69,37 @@ export class AuthService {
       email,
       password,
     }).pipe(tap(res => this._save(res)));
+  }
+
+  /** Hidrata la sesión desde un token ya emitido (ej. callback de OAuth). */
+  loginWithToken(token: string): Observable<User> {
+    return this.http.get<User>(`${this.base}/profile`, {
+      headers: new HttpHeaders({ Authorization: `Bearer ${token}` }),
+    }).pipe(tap(user => {
+      localStorage.setItem(TOKEN_KEY, token);
+      localStorage.setItem(USER_KEY, JSON.stringify(user));
+      this._currentUser$.next(user);
+    }));
+  }
+
+  forgotPassword(email: string): Observable<MessageResponse> {
+    return this.http.post<MessageResponse>(`${this.base}/password/forgot`, { email });
+  }
+
+  resetPassword(token: string, newPassword: string): Observable<MessageResponse> {
+    return this.http.post<MessageResponse>(`${this.base}/password/reset`, {
+      token,
+      new_password: newPassword,
+    });
+  }
+
+  oauthProviderStatus(): Observable<Record<OAuthProviderId, boolean>> {
+    return this.http.get<Record<OAuthProviderId, boolean>>(`${this.base}/oauth/providers`);
+  }
+
+  /** Navegación de página completa: el backend redirige al proveedor. */
+  oauthLoginUrl(provider: OAuthProviderId): string {
+    return `${this.base}/oauth/${provider}/login`;
   }
 
   logout(): void {

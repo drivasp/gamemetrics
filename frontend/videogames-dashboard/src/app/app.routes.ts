@@ -6,6 +6,8 @@ import { StoreHomeComponent } from './components/store/store-home/store-home.com
 import { StoreCatalogComponent } from './components/store/store-catalog/store-catalog.component';
 import { StoreGameDetailComponent } from './components/store/store-game-detail/store-game-detail.component';
 import { ProfileComponent } from './components/auth/profile/profile.component';
+import { ResetPasswordComponent } from './components/auth/reset-password/reset-password.component';
+import { OAuthCallbackComponent } from './components/auth/oauth-callback/oauth-callback.component';
 import { CartComponent } from './components/cart/cart.component';
 import { LibraryComponent } from './components/library/library.component';
 import { PaymentComponent } from './components/payment/payment.component';
@@ -47,4 +49,6 @@ export const routes: Routes = [
   { path: 'my-family', component: FamilyComponent, canActivate: [authGuard] },
   { path: 'admin', component: AdminComponent, canActivate: [authGuard, adminGuard] },
   { path: 'profile', component: ProfileComponent, canActivate: [authGuard] },
+  { path: 'reset-password', component: ResetPasswordComponent },
+  { path: 'oauth-callback', component: OAuthCallbackComponent },
 ];

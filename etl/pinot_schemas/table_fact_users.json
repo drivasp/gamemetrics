@@ -9,7 +9,7 @@
   },
   "tableIndexConfig": {
     "loadMode": "MMAP",
-    "invertedIndexColumns": ["email", "deleted"],
+    "invertedIndexColumns": ["email", "deleted", "reset_token"],
     "streamConfigs": {
       "streamType": "kafka",
       "stream.kafka.consumer.type": "lowlevel",

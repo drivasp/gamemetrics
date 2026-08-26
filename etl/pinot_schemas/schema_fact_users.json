@@ -7,7 +7,13 @@
     {"name": "display_name",  "dataType": "STRING"},
     {"name": "bio",           "dataType": "STRING"},
     {"name": "avatar",        "dataType": "STRING"},
+    {"name": "auth_provider", "dataType": "STRING"},
+    {"name": "provider_id",   "dataType": "STRING"},
+    {"name": "reset_token",   "dataType": "STRING"},
     {"name": "deleted",       "dataType": "BOOLEAN"}
+  ],
+  "metricFieldSpecs": [
+    {"name": "reset_token_expiry", "dataType": "LONG"}
   ],
   "dateTimeFieldSpecs": [
     {
