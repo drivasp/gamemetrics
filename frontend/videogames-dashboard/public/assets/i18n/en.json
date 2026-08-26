@@ -1,0 +1,181 @@
+{
+  "NAVBAR": {
+    "DASHBOARD": "Dashboard",
+    "EMPRESA": "Company",
+    "DIMENSIONES": "Dimensions",
+    "REPORTES": "Reports",
+    "TIENDA": "Store",
+    "BACK_TO_DASHBOARD": "Back to Dashboard",
+    "STORE_TAB": "STORE",
+    "LIBRARY_TAB": "LIBRARY",
+    "FRIENDS_TAB": "FRIENDS",
+    "CATALOG_TAB": "CATALOG",
+    "WISHLIST_TAB": "WISHLIST",
+    "BROWSE_TRIGGER": "Browse",
+    "ABOUT_TRIGGER": "About",
+    "REGION_LABEL": "Country of residence",
+    "REGION_TAX_INFO": "Pricing and tax information",
+    "REGION_LOCKED_MSG": "This was set when you created your account (like on Steam) and can't be changed from the store, to prevent tax evasion.",
+    "MARKETPLACE_TITLE": "Marketplace",
+    "GIFTS": "Gifts",
+    "CART": "Cart",
+    "LOGIN_BTN": "Sign in",
+    "NOTIFICATIONS": "Notifications",
+    "MARK_ALL_READ": "Mark all read",
+    "NO_NOTIFICATIONS": "No notifications",
+    "MENU": {
+      "PROFILE": "My profile",
+      "LIBRARY": "My library",
+      "FRIENDS": "Friends",
+      "SUPPORT": "Support",
+      "FAMILY": "Family",
+      "PUBLISHER": "Publisher",
+      "ADMIN": "Admin",
+      "LOGOUT": "Sign out"
+    },
+    "LANGUAGE": {
+      "LABEL": "Language",
+      "ES": "Español",
+      "EN": "English"
+    }
+  },
+  "MEGAMENU": {
+    "PLAY": "PLAY",
+    "STORE": "Store",
+    "CATALOG": "Catalog",
+    "NEW_RELEASES": "New releases",
+    "FREE": "Free",
+    "FOR_DEVELOPERS": "FOR DEVELOPERS",
+    "PUBLISHER_PORTAL": "Publisher Portal",
+    "PUBLISH_GAME": "Publish your game",
+    "ANALYTICS": "Analytics / Reports",
+    "DISCOVER": "DISCOVER",
+    "LIBRARY": "Library",
+    "WISHLIST": "Wishlist"
+  },
+  "ABOUT_MENU": {
+    "COMPANY": "Company",
+    "HOW_IT_WORKS": "How it works",
+    "CONTACT": "Contact"
+  },
+  "STORE": {
+    "LOADING": "Loading GameMetrics Store...",
+    "PREV": "Previous",
+    "NEXT": "Next",
+    "NEW_RELEASES": "New releases",
+    "SEE_ALL": "See all",
+    "MOST_POPULAR": "Most popular",
+    "FREE_TO_PLAY": "Free to play",
+    "EXPLORE_CATALOG": "Explore full catalog",
+    "FREE": "FREE",
+    "GAME_FALLBACK": "Video game"
+  },
+  "AUTH": {
+    "TABS": {
+      "LOGIN": "Sign In",
+      "REGISTER": "Sign Up"
+    },
+    "BRAND": {
+      "TAGLINE": "Your library, your friends, and the best deals in one place.",
+      "FEATURE_LIBRARY": "Cloud library",
+      "FEATURE_OFFERS": "Exclusive deals",
+      "FEATURE_COMMUNITY": "Active community"
+    },
+    "FIELDS": {
+      "EMAIL": "Email",
+      "PASSWORD": "Password",
+      "CONFIRM_PASSWORD": "Confirm password",
+      "DISPLAY_NAME": "Username",
+      "COUNTRY": "Country of residence",
+      "COUNTRY_PLACEHOLDER": "Select your country",
+      "COUNTRY_SEARCH": "Search country...",
+      "COUNTRY_NO_RESULTS": "No results"
+    },
+    "ACTIONS": {
+      "SHOW_PASSWORD": "Show password",
+      "HIDE_PASSWORD": "Hide password",
+      "FORGOT_PASSWORD": "Forgot your password?",
+      "LOGIN_SUBMIT": "Sign In",
+      "REGISTER_SUBMIT": "Create account",
+      "SEND_INSTRUCTIONS": "Send instructions",
+      "BACK_TO_LOGIN": "Back to sign in",
+      "CONTINUE_GOOGLE": "Continue with Google",
+      "CONTINUE_DISCORD": "Continue with Discord",
+      "OR_CONTINUE_WITH": "or continue with",
+      "CLOSE": "Close"
+    },
+    "OAUTH": {
+      "NOT_CONFIGURED": "Available once credentials are configured"
+    },
+    "PASSWORD_STRENGTH": {
+      "RULE_LENGTH": "At least 8 characters",
+      "RULE_UPPER": "One uppercase letter",
+      "RULE_NUMBER": "One number",
+      "RULE_SYMBOL": "One symbol (!@#$%...)"
+    },
+    "FORGOT": {
+      "TITLE": "Reset password",
+      "HINT": "Enter your email and, if it has an associated account, we'll send you instructions to reset your password.",
+      "SENT_TITLE": "Check your email"
+    },
+    "ERRORS": {
+      "FILL_ALL_FIELDS": "Fill in all fields",
+      "FILL_ALL_FIELDS_REGISTER": "Fill in all fields, including your country of residence",
+      "WEAK_PASSWORD": "Use a stronger password (minimum 8 characters)",
+      "PASSWORD_MISMATCH": "Passwords don't match",
+      "LOGIN_FAILED": "Incorrect email or password",
+      "REGISTER_FAILED": "Error creating account",
+      "FORGOT_FAILED": "Couldn't process the request",
+      "EMPTY_EMAIL": "Enter your email",
+      "SERVICE_UNAVAILABLE": "Service temporarily unavailable. Please try again.",
+      "NO_CONNECTION": "Couldn't connect to the server. Check your connection."
+    }
+  },
+  "ABOUT_PAGE": {
+    "TITLE": "About GameMetrics",
+    "SUBTITLE": "Game analytics and storefront for Latin America",
+    "MISSION_TITLE": "Our mission",
+    "MISSION_BODY": "Give LATAM studios and players a platform of their own: a modern game store backed by real business analytics, without relying on foreign infrastructure.",
+    "VISION_TITLE": "Our vision",
+    "VISION_BODY": "To be the go-to platform for publishing, selling, and analyzing games in the region, with fair pricing and taxes for every country.",
+    "WHAT_TITLE": "What is GameMetrics?",
+    "WHAT_BODY": "GameMetrics is both a Steam-style game store and a business intelligence platform for publishers: catalog, library, wallet, resale marketplace, financial reports, and role-based access control, all in one place.",
+    "STACK_TITLE": "Tech stack",
+    "STACK_BODY": "Angular on the frontend, FastAPI (Python) on the backend, real-time events with Kafka, and OLAP analytics with Apache Pinot — built to process high volumes of sales and user-behavior data.",
+    "VALUES_TITLE": "What matters to us",
+    "VALUE_TRANSPARENCY": "Transparency in fees and financial reporting",
+    "VALUE_REGION": "Correct pricing and taxes for every LATAM country",
+    "VALUE_DEVELOPERS": "Real tools for independent publishers"
+  },
+  "HOW_IT_WORKS_PAGE": {
+    "TITLE": "How GameMetrics works",
+    "SUBTITLE": "From account to catalog, in four steps",
+    "STEP1_TITLE": "1. Create your account",
+    "STEP1_BODY": "Sign up with your email or with Google/Discord. Your country of residence sets your currency and taxes, just like on Steam.",
+    "STEP2_TITLE": "2. Browse and buy",
+    "STEP2_BODY": "Browse the catalog, build your cart, and pay with your GameMetrics wallet. Every purchase lands in your library instantly.",
+    "STEP3_TITLE": "3. Play and manage your account",
+    "STEP3_BODY": "Download from your library, manage friends, family, and gifts, and track your notifications from the same panel.",
+    "STEP4_TITLE": "4. Publish and analyze (developers)",
+    "STEP4_BODY": "If you're a publisher, use the Publisher Portal to upload your game and the Reports module to track sales, revenue share, and KPIs in real time.",
+    "FOR_PLAYERS_TITLE": "For players",
+    "FOR_PLAYERS_BODY": "Cloud library, wallet, resale marketplace, gifts, and a friends community.",
+    "FOR_DEVS_TITLE": "For developers",
+    "FOR_DEVS_BODY": "Game publishing, configurable revenue share, financial analytics, and role-based access control."
+  },
+  "CONTACT_PAGE": {
+    "TITLE": "Contact",
+    "SUBTITLE": "Have a question, suggestion, or issue? Write to us.",
+    "FIELD_NAME": "Name",
+    "FIELD_EMAIL": "Email",
+    "FIELD_MESSAGE": "Message",
+    "SUBMIT": "Send message",
+    "SENDING": "Sending...",
+    "SUCCESS_TITLE": "Message sent!",
+    "SUCCESS_BODY": "Thanks for writing to us. We'll get back to you shortly.",
+    "SEND_ANOTHER": "Send another message",
+    "ERROR_REQUIRED": "Fill in all fields",
+    "ERROR_EMAIL": "Enter a valid email",
+    "ERROR_SUBMIT": "Couldn't send your message. Please try again."
+  }
+}

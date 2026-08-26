@@ -14,15 +14,15 @@
 
     <div class="navbar-links" *ngIf="!isStoreArea && isAdmin">
 
-      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'NAVBAR.DASHBOARD' | translate }}</a>
 
-      <a routerLink="/empresa" routerLinkActive="active">Empresa</a>
+      <a routerLink="/empresa" routerLinkActive="active">{{ 'NAVBAR.EMPRESA' | translate }}</a>
 
-      <a routerLink="/dimensiones" routerLinkActive="active">Dimensiones</a>
+      <a routerLink="/dimensiones" routerLinkActive="active">{{ 'NAVBAR.DIMENSIONES' | translate }}</a>
 
-      <a routerLink="/reports" routerLinkActive="active">Reportes</a>
+      <a routerLink="/reports" routerLinkActive="active">{{ 'NAVBAR.REPORTES' | translate }}</a>
 
-      <a routerLink="/store" routerLinkActive="active" class="store-link">Tienda</a>
+      <a routerLink="/store" routerLinkActive="active" class="store-link">{{ 'NAVBAR.TIENDA' | translate }}</a>
 
     </div>
 
@@ -34,19 +34,72 @@
 
         <mat-icon class="gm-icon-sm">arrow_back</mat-icon>
 
-        Volver al Dashboard
+        {{ 'NAVBAR.BACK_TO_DASHBOARD' | translate }}
 
       </a>
 
-      <a routerLink="/store" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">TIENDA</a>
+      <div class="mega-menu">
+        <button
+          type="button"
+          class="mega-menu-trigger"
+          (click)="toggleMegaMenu($event)"
+          [attr.aria-expanded]="megaMenuOpen">
+          <mat-icon class="gm-icon-sm">apps</mat-icon>
+          {{ 'NAVBAR.BROWSE_TRIGGER' | translate }}
+          <mat-icon class="gm-icon-sm chevron-icon" [class.open]="megaMenuOpen">expand_more</mat-icon>
+        </button>
 
-      <a *ngIf="user" routerLink="/my-library" routerLinkActive="active">BIBLIOTECA</a>
+        <div class="mega-menu-panel" *ngIf="megaMenuOpen" (click)="$event.stopPropagation()">
+          <div class="mega-col">
+            <h4>{{ 'MEGAMENU.PLAY' | translate }}</h4>
+            <a routerLink="/store" (click)="closeMegaMenu()">
+              <mat-icon class="gm-icon-sm">storefront</mat-icon>{{ 'MEGAMENU.STORE' | translate }}
+            </a>
+            <a routerLink="/store/catalog" (click)="closeMegaMenu()">
+              <mat-icon class="gm-icon-sm">grid_view</mat-icon>{{ 'MEGAMENU.CATALOG' | translate }}
+            </a>
+            <a routerLink="/store" fragment="new-releases" (click)="closeMegaMenu()">
+              <mat-icon class="gm-icon-sm">new_releases</mat-icon>{{ 'MEGAMENU.NEW_RELEASES' | translate }}
+            </a>
+            <a routerLink="/store/catalog" [queryParams]="{ price_filter: 'free' }" (click)="closeMegaMenu()">
+              <mat-icon class="gm-icon-sm">redeem</mat-icon>{{ 'MEGAMENU.FREE' | translate }}
+            </a>
+          </div>
 
-      <a *ngIf="user" routerLink="/my-friends" routerLinkActive="active">AMIGOS</a>
+          <div class="mega-col" *ngIf="user && canSeeDevTools">
+            <h4>{{ 'MEGAMENU.FOR_DEVELOPERS' | translate }}</h4>
+            <a routerLink="/my-partner" (click)="closeMegaMenu()">
+              <mat-icon class="gm-icon-sm">business</mat-icon>{{ 'MEGAMENU.PUBLISHER_PORTAL' | translate }}
+            </a>
+            <a routerLink="/my-partner" (click)="closeMegaMenu()">
+              <mat-icon class="gm-icon-sm">publish</mat-icon>{{ 'MEGAMENU.PUBLISH_GAME' | translate }}
+            </a>
+            <a *ngIf="isAdmin" routerLink="/reports" (click)="closeMegaMenu()">
+              <mat-icon class="gm-icon-sm">insights</mat-icon>{{ 'MEGAMENU.ANALYTICS' | translate }}
+            </a>
+          </div>
 
-      <a routerLink="/store/catalog" routerLinkActive="active">CATÁLOGO</a>
+          <div class="mega-col" *ngIf="user">
+            <h4>{{ 'MEGAMENU.DISCOVER' | translate }}</h4>
+            <a routerLink="/my-library" (click)="closeMegaMenu()">
+              <mat-icon class="gm-icon-sm">menu_book</mat-icon>{{ 'MEGAMENU.LIBRARY' | translate }}
+            </a>
+            <a routerLink="/profile" (click)="closeMegaMenu()">
+              <mat-icon class="gm-icon-sm">favorite</mat-icon>{{ 'MEGAMENU.WISHLIST' | translate }}
+            </a>
+          </div>
+        </div>
+      </div>
 
-      <a *ngIf="user" routerLink="/profile" routerLinkActive="active">LISTA DE DESEOS</a>
+      <a routerLink="/store" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'NAVBAR.STORE_TAB' | translate }}</a>
+
+      <a *ngIf="user" routerLink="/my-library" routerLinkActive="active">{{ 'NAVBAR.LIBRARY_TAB' | translate }}</a>
+
+      <a *ngIf="user" routerLink="/my-friends" routerLinkActive="active">{{ 'NAVBAR.FRIENDS_TAB' | translate }}</a>
+
+      <a routerLink="/store/catalog" routerLinkActive="active">{{ 'NAVBAR.CATALOG_TAB' | translate }}</a>
+
+      <a *ngIf="user" routerLink="/profile" routerLinkActive="active">{{ 'NAVBAR.WISHLIST_TAB' | translate }}</a>
 
     </div>
 
@@ -54,14 +107,60 @@
 
     <div class="navbar-auth">
 
+      <div class="about-menu">
+        <button
+          type="button"
+          class="about-trigger"
+          (click)="toggleAbout($event)"
+          [attr.aria-expanded]="aboutOpen">
+          {{ 'NAVBAR.ABOUT_TRIGGER' | translate }}
+          <mat-icon class="gm-icon-sm chevron-icon" [class.open]="aboutOpen">expand_more</mat-icon>
+        </button>
+        <div class="about-dropdown" *ngIf="aboutOpen" (click)="$event.stopPropagation()">
+          <a routerLink="/about" (click)="aboutOpen = false">{{ 'ABOUT_MENU.COMPANY' | translate }}</a>
+          <a routerLink="/how-it-works" (click)="aboutOpen = false">{{ 'ABOUT_MENU.HOW_IT_WORKS' | translate }}</a>
+          <a routerLink="/contact" (click)="aboutOpen = false">{{ 'ABOUT_MENU.CONTACT' | translate }}</a>
+        </div>
+      </div>
+
+      <div class="lang-menu">
+        <button
+          type="button"
+          class="lang-trigger"
+          (click)="toggleLang($event)"
+          [attr.aria-expanded]="langOpen"
+          [attr.aria-label]="'NAVBAR.LANGUAGE.LABEL' | translate"
+          [attr.title]="'NAVBAR.LANGUAGE.LABEL' | translate">
+          <mat-icon class="gm-icon-md">language</mat-icon>
+        </button>
+        <div class="lang-dropdown" *ngIf="langOpen" (click)="$event.stopPropagation()">
+          <button
+            type="button"
+            class="lang-option"
+            [class.active]="language.currentLang() === 'es'"
+            (click)="setLanguage('es')">
+            <span>{{ 'NAVBAR.LANGUAGE.ES' | translate }}</span>
+            <mat-icon class="gm-icon-sm" *ngIf="language.currentLang() === 'es'">check</mat-icon>
+          </button>
+          <button
+            type="button"
+            class="lang-option"
+            [class.active]="language.currentLang() === 'en'"
+            (click)="setLanguage('en')">
+            <span>{{ 'NAVBAR.LANGUAGE.EN' | translate }}</span>
+            <mat-icon class="gm-icon-sm" *ngIf="language.currentLang() === 'en'">check</mat-icon>
+          </button>
+        </div>
+      </div>
+
       <div *ngIf="user && isStoreArea" class="region-menu">
         <button
           type="button"
           class="region-trigger locked"
           (click)="toggleRegion($event)"
           [attr.aria-expanded]="regionOpen"
-          aria-label="País de residencia"
-          title="País de residencia (fijado al registrarte)">
+          [attr.aria-label]="'NAVBAR.REGION_LABEL' | translate"
+          [attr.title]="'NAVBAR.REGION_LABEL' | translate">
           <span class="region-flag">{{ currentFlag }}</span>
           <span class="region-label">{{ currentCountryName }}</span>
           <mat-icon class="gm-icon-sm lock-icon">lock</mat-icon>
@@ -69,8 +168,8 @@
 
         <div class="region-dropdown region-locked-panel" *ngIf="regionOpen" (click)="$event.stopPropagation()">
           <header>
-            <strong>País de residencia</strong>
-            <span>Precios e impuestos fiscales</span>
+            <strong>{{ 'NAVBAR.REGION_LABEL' | translate }}</strong>
+            <span>{{ 'NAVBAR.REGION_TAX_INFO' | translate }}</span>
           </header>
           <div class="region-locked-body">
             <p class="region-current">
@@ -78,8 +177,7 @@
               <strong>{{ currentCountryName }}</strong>
             </p>
             <p class="region-locked-msg">
-              Se definió al crear tu cuenta (como en Steam) y no se puede cambiar
-              desde la tienda para evitar evasión de impuestos.
+              {{ 'NAVBAR.REGION_LOCKED_MSG' | translate }}
             </p>
             <p class="region-locked-hint" *ngIf="locale">
               {{ locale.tax_name }} {{ locale.tax_rate_pct }}% · {{ locale.currency }}
@@ -89,7 +187,7 @@
         </div>
       </div>
 
-      <a *ngIf="user && isStoreArea" routerLink="/my-marketplace" routerLinkActive="active" class="wallet-link" title="Marketplace">
+      <a *ngIf="user && isStoreArea" routerLink="/my-marketplace" routerLinkActive="active" class="wallet-link" [attr.title]="'NAVBAR.MARKETPLACE_TITLE' | translate">
         <mat-icon class="gm-icon-sm">storefront</mat-icon>
       </a>
 
@@ -105,7 +203,7 @@
 
       <div *ngIf="user && isStoreArea" class="notif-menu">
 
-        <button class="notif-btn" (click)="toggleNotif($event)" [class.has-unread]="notifUnread > 0" aria-label="Notificaciones">
+        <button class="notif-btn" (click)="toggleNotif($event)" [class.has-unread]="notifUnread > 0" [attr.aria-label]="'NAVBAR.NOTIFICATIONS' | translate">
 
           <mat-icon class="gm-icon-md">notifications</mat-icon>
 
@@ -117,9 +215,9 @@
 
           <header>
 
-            <strong>Notificaciones</strong>
+            <strong>{{ 'NAVBAR.NOTIFICATIONS' | translate }}</strong>
 
-            <button *ngIf="notifUnread > 0" (click)="markAllRead()">Marcar leídas</button>
+            <button *ngIf="notifUnread > 0" (click)="markAllRead()">{{ 'NAVBAR.MARK_ALL_READ' | translate }}</button>
 
           </header>
 
@@ -131,7 +229,7 @@
 
           </div>
 
-          <p class="empty" *ngIf="!notifications.length">Sin notificaciones</p>
+          <p class="empty" *ngIf="!notifications.length">{{ 'NAVBAR.NO_NOTIFICATIONS' | translate }}</p>
 
         </div>
 
@@ -143,7 +241,7 @@
 
          [class.has-pending]="giftPending > 0">
 
-        Regalos
+        {{ 'NAVBAR.GIFTS' | translate }}
 
         <span class="gift-badge" *ngIf="giftPending > 0">{{ giftPending }}</span>
 
@@ -153,13 +251,13 @@
 
         <mat-icon class="gm-icon-sm">shopping_cart</mat-icon>
 
-        Carrito <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+        {{ 'NAVBAR.CART' | translate }} <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
 
       </a>
 
 
 
-      <button *ngIf="!user" class="btn-login" (click)="openLogin()">Iniciar sesión</button>
+      <button *ngIf="!user" class="btn-login" (click)="openLogin()">{{ 'NAVBAR.LOGIN_BTN' | translate }}</button>
 
 
 
@@ -183,49 +281,49 @@
 
           <button class="dropdown-item" (click)="goToProfile()">
 
-            <mat-icon>person</mat-icon> Mi perfil
+            <mat-icon>person</mat-icon> {{ 'NAVBAR.MENU.PROFILE' | translate }}
 
           </button>
 
           <button class="dropdown-item" (click)="goToLibrary()">
 
-            <mat-icon>menu_book</mat-icon> Mi biblioteca
+            <mat-icon>menu_book</mat-icon> {{ 'NAVBAR.MENU.LIBRARY' | translate }}
 
           </button>
 
           <button class="dropdown-item" (click)="goFriends()">
 
-            <mat-icon>group</mat-icon> Amigos
+            <mat-icon>group</mat-icon> {{ 'NAVBAR.MENU.FRIENDS' | translate }}
 
           </button>
 
           <button class="dropdown-item" (click)="goSupport()">
 
-            <mat-icon>support_agent</mat-icon> Soporte
+            <mat-icon>support_agent</mat-icon> {{ 'NAVBAR.MENU.SUPPORT' | translate }}
 
           </button>
 
           <button class="dropdown-item" (click)="goFamily()">
 
-            <mat-icon>family_restroom</mat-icon> Familia
+            <mat-icon>family_restroom</mat-icon> {{ 'NAVBAR.MENU.FAMILY' | translate }}
 
           </button>
 
           <button class="dropdown-item" (click)="goPartner()">
 
-            <mat-icon>business</mat-icon> Publisher
+            <mat-icon>business</mat-icon> {{ 'NAVBAR.MENU.PUBLISHER' | translate }}
 
           </button>
 
           <button *ngIf="isAdmin" class="dropdown-item" (click)="goAdmin()">
 
-            <mat-icon>admin_panel_settings</mat-icon> Admin
+            <mat-icon>admin_panel_settings</mat-icon> {{ 'NAVBAR.MENU.ADMIN' | translate }}
 
           </button>
 
           <div class="dropdown-divider"></div>
 
-          <button class="dropdown-item danger" (click)="logout()">Cerrar sesión</button>
+          <button class="dropdown-item danger" (click)="logout()">{{ 'NAVBAR.MENU.LOGOUT' | translate }}</button>
 
         </div>
 
@@ -236,4 +334,3 @@
   </div>
 
 </nav>
-

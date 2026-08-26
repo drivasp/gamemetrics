@@ -389,6 +389,192 @@ body {
   }
 }
 
+// ── Acerca de / Idioma (utilidades del navbar) ─────────────────────────────
+.about-menu, .lang-menu, .mega-menu { position: relative; }
+
+.about-trigger, .lang-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  color: #c7d5e0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.35rem 0.55rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover, &[aria-expanded="true"] {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+  }
+}
+
+.lang-trigger { padding: 0.35rem; }
+
+.about-dropdown, .lang-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: #1b2838;
+  border: 1px solid #3d4450;
+  border-radius: 6px;
+  min-width: 170px;
+  z-index: 320;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  padding: 4px 0;
+  animation: dropdown-in 0.15s ease;
+}
+
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.about-dropdown a {
+  display: block;
+  padding: 9px 14px;
+  color: #c7d5e0;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: background 0.12s, color 0.12s;
+
+  &:hover { background: #67c1f533; color: #fff; }
+}
+
+.lang-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  background: none;
+  border: none;
+  color: #c7d5e0;
+  padding: 9px 14px;
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+
+  &:hover { background: #67c1f533; color: #fff; }
+
+  &.active {
+    color: #66c0f4;
+    font-weight: 600;
+  }
+
+  mat-icon {
+    color: #66c0f4;
+    font-size: 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+  }
+}
+
+// ── Mega-menú "Explorar" (estilo Epic, contenido real de GameMetrics) ──────
+.mega-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: #8f98a0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.45rem 0.85rem;
+  border-radius: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s, background 0.15s;
+
+  &:hover, &[aria-expanded="true"] {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.mega-menu-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: min(720px, 90vw);
+  background: linear-gradient(160deg, #1b1b3a 0%, #12121f 60%);
+  border: 1px solid #2f2f57;
+  border-radius: 10px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+  z-index: 340;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  animation: dropdown-in 0.18s ease;
+}
+
+.mega-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+
+  h4 {
+    color: #8f98a0;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #c7d5e0;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 500;
+    padding: 8px 10px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+
+    mat-icon { color: #6366f1; flex-shrink: 0; }
+
+    &:hover {
+      background: rgba(99, 102, 241, 0.14);
+      color: #fff;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .mega-menu-panel {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    border-radius: 16px 16px 0 0;
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .mega-col {
+    border-bottom: 1px solid #2a2a3e;
+    padding-bottom: 10px;
+    margin-bottom: 6px;
+
+    &:last-child { border-bottom: none; }
+  }
+}
+
 @keyframes gift-pulse {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.08); }

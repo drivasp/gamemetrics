@@ -8,13 +8,15 @@ import { WalletService } from '../../services/wallet.service';
 import { GiftsService } from '../../services/gifts.service';
 import { SocialService } from '../../services/social.service';
 import { LocaleService, CountryLocale, UserLocale } from '../../services/locale.service';
+import { LanguageService, AppLang } from '../../services/language.service';
 import { MatIconModule } from '@angular/material/icon';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ModalService } from '../../services/modal.service';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive, MatIconModule],
+  imports: [CommonModule, RouterLink, RouterLinkActive, MatIconModule, TranslatePipe],
   templateUrl: './navbar.component.html',
 })
 export class NavbarComponent implements OnInit, OnDestroy {
@@ -27,11 +29,15 @@ export class NavbarComponent implements OnInit, OnDestroy {
   private modal = inject(ModalService);
   private router = inject(Router);
   private cdr = inject(ChangeDetectorRef);
+  language = inject(LanguageService);
 
   user: User | null = null;
   dropdownOpen = false;
   notifOpen = false;
   regionOpen = false;
+  langOpen = false;
+  aboutOpen = false;
+  megaMenuOpen = false;
   cartCount = 0;
   walletBalance = 0;
   giftPending = 0;
@@ -61,6 +67,9 @@ export class NavbarComponent implements OnInit, OnDestroy {
       this.updateStoreArea(e.urlAfterRedirects);
       this.notifOpen = false;
       this.regionOpen = false;
+      this.langOpen = false;
+      this.aboutOpen = false;
+      this.megaMenuOpen = false;
       if (this.user && e.urlAfterRedirects.startsWith('/my-gifts')) {
         this.giftsSvc.refreshPending();
       }
@@ -119,11 +128,20 @@ export class NavbarComponent implements OnInit, OnDestroy {
       || '🌐';
   }
 
+  private closeMenus(except?: 'dropdown' | 'notif' | 'region' | 'lang' | 'about' | 'mega'): void {
+    if (except !== 'dropdown') this.dropdownOpen = false;
+    if (except !== 'notif') this.notifOpen = false;
+    if (except !== 'region') this.regionOpen = false;
+    if (except !== 'lang') this.langOpen = false;
+    if (except !== 'about') this.aboutOpen = false;
+    if (except !== 'mega') this.megaMenuOpen = false;
+  }
+
   toggleRegion(e: MouseEvent): void {
     e.stopPropagation();
-    this.dropdownOpen = false;
-    this.notifOpen = false;
-    this.regionOpen = !this.regionOpen;
+    const next = !this.regionOpen;
+    this.closeMenus();
+    this.regionOpen = next;
   }
 
   refreshCartCount(): void {
@@ -135,15 +153,45 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   toggleNotif(e: MouseEvent): void {
     e.stopPropagation();
-    this.dropdownOpen = false;
-    this.regionOpen = false;
-    this.notifOpen = !this.notifOpen;
+    const next = !this.notifOpen;
+    this.closeMenus();
+    this.notifOpen = next;
     if (this.notifOpen) {
       this.social.getNotifications().subscribe({
         next: res => { this.notifications = res.items || []; },
         error: () => { this.notifications = []; },
       });
     }
+  }
+
+  toggleLang(e: MouseEvent): void {
+    e.stopPropagation();
+    const next = !this.langOpen;
+    this.closeMenus();
+    this.langOpen = next;
+  }
+
+  setLanguage(lang: AppLang): void {
+    this.language.setLanguage(lang);
+    this.langOpen = false;
+  }
+
+  toggleAbout(e: MouseEvent): void {
+    e.stopPropagation();
+    const next = !this.aboutOpen;
+    this.closeMenus();
+    this.aboutOpen = next;
+  }
+
+  toggleMegaMenu(e: MouseEvent): void {
+    e.stopPropagation();
+    const next = !this.megaMenuOpen;
+    this.closeMenus();
+    this.megaMenuOpen = next;
+  }
+
+  closeMegaMenu(): void {
+    this.megaMenuOpen = false;
   }
 
   markAllRead(): void {
@@ -171,9 +219,9 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   toggleDropdown(): void {
-    this.notifOpen = false;
-    this.regionOpen = false;
-    this.dropdownOpen = !this.dropdownOpen;
+    const next = !this.dropdownOpen;
+    this.closeMenus();
+    this.dropdownOpen = next;
   }
 
   goToProfile(): void {
@@ -214,6 +262,12 @@ export class NavbarComponent implements OnInit, OnDestroy {
     return this.isAdmin ? '/' : '/store';
   }
 
+  /** Rol con acceso a herramientas de publisher (mega-menú "Para desarrolladores"). */
+  get canSeeDevTools(): boolean {
+    const r = this.user?.role;
+    return r === 'developer' || r === 'publisher' || r === 'partner' || this.isAdmin;
+  }
+
   goFamily(): void {
     this.dropdownOpen = false;
     this.router.navigate(['/my-family']);
@@ -231,6 +285,9 @@ export class NavbarComponent implements OnInit, OnDestroy {
     if (!t.closest('.user-menu')) this.dropdownOpen = false;
     if (!t.closest('.notif-menu')) this.notifOpen = false;
     if (!t.closest('.region-menu')) this.regionOpen = false;
+    if (!t.closest('.lang-menu')) this.langOpen = false;
+    if (!t.closest('.about-menu')) this.aboutOpen = false;
+    if (!t.closest('.mega-menu')) this.megaMenuOpen = false;
   }
 
   get avatarLabel(): string {
@@ -245,7 +302,8 @@ export class NavbarComponent implements OnInit, OnDestroy {
       || url.startsWith('/my-marketplace')
       || url.startsWith('/my-friends') || url.startsWith('/my-support')
       || url.startsWith('/my-partner') || url.startsWith('/my-family')
-      || url.startsWith('/profile') || url.startsWith('/admin');
+      || url.startsWith('/profile') || url.startsWith('/admin')
+      || url.startsWith('/about') || url.startsWith('/how-it-works') || url.startsWith('/contact');
   }
 
   private startPresenceHeartbeat(): void {

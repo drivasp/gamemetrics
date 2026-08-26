@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { AuthService, OAuthProviderId } from '../../../services/auth.service';
 import { LocaleService, CountryLocale } from '../../../services/locale.service';
 import { MatIconModule } from '@angular/material/icon';
@@ -13,7 +14,7 @@ type AuthView = 'login' | 'register' | 'forgot' | 'forgot-sent';
 @Component({
   selector: 'app-auth-modal',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatIconModule],
+  imports: [CommonModule, FormsModule, MatIconModule, TranslatePipe],
   templateUrl: './auth-modal.component.html',
   styleUrl: './auth-modal.component.scss',
 })
@@ -23,6 +24,7 @@ export class AuthModalComponent implements OnInit {
   private modal = inject(ModalService);
   private router = inject(Router);
   private cdr = inject(ChangeDetectorRef);
+  private translate = inject(TranslateService);
 
   isOpen = false;
   view: AuthView = 'login';
@@ -131,7 +133,7 @@ export class AuthModalComponent implements OnInit {
 
   login(): void {
     if (!this.loginEmail || !this.loginPassword) {
-      this.errorMsg = 'Completa todos los campos';
+      this.errorMsg = this.translate.instant('AUTH.ERRORS.FILL_ALL_FIELDS');
       return;
     }
     this.loading = true;
@@ -147,7 +149,7 @@ export class AuthModalComponent implements OnInit {
       },
       error: (err) => {
         this.loading = false;
-        this.errorMsg = this._errDetail(err) || 'Email o contraseña incorrectos';
+        this.errorMsg = this._errDetail(err) || this.translate.instant('AUTH.ERRORS.LOGIN_FAILED');
         this.cdr.detectChanges();
       },
     });
@@ -155,15 +157,15 @@ export class AuthModalComponent implements OnInit {
 
   register(): void {
     if (!this.regDisplayName || !this.regEmail || !this.regPassword || !this.regCountry) {
-      this.errorMsg = 'Completa todos los campos, incluido el país de residencia';
+      this.errorMsg = this.translate.instant('AUTH.ERRORS.FILL_ALL_FIELDS_REGISTER');
       return;
     }
     if (this.passwordStrength.score < 2) {
-      this.errorMsg = 'Usa una contraseña más segura (mínimo 8 caracteres)';
+      this.errorMsg = this.translate.instant('AUTH.ERRORS.WEAK_PASSWORD');
       return;
     }
     if (this.regPassword !== this.regPasswordConfirm) {
-      this.errorMsg = 'Las contraseñas no coinciden';
+      this.errorMsg = this.translate.instant('AUTH.ERRORS.PASSWORD_MISMATCH');
       return;
     }
     this.loading = true;
@@ -184,7 +186,7 @@ export class AuthModalComponent implements OnInit {
       },
       error: (err) => {
         this.loading = false;
-        this.errorMsg = this._errDetail(err) || 'Error al registrar usuario';
+        this.errorMsg = this._errDetail(err) || this.translate.instant('AUTH.ERRORS.REGISTER_FAILED');
         this.cdr.detectChanges();
       },
     });
@@ -192,7 +194,7 @@ export class AuthModalComponent implements OnInit {
 
   sendForgotPassword(): void {
     if (!this.forgotEmail) {
-      this.errorMsg = 'Ingresa tu email';
+      this.errorMsg = this.translate.instant('AUTH.ERRORS.EMPTY_EMAIL');
       return;
     }
     this.loading = true;
@@ -207,7 +209,7 @@ export class AuthModalComponent implements OnInit {
       },
       error: (err) => {
         this.loading = false;
-        this.errorMsg = this._errDetail(err) || 'No se pudo procesar la solicitud';
+        this.errorMsg = this._errDetail(err) || this.translate.instant('AUTH.ERRORS.FORGOT_FAILED');
         this.cdr.detectChanges();
       },
     });
@@ -229,10 +231,10 @@ export class AuthModalComponent implements OnInit {
       return d.map((x: { msg?: string }) => x?.msg || JSON.stringify(x)).join(' ');
     }
     if (err?.status === 503) {
-      return 'Servicio temporalmente no disponible. Intenta de nuevo.';
+      return this.translate.instant('AUTH.ERRORS.SERVICE_UNAVAILABLE');
     }
     if (err?.status === 0) {
-      return 'No se pudo conectar con el servidor. Revisa tu conexion.';
+      return this.translate.instant('AUTH.ERRORS.NO_CONNECTION');
     }
     return '';
   }

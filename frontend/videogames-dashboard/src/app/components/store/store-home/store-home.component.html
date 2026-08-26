@@ -2,14 +2,14 @@
 
   <div *ngIf="loading" class="loading-full">
     <div class="spinner"></div>
-    <p>Cargando GameMetrics Store...</p>
+    <p>{{ 'STORE.LOADING' | translate }}</p>
   </div>
 
   <ng-container *ngIf="!loading">
 
     <!-- Spotlight carousel estilo Steam -->
     <section class="spotlight" *ngIf="featured.length > 0">
-      <button class="spot-arrow left" (click)="prevSpot()" *ngIf="featured.length > 1" aria-label="Anterior">
+      <button class="spot-arrow left" (click)="prevSpot()" *ngIf="featured.length > 1" [attr.aria-label]="'STORE.PREV' | translate">
         <mat-icon class="gm-icon-md">chevron_left</mat-icon>
       </button>
       <div class="spot-track">
@@ -39,12 +39,12 @@
             <div class="spot-price">
               <span class="disc" *ngIf="g.discount_pct && g.discount_pct > 0">-{{ g.discount_pct }}%</span>
               <span class="orig" *ngIf="g.original_price">${{ g.original_price!.toFixed(2) }}</span>
-              <span class="final">{{ g.is_free ? 'GRATIS' : ('$' + g.price.toFixed(2)) }}</span>
+              <span class="final">{{ g.is_free ? ('STORE.FREE' | translate) : ('$' + g.price.toFixed(2)) }}</span>
             </div>
           </div>
         </article>
       </div>
-      <button class="spot-arrow right" (click)="nextSpot()" *ngIf="featured.length > 1" aria-label="Siguiente">
+      <button class="spot-arrow right" (click)="nextSpot()" *ngIf="featured.length > 1" [attr.aria-label]="'STORE.NEXT' | translate">
         <mat-icon class="gm-icon-md">chevron_right</mat-icon>
       </button>
       <div class="spot-dots" *ngIf="featured.length > 1">
@@ -56,11 +56,11 @@
       </div>
     </section>
 
-    <section class="section" *ngIf="newReleases.length > 0">
+    <section class="section" id="new-releases" *ngIf="newReleases.length > 0">
       <div class="section-header">
-        <h2 class="section-title">Nuevos lanzamientos</h2>
+        <h2 class="section-title">{{ 'STORE.NEW_RELEASES' | translate }}</h2>
         <button class="btn-link" (click)="goToCatalog()">
-          Ver todos <mat-icon class="gm-icon-sm">arrow_forward</mat-icon>
+          {{ 'STORE.SEE_ALL' | translate }} <mat-icon class="gm-icon-sm">arrow_forward</mat-icon>
         </button>
       </div>
       <div class="featured-grid">
@@ -70,9 +70,9 @@
 
     <section class="section" *ngIf="popular.length > 0">
       <div class="section-header">
-        <h2 class="section-title">Más populares</h2>
+        <h2 class="section-title">{{ 'STORE.MOST_POPULAR' | translate }}</h2>
         <button class="btn-link" (click)="goToCatalog()">
-          Ver todos <mat-icon class="gm-icon-sm">arrow_forward</mat-icon>
+          {{ 'STORE.SEE_ALL' | translate }} <mat-icon class="gm-icon-sm">arrow_forward</mat-icon>
         </button>
       </div>
       <div class="popular-scroll">
@@ -82,9 +82,9 @@
 
     <section class="section free-section" *ngIf="freeGames.length > 0">
       <div class="section-header">
-        <h2 class="section-title">Gratis para jugar</h2>
+        <h2 class="section-title">{{ 'STORE.FREE_TO_PLAY' | translate }}</h2>
         <button class="btn-link" (click)="goToCatalog('free')">
-          Ver todos <mat-icon class="gm-icon-sm">arrow_forward</mat-icon>
+          {{ 'STORE.SEE_ALL' | translate }} <mat-icon class="gm-icon-sm">arrow_forward</mat-icon>
         </button>
       </div>
       <div class="cards-grid">
@@ -93,7 +93,7 @@
     </section>
 
     <div class="cta-wrap">
-      <button class="btn-catalog" (click)="goToCatalog()">Explorar catálogo completo</button>
+      <button class="btn-catalog" (click)="goToCatalog()">{{ 'STORE.EXPLORE_CATALOG' | translate }}</button>
     </div>
 
   </ng-container>

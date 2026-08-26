@@ -4,13 +4,14 @@ import { Router } from '@angular/router';
 import { timeout, catchError, of } from 'rxjs';
 import { StoreService, StoreGame } from '../../../services/store.service';
 import { MatIconModule } from '@angular/material/icon';
+import { TranslatePipe } from '@ngx-translate/core';
 import { StoreGameCardComponent } from '../store-game-card/store-game-card.component';
 import { GameCoverComponent } from '../../../shared/game-cover/game-cover.component';
 
 @Component({
   selector: 'app-store-home',
   standalone: true,
-  imports: [CommonModule, StoreGameCardComponent, MatIconModule, GameCoverComponent],
+  imports: [CommonModule, StoreGameCardComponent, MatIconModule, GameCoverComponent, TranslatePipe],
   templateUrl: './store-home.component.html',
   styleUrl: './store-home.component.scss',
 })
