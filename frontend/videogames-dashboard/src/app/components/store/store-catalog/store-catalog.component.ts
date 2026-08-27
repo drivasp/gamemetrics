@@ -52,6 +52,11 @@ export class StoreCatalogComponent implements OnInit, OnDestroy {
   private fetchRequest$ = new Subject<void>();
   private subs = new Subscription();
 
+  /** Panel de filtros: oculto por defecto; se abre al hover del borde izquierdo. */
+  sidebarOpen = false;
+  private sidebarCloseTimer: ReturnType<typeof setTimeout> | null = null;
+  private readonly sidebarCloseDelayMs = 220;
+
   get totalPages(): number { return Math.ceil(this.totalCount / this.pageSize); }
 
   get showingFrom(): number { return this.totalCount === 0 ? 0 : this.page * this.pageSize + 1; }
@@ -130,7 +135,36 @@ export class StoreCatalogComponent implements OnInit, OnDestroy {
     );
   }
 
-  ngOnDestroy(): void { this.subs.unsubscribe(); }
+  ngOnDestroy(): void {
+    this.clearSidebarCloseTimer();
+    this.subs.unsubscribe();
+  }
+
+  openSidebar(): void {
+    this.clearSidebarCloseTimer();
+    this.sidebarOpen = true;
+  }
+
+  scheduleCloseSidebar(): void {
+    this.clearSidebarCloseTimer();
+    this.sidebarCloseTimer = setTimeout(() => {
+      this.sidebarOpen = false;
+      this.sidebarCloseTimer = null;
+      this.cdr.detectChanges();
+    }, this.sidebarCloseDelayMs);
+  }
+
+  toggleSidebar(): void {
+    this.clearSidebarCloseTimer();
+    this.sidebarOpen = !this.sidebarOpen;
+  }
+
+  private clearSidebarCloseTimer(): void {
+    if (this.sidebarCloseTimer != null) {
+      clearTimeout(this.sidebarCloseTimer);
+      this.sidebarCloseTimer = null;
+    }
+  }
 
   onSearchInput(val: string): void { this.searchSubject.next(val); }
 

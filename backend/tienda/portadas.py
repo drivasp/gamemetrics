@@ -19,7 +19,7 @@ async def cover_placeholder(slug: str, title: str = "Juego"):
 @router.get("/cover/{slug}")
 async def cover_redirect(slug: str, title: str = ""):
     """
-    Sirve portada RAWG (redirect) o SVG local (200 directo).
+    Sirve portada SteamGridDB (redirect) o SVG local (200 directo).
     Evita cadenas 302 lentas que el navegador cancela y muestran el icono rojo.
     """
     label = title or slug.replace("-", " ")
