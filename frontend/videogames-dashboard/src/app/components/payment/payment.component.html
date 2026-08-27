@@ -4,7 +4,8 @@
   <ng-container *ngIf="!loading && cart">
     <header class="pay-header">
       <button class="back" (click)="back()">
-        <mat-icon class="gm-icon-sm">arrow_back</mat-icon> Volver al carrito
+        <mat-icon class="gm-icon-sm">arrow_back</mat-icon>
+        {{ step === 'methods' || step === 'done' || step === 'processing' ? 'Volver al carrito' : 'Volver' }}
       </button>
       <h1>Continuar al pago</h1>
       <p class="sub">
@@ -32,7 +33,7 @@
           <div class="price">{{ money(item.line_total) }}</div>
         </article>
 
-        <div class="coupon-box">
+        <div class="coupon-box" *ngIf="step === 'methods'">
           <h3>Cupón de descuento</h3>
           <div class="coupon-row">
             <input
@@ -80,7 +81,8 @@
           <span>{{ money(finalTotal) }}</span>
         </div>
 
-        <div class="pay-methods">
+        <!-- Métodos -->
+        <div class="pay-methods" *ngIf="step === 'methods'">
           <h3>Método de pago</h3>
           <label
             class="method"
@@ -99,39 +101,86 @@
                 Solo disponible en regiones USD (US / LATAM)
               </span>
               <span class="warn" *ngIf="walletAllowed && !walletCanPay">
-                Te faltan {{ money(walletMissing) }} — recarga o usa otro método
+                Te faltan {{ money(walletMissing) }} — recarga o usa tarjeta
               </span>
+            </div>
+          </label>
+          <label class="method" [class.active]="paymentMethod === 'card'">
+            <input type="radio" name="pm" value="card" [(ngModel)]="paymentMethod">
+            <div>
+              <strong>Tarjeta simulada</strong>
+              <span>Pasarela de prueba · sin cobro real</span>
             </div>
           </label>
           <label class="method" [class.active]="paymentMethod === 'sandbox'">
             <input type="radio" name="pm" value="sandbox" [(ngModel)]="paymentMethod">
             <div>
               <strong>Pago inmediato (sandbox)</strong>
-              <span>Completa la compra sin usar la cartera</span>
+              <span>Completa la compra sin formulario de tarjeta</span>
             </div>
           </label>
           <label class="method" [class.active]="paymentMethod === 'stripe'">
             <input type="radio" name="pm" value="stripe" [(ngModel)]="paymentMethod">
             <div>
               <strong>Stripe Checkout</strong>
-              <span>Pago real/tarjeta (requiere STRIPE_SECRET_KEY en el backend)</span>
+              <span>Requiere STRIPE_SECRET_KEY en el backend</span>
             </div>
           </label>
           <a class="topup-link back" routerLink="/my-wallet" *ngIf="walletAllowed && !walletCanPay">
             Recargar cartera (necesitas al menos {{ money(finalTotal) }})
             <mat-icon class="gm-icon-sm">arrow_forward</mat-icon>
           </a>
+
+          <p class="legal">
+            Al completar la compra aceptas la licencia digital de GameMetrics.
+            Los impuestos se calculan según tu país de facturación ({{ cart.country_code }}).
+          </p>
+          <button class="btn-pay" [disabled]="payDisabled" (click)="startPay()">
+            {{ payLabel() }}
+          </button>
+          <p class="msg err" *ngIf="error">{{ error }}</p>
         </div>
 
-        <p class="legal">
-          Al completar la compra aceptas la licencia digital de GameMetrics.
-          Los impuestos se calculan según tu país de facturación ({{ cart.country_code }}).
-        </p>
-        <button class="btn-pay" [disabled]="payDisabled" (click)="pay()">
-          {{ payLabel() }}
-        </button>
-        <p class="msg ok" *ngIf="message">{{ message }}</p>
-        <p class="msg err" *ngIf="error">{{ error }}</p>
+        <!-- Confirmación cartera -->
+        <div class="flow-panel" *ngIf="step === 'wallet_confirm'">
+          <h3>Confirmar pago con cartera</h3>
+          <p class="confirm-line">Vas a pagar <strong>{{ money(finalTotal) }}</strong></p>
+          <p class="confirm-line">Saldo actual: <strong>{{ money(walletBalance) }}</strong></p>
+          <p class="confirm-line">Quedará: <strong>{{ money(walletRemaining) }}</strong></p>
+          <div class="confirm-actions">
+            <button type="button" class="btn-ghost" (click)="cancelConfirm()">Cancelar</button>
+            <button type="button" class="btn-pay" (click)="confirmWalletPay()">Confirmar y pagar</button>
+          </div>
+        </div>
+
+        <!-- Tarjeta simulada -->
+        <div class="flow-panel" *ngIf="step === 'card'">
+          <h3>Pago con tarjeta simulada</h3>
+          <p class="step-sub">Total {{ money(finalTotal) }} · sin cobro real</p>
+          <app-simulated-card-form
+            [amountLabel]="'Pagar ' + money(finalTotal)"
+            (pay)="onCardPay($event)">
+          </app-simulated-card-form>
+          <p class="msg err" *ngIf="error">{{ error }}</p>
+        </div>
+
+        <!-- Procesando -->
+        <div class="flow-panel" *ngIf="step === 'processing'">
+          <app-payment-processing
+            title="Procesando pago..."
+            subtitle="Simulación de pasarela"
+            confirmLabel="Confirmando compra"
+            [phase]="processPhase">
+          </app-payment-processing>
+        </div>
+
+        <!-- Hecho -->
+        <div class="flow-panel done" *ngIf="step === 'done'">
+          <mat-icon>check_circle</mat-icon>
+          <h3>Compra confirmada</h3>
+          <p class="msg ok" *ngIf="message">{{ message }}</p>
+          <p class="redirect">Redirigiendo a tu biblioteca...</p>
+        </div>
       </aside>
     </div>
   </ng-container>

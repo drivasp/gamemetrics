@@ -1,0 +1,88 @@
+<form class="sim-card" (ngSubmit)="onSubmit()" autocomplete="off" novalidate>
+  <div class="hint-box">
+    <mat-icon class="gm-icon-sm">info</mat-icon>
+    <div>
+      <strong>Tarjetas de prueba (simuladas)</strong>
+      <p>4242 4242 4242 4242 — aprueba</p>
+      <p>4000 0000 0000 0002 — declina</p>
+      <p class="tiny">Los datos de tarjeta no se envían ni se guardan.</p>
+    </div>
+  </div>
+
+  <label class="field">
+    <span>Número de tarjeta</span>
+    <div class="input-row">
+      <input
+        type="text"
+        inputmode="numeric"
+        [value]="numberDisplay"
+        (keydown)="onNumberKeydown($event)"
+        (input)="onNumberInput($event)"
+        placeholder="4242 4242 4242 4242"
+        maxlength="23"
+        name="card_number"
+        autocomplete="off">
+      <span class="brand" [attr.data-brand]="brand">
+        <mat-icon class="gm-icon-sm">{{ brandIcon }}</mat-icon>
+        {{ brandLabel }}
+      </span>
+    </div>
+    <em class="err" *ngIf="errors.number">{{ errors.number }}</em>
+  </label>
+
+  <label class="field">
+    <span>Nombre en la tarjeta</span>
+    <input
+      type="text"
+      class="upper"
+      [value]="name"
+      (keydown)="onNameKeydown($event)"
+      (input)="onNameInput($event)"
+      placeholder="NOMBRE APELLIDO"
+      maxlength="48"
+      name="card_name"
+      autocomplete="off">
+    <em class="err" *ngIf="errors.name">{{ errors.name }}</em>
+  </label>
+
+  <div class="row-2">
+    <label class="field">
+      <span>Expiración (MM/AA)</span>
+      <input
+        type="text"
+        inputmode="numeric"
+        [value]="expiry"
+        (keydown)="onExpiryKeydown($event)"
+        (input)="onExpiryInput($event)"
+        placeholder="MM/AA"
+        maxlength="5"
+        name="card_exp"
+        autocomplete="off">
+      <em class="err" *ngIf="errors.expiry">{{ errors.expiry }}</em>
+    </label>
+
+    <label class="field">
+      <span>CVV</span>
+      <div class="input-row">
+        <input
+          [type]="showCvv ? 'text' : 'password'"
+          inputmode="numeric"
+          [value]="cvv"
+          (keydown)="onCvvKeydown($event)"
+          (input)="onCvvInput($event)"
+          placeholder="123"
+          maxlength="3"
+          name="card_cvv"
+          autocomplete="off">
+        <button type="button" class="ghost" (click)="toggleCvv()" [attr.aria-label]="showCvv ? 'Ocultar CVV' : 'Mostrar CVV'">
+          <mat-icon class="gm-icon-sm">{{ showCvv ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </div>
+      <em class="err" *ngIf="errors.cvv">{{ errors.cvv }}</em>
+    </label>
+  </div>
+
+  <button type="submit" class="btn-pay" [disabled]="payDisabled">
+    {{ amountLabel || submitLabel }}
+  </button>
+</form>

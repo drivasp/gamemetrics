@@ -39,10 +39,15 @@ export class WalletService {
   }
 
   topUp(amount: number): Observable<{ balance: number; tx_id: string; message: string }> {
+    const idempotencyKey =
+      typeof crypto !== 'undefined' && 'randomUUID' in crypto
+        ? `topup_${crypto.randomUUID()}`
+        : `topup_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+    const headers = this.headers().set('Idempotency-Key', idempotencyKey);
     return this.http.post<{ balance: number; tx_id: string; message: string }>(
       '/wallet/topup',
-      { amount },
-      { headers: this.headers() },
+      { amount, idempotency_key: idempotencyKey },
+      { headers },
     ).pipe(tap(r => this.balance$.next(r.balance)));
   }
 
