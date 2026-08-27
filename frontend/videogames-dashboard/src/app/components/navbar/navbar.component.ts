@@ -176,33 +176,37 @@ export class NavbarComponent implements OnInit, OnDestroy {
     this.dropdownOpen = !this.dropdownOpen;
   }
 
-  goToProfile(): void {
+  closeDropdown(): void {
     this.dropdownOpen = false;
+  }
+
+  goToProfile(): void {
+    this.closeDropdown();
     this.router.navigate(['/profile']);
   }
 
   goToLibrary(): void {
-    this.dropdownOpen = false;
+    this.closeDropdown();
     this.router.navigate(['/my-library']);
   }
 
   goFriends(): void {
-    this.dropdownOpen = false;
+    this.closeDropdown();
     this.router.navigate(['/my-friends']);
   }
 
   goSupport(): void {
-    this.dropdownOpen = false;
+    this.closeDropdown();
     this.router.navigate(['/my-support']);
   }
 
   goPartner(): void {
-    this.dropdownOpen = false;
+    this.closeDropdown();
     this.router.navigate(['/my-partner']);
   }
 
   goAdmin(): void {
-    this.dropdownOpen = false;
+    this.closeDropdown();
     this.router.navigate(['/admin']);
   }
 
@@ -215,12 +219,12 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   goFamily(): void {
-    this.dropdownOpen = false;
+    this.closeDropdown();
     this.router.navigate(['/my-family']);
   }
 
   logout(): void {
-    this.dropdownOpen = false;
+    this.closeDropdown();
     this.auth.logout();
     this.router.navigate(['/store']);
   }

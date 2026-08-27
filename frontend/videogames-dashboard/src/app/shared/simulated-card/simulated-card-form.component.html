@@ -1,14 +1,4 @@
 <form class="sim-card" (ngSubmit)="onSubmit()" autocomplete="off" novalidate>
-  <div class="hint-box">
-    <mat-icon class="gm-icon-sm">info</mat-icon>
-    <div>
-      <strong>Tarjetas de prueba (simuladas)</strong>
-      <p>4242 4242 4242 4242 — aprueba</p>
-      <p>4000 0000 0000 0002 — declina</p>
-      <p class="tiny">Los datos de tarjeta no se envían ni se guardan.</p>
-    </div>
-  </div>
-
   <label class="field">
     <span>Número de tarjeta</span>
     <div class="input-row">
@@ -18,7 +8,7 @@
         [value]="numberDisplay"
         (keydown)="onNumberKeydown($event)"
         (input)="onNumberInput($event)"
-        placeholder="4242 4242 4242 4242"
+        placeholder="0000 0000 0000 0000"
         maxlength="23"
         name="card_number"
         autocomplete="off">

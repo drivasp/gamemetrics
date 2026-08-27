@@ -4,39 +4,6 @@
   gap: 14px;
 }
 
-.hint-box {
-  display: flex;
-  gap: 10px;
-  padding: 12px;
-  border-radius: 6px;
-  border: 1px solid rgba(99, 102, 241, 0.35);
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(6, 182, 212, 0.08));
-  color: #c7d5e0;
-  font-size: 0.82rem;
-
-  strong {
-    display: block;
-    color: #fff;
-    margin-bottom: 4px;
-  }
-
-  p {
-    margin: 2px 0;
-    color: #a8b8c8;
-  }
-
-  .tiny {
-    margin-top: 6px;
-    color: #8f98a0;
-    font-size: 0.75rem;
-  }
-
-  mat-icon {
-    color: #06b6d4;
-    margin-top: 2px;
-  }
-}
-
 .field {
   display: flex;
   flex-direction: column;
