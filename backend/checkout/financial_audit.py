@@ -62,9 +62,11 @@ def audit_event(
         }
 
         try:
-            loop = asyncio.get_event_loop()
-            if loop.is_running():
-                loop.create_task(kafka_send("fact_audit_log", row["audit_id"], payload))
+            # Evitar create_task huérfano / corrutinas sin await cuando no hay loop activo.
+            loop = asyncio.get_running_loop()
+            loop.create_task(kafka_send("fact_audit_log", row["audit_id"], payload))
+        except RuntimeError:
+            pass
         except Exception:
             pass
     except Exception:

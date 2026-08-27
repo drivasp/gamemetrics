@@ -10,9 +10,25 @@ import time
 import uuid
 
 import httpx
+import pytest
 
 API = os.getenv("E2E_API_URL", "http://localhost:8080")
 BOOTSTRAP = os.getenv("ROLE_BOOTSTRAP_SECRET", "dev_bootstrap_roles")
+
+
+def _api_reachable() -> bool:
+    try:
+        with httpx.Client(timeout=2.0) as c:
+            r = c.get(f"{API}/openapi.json")
+            return r.status_code == 200
+    except Exception:
+        return False
+
+
+pytestmark = pytest.mark.skipif(
+    not _api_reachable(),
+    reason="API live no disponible (Docker/backend) — skip verificación HTTP",
+)
 
 
 def _uid(prefix: str = "v") -> str:

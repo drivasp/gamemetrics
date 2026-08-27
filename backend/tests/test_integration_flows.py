@@ -6,16 +6,24 @@ Run:
 """
 from __future__ import annotations
 
-import asyncio
 import os
 import sys
 import types
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+_TESTS_DIR = Path(__file__).resolve().parent
+if str(_TESTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TESTS_DIR))
+
+from isolation_helpers import reset_financial_isolation, run_coro  # noqa: E402
+
 
 # Stub kafka BEFORE importing marketplace/fraud modules that pull it
 async def _noop_send(*a, **k):
     return True
+
 
 _kp = types.ModuleType("shared.kafka_producer")
 _kp.kafka_send = _noop_send
@@ -34,52 +42,21 @@ if "shared.auth_deps" not in sys.modules:
     _ad.require_token = lambda *a, **k: ("", "u")
     sys.modules["shared.auth_deps"] = _ad
 
+if "shared.cliente_pinot" not in sys.modules:
+    _cp = types.ModuleType("shared.cliente_pinot")
+
+    async def _pq(*a, **k):
+        return []
+
+    _cp.pinot_query = _pq
+    sys.modules["shared.cliente_pinot"] = _cp
+
 from checkout.revenue_share import split_flat  # noqa: E402
 from checkout.webhook_idempotency import process_once  # noqa: E402
 from tax.engine import calculate_tax  # noqa: E402
 from fraud.service import RuleBasedFraudDetector  # noqa: E402
 from marketplace import service as market  # noqa: E402
 from marketplace import durable_store as mstore  # noqa: E402
-from marketplace.service import (  # noqa: E402
-    mint_item,
-    create_listing,
-    purchase_listing,
-)
-from ledger.sqlite_store import init_ledger  # noqa: E402
-import tempfile  # noqa: E402
-from pathlib import Path  # noqa: E402
-
-
-def _reset_mkt_db():
-    tmp = Path(tempfile.mkdtemp(prefix="gm_int_"))
-    os.environ["FINANCIAL_LEDGER_PATH"] = str(tmp / "ledger.sqlite3")
-    import ledger.sqlite_store as ls
-
-    ls._INITIALIZED = False
-    init_ledger()
-    mstore._INITIALIZED = False
-    p = Path(mstore._db_path())
-    if p.exists():
-        p.unlink()
-    mstore.init_marketplace_store()
-
-
-def sale_ledger_id(order_id: str, product_id: str) -> str:
-    return f"sale_{order_id}_{product_id}"[:64]
-
-
-def refund_ledger_id(purchase_id: str) -> str:
-    return f"refund_{purchase_id}"[:64]
-
-
-def chargeback_ledger_id(payment_id: str, product_id: str = "") -> str:
-    raw = f"cb_{payment_id}_{product_id}" if product_id else f"cb_{payment_id}"
-    return raw[:64]
-
-
-def split_revenue(gross: float, publisher_share_pct: float):
-    r = split_flat(gross, publisher_share_pct)
-    return r.gross, r.platform_fee, r.publisher_net, r.platform_take_rate_pct
 
 
 _WALLETS: dict[str, float] = {}
@@ -102,12 +79,36 @@ async def fake_apply_transaction(user_id, amount, tx_type, reference_id="", idem
     return _WALLETS[user_id], tx
 
 
-market.get_balance = fake_get_balance  # type: ignore
-market.apply_transaction = fake_apply_transaction  # type: ignore
+def _reset_mkt_db():
+    """Limpieza local unificada con el aislamiento central (no duplicar lógica)."""
+    _WALLETS.clear()
+    _WALLET_TX.clear()
+    reset_financial_isolation()
+    # Parches solo en el módulo marketplace (no stubear wallet.servicio global).
+    market.get_balance = fake_get_balance  # type: ignore
+    market.apply_transaction = fake_apply_transaction  # type: ignore
+
+
+def sale_ledger_id(order_id: str, product_id: str) -> str:
+    return f"sale_{order_id}_{product_id}"[:64]
+
+
+def refund_ledger_id(purchase_id: str) -> str:
+    return f"refund_{purchase_id}"[:64]
+
+
+def chargeback_ledger_id(payment_id: str, product_id: str = "") -> str:
+    raw = f"cb_{payment_id}_{product_id}" if product_id else f"cb_{payment_id}"
+    return raw[:64]
+
+
+def split_revenue(gross: float, publisher_share_pct: float):
+    r = split_flat(gross, publisher_share_pct)
+    return r.gross, r.platform_fee, r.publisher_net, r.platform_take_rate_pct
 
 
 def run(coro):
-    return asyncio.get_event_loop().run_until_complete(coro)
+    return run_coro(coro)
 
 
 def test_revenue_share_flow():
@@ -137,8 +138,6 @@ def test_webhook_idempotency():
 
 
 def test_marketplace_buy_idempotent_and_fees():
-    _WALLETS.clear()
-    _WALLET_TX.clear()
     _reset_mkt_db()
 
     seller = "seller1"
@@ -158,7 +157,6 @@ def test_marketplace_buy_idempotent_and_fees():
 
 
 def test_marketplace_double_buy_blocked():
-    _WALLETS.clear()
     _reset_mkt_db()
     seller, buyer, buyer2 = "s2", "b2", "b3"
     _WALLETS[buyer] = 50
@@ -194,11 +192,6 @@ def test_wallet_debit_credit_conceptual():
 
 
 if __name__ == "__main__":
-    try:
-        asyncio.get_event_loop()
-    except RuntimeError:
-        asyncio.set_event_loop(asyncio.new_event_loop())
-
     tests = [v for k, v in list(globals().items()) if k.startswith("test_") and callable(v)]
     failed = 0
     for fn in tests:

@@ -8,11 +8,20 @@ import asyncio
 import os
 import sys
 import types
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+_TESTS_DIR = Path(__file__).resolve().parent
+if str(_TESTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TESTS_DIR))
+
+from isolation_helpers import reset_financial_isolation, run_coro  # noqa: E402
+
+
 async def _noop(*a, **k):
     return True
+
 
 _kp = types.ModuleType("shared.kafka_producer")
 _kp.kafka_send = _noop
@@ -20,7 +29,42 @@ _kp.start_producer = _noop
 _kp.stop_producer = _noop
 sys.modules["shared.kafka_producer"] = _kp
 
-# Stub wallet BEFORE marketplace.service imports it
+if "shared.auth_deps" not in sys.modules:
+    _ad = types.ModuleType("shared.auth_deps")
+    _ad.esc = lambda s: str(s).replace("'", "")
+    _ad.require_token = lambda *a, **k: ("", "u")
+    sys.modules["shared.auth_deps"] = _ad
+
+if "shared.cliente_pinot" not in sys.modules:
+    _cp = types.ModuleType("shared.cliente_pinot")
+
+    async def _pq(*a, **k):
+        return []
+
+    _cp.pinot_query = _pq
+    sys.modules["shared.cliente_pinot"] = _cp
+
+# Stub financial_audit solo si aún no está cargado (no contaminar suite conjunta).
+if "checkout.financial_audit" not in sys.modules:
+    _fa = types.ModuleType("checkout.financial_audit")
+
+    def audit_event(**kwargs):
+        return {"ok": True, **{k: kwargs.get(k) for k in ("actor_id", "action")}}
+
+    _fa.audit_event = audit_event
+    _fa.list_audit = lambda limit=100: []
+    sys.modules["checkout.financial_audit"] = _fa
+
+from checkout.revenue_share import split_flat, split_steam_tiers  # noqa: E402
+from checkout.webhook_idempotency import process_once  # noqa: E402
+from tax.engine import calculate_tax  # noqa: E402
+from fraud.service import RuleBasedFraudDetector  # noqa: E402
+from security.rate_limit import rate_limit  # noqa: E402
+from marketplace.fees_calc import fee_breakdown  # noqa: E402
+from marketplace import service as market  # noqa: E402
+from marketplace import durable_store as mstore  # noqa: E402
+from fastapi import HTTPException  # noqa: E402
+
 _WALLETS: dict[str, float] = {}
 _WALLET_TX: dict[str, str] = {}
 
@@ -41,38 +85,8 @@ async def fake_apply(uid, amount, tx_type, reference_id="", idempotency_key=""):
     return _WALLETS[uid], tx
 
 
-_ws = types.ModuleType("wallet.servicio")
-_ws.apply_transaction = fake_apply
-_ws.get_balance = fake_get_balance
-sys.modules["wallet.servicio"] = _ws
-sys.modules["wallet"] = types.ModuleType("wallet")
-
-# Stub financial_audit (no bcrypt chain)
-_fa = types.ModuleType("checkout.financial_audit")
-
-def audit_event(**kwargs):
-    return {"ok": True, **{k: kwargs.get(k) for k in ("actor_id", "action")}}
-
-_fa.audit_event = audit_event
-_fa.list_audit = lambda limit=100: []
-sys.modules["checkout.financial_audit"] = _fa
-
-from checkout.revenue_share import split_flat, split_steam_tiers  # noqa: E402
-from checkout.webhook_idempotency import process_once  # noqa: E402
-from tax.engine import calculate_tax  # noqa: E402
-from fraud.service import RuleBasedFraudDetector  # noqa: E402
-from security.rate_limit import rate_limit  # noqa: E402
-from marketplace.fees_calc import fee_breakdown  # noqa: E402
-from marketplace import service as market  # noqa: E402
-from marketplace import durable_store as mstore  # noqa: E402
-from fastapi import HTTPException  # noqa: E402
-
-market.get_balance = fake_get_balance  # type: ignore
-market.apply_transaction = fake_apply  # type: ignore
-
-
 def run(c):
-    return asyncio.get_event_loop().run_until_complete(c)
+    return run_coro(c)
 
 
 RESULTS = []
@@ -89,22 +103,12 @@ def check(name: str, fn):
 
 
 def reset_market():
+    """Limpieza local unificada con el aislamiento central."""
     _WALLETS.clear()
     _WALLET_TX.clear()
-    import tempfile
-    from pathlib import Path
-    from ledger.sqlite_store import init_ledger
-    import ledger.sqlite_store as ls
-
-    tmp = Path(tempfile.mkdtemp(prefix="gm_mkt_"))
-    os.environ["FINANCIAL_LEDGER_PATH"] = str(tmp / "ledger.sqlite3")
-    ls._INITIALIZED = False
-    init_ledger()
-    mstore._INITIALIZED = False
-    p = Path(mstore._db_path())
-    if p.exists():
-        p.unlink()
-    mstore.init_marketplace_store()
+    reset_financial_isolation()
+    market.get_balance = fake_get_balance  # type: ignore
+    market.apply_transaction = fake_apply  # type: ignore
 
 
 def test_fees_10():
@@ -188,11 +192,6 @@ def test_idempotent_buy_no_double_money():
 
 def test_webhook_duplicate():
     reset_market()
-    from ledger.sqlite_store import init_ledger
-    import ledger.sqlite_store as ls
-
-    ls._INITIALIZED = False
-    init_ledger()
     n = {"c": 0}
 
     def h():
@@ -259,11 +258,6 @@ def test_balances_match_fees_ledger_concept():
 
 
 if __name__ == "__main__":
-    try:
-        asyncio.get_event_loop()
-    except RuntimeError:
-        asyncio.set_event_loop(asyncio.new_event_loop())
-
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):
             check(name, fn)
