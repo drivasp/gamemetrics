@@ -39,6 +39,11 @@ export class StoreCatalogComponent implements OnInit, OnDestroy {
   selectedPrice = '';
   orderBy = 'rating';
 
+  /** Drawer de filtros: cerrado por defecto; hover (desktop) o botón (móvil). */
+  sidebarOpen = false;
+  private sidebarPinned = false;
+  private sidebarCloseTimer: ReturnType<typeof setTimeout> | null = null;
+
   readonly orderOptions = [
     { value: 'rating',     label: 'Rating' },
     { value: 'metacritic', label: 'Metacritic' },
@@ -51,11 +56,6 @@ export class StoreCatalogComponent implements OnInit, OnDestroy {
   private searchSubject = new Subject<string>();
   private fetchRequest$ = new Subject<void>();
   private subs = new Subscription();
-
-  /** Panel de filtros: oculto por defecto; se abre al hover del borde izquierdo. */
-  sidebarOpen = false;
-  private sidebarCloseTimer: ReturnType<typeof setTimeout> | null = null;
-  private readonly sidebarCloseDelayMs = 220;
 
   get totalPages(): number { return Math.ceil(this.totalCount / this.pageSize); }
 
@@ -146,17 +146,24 @@ export class StoreCatalogComponent implements OnInit, OnDestroy {
   }
 
   scheduleCloseSidebar(): void {
+    if (this.sidebarPinned) return;
     this.clearSidebarCloseTimer();
     this.sidebarCloseTimer = setTimeout(() => {
       this.sidebarOpen = false;
       this.sidebarCloseTimer = null;
       this.cdr.detectChanges();
-    }, this.sidebarCloseDelayMs);
+    }, 220);
   }
 
   toggleSidebar(): void {
-    this.clearSidebarCloseTimer();
-    this.sidebarOpen = !this.sidebarOpen;
+    if (this.sidebarOpen) {
+      this.sidebarPinned = false;
+      this.sidebarOpen = false;
+      this.clearSidebarCloseTimer();
+      return;
+    }
+    this.sidebarPinned = true;
+    this.openSidebar();
   }
 
   private clearSidebarCloseTimer(): void {

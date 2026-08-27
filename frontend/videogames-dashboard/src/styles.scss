@@ -59,30 +59,28 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 1.25rem;
-  gap: 0.6rem;
+  padding: 0.75rem 2rem;
+  gap: 1rem;
 }
 
 .steam-tabs {
   display: flex;
-  gap: 0.1rem;
+  gap: 0.35rem;
   flex: 1;
-  min-width: 0;
   justify-content: center;
   align-items: center;
 
   .dashboard-back-link {
     color: #66c0f4;
     text-decoration: none;
-    font-size: 0.74rem;
+    font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.02em;
-    padding: 0.4rem 0.55rem;
+    padding: 0.45rem 0.85rem;
     border: 1px solid rgba(102, 192, 244, 0.35);
     border-radius: 4px;
-    margin-right: 0.4rem;
+    margin-right: 0.75rem;
     white-space: nowrap;
-    flex-shrink: 0;
     transition: background 0.15s, color 0.15s;
     display: inline-flex;
     align-items: center;
@@ -94,31 +92,14 @@ body {
     }
   }
 
-  // Solo los tabs de texto son scrolleables — el mega-menú queda fuera de
-  // este contenedor para que su panel absolute no quede clipeado por el
-  // overflow (cualquier overflow != visible clipea descendientes position:absolute).
-  .tabs-scroll {
-    display: flex;
-    gap: 0.1rem;
-    align-items: center;
-    min-width: 0;
-    overflow-x: auto;
-    scrollbar-width: thin;
-
-    &::-webkit-scrollbar { height: 4px; }
-    &::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 2px; }
-  }
-
   a {
     color: #8f98a0;
     text-decoration: none;
-    font-size: 0.74rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.02em;
-    padding: 0.45rem 0.5rem;
+    letter-spacing: 0.06em;
+    padding: 0.45rem 1rem;
     border-radius: 2px;
-    flex-shrink: 0;
-    white-space: nowrap;
     transition: color 0.15s, background 0.15s;
 
     &:hover { color: #fff; background: rgba(255,255,255,0.06); }
@@ -128,17 +109,16 @@ body {
 
 .navbar-auth {
   margin-left: auto;
-  flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.75rem;
 
   .steam-cart, .wallet-link, .gifts-link {
     color: #c7d5e0 !important;
     text-decoration: none;
     font-size: 0.85rem;
     font-weight: 600;
-    padding: 0.4rem;
+    padding: 0.35rem 0.75rem;
     border-radius: 4px;
     transition: background 0.15s;
     display: inline-flex;
@@ -148,8 +128,6 @@ body {
     &:hover { background: rgba(255,255,255,0.08); }
     &.active { color: #66c0f4 !important; }
   }
-
-  .wallet-link { padding: 0.35rem 0.6rem; }
 
   .wallet-link {
     color: #beee11 !important;
@@ -501,15 +479,17 @@ body {
 .mega-menu-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 0;
+  gap: 6px;
   background: transparent;
   border: none;
   color: #8f98a0;
-  padding: 0.45rem 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.45rem 0.85rem;
   border-radius: 2px;
   cursor: pointer;
   white-space: nowrap;
-  flex-shrink: 0;
   transition: color 0.15s, background 0.15s;
 
   &:hover, &[aria-expanded="true"] {

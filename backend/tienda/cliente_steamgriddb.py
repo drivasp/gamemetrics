@@ -1,4 +1,4 @@
-﻿"""
+"""
 Cliente SteamGridDB — fuente de portadas de la tienda GameMetrics.
 
 Especializada en grids estilo Steam. Circuit breaker + timeout corto para que

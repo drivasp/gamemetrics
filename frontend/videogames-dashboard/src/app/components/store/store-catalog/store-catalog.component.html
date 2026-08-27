@@ -1,33 +1,21 @@
 <div class="catalog-layout" [class.sidebar-open]="sidebarOpen">
 
-  <!-- Zona sensible + panel (desktop hover) -->
+  <!-- Zona sensible + panel de filtros (hover desktop) -->
   <div
     class="sidebar-dock"
     (mouseenter)="openSidebar()"
     (mouseleave)="scheduleCloseSidebar()">
 
-    <div class="sidebar-edge" aria-hidden="true" title="Filtros">
+    <div class="sidebar-edge" aria-hidden="true" title="Abrir filtros">
       <span class="edge-hint">Filtros</span>
     </div>
 
     <aside class="sidebar" [class.is-open]="sidebarOpen" [attr.aria-hidden]="!sidebarOpen">
-
-      <div class="filter-group">
-        <label class="filter-label">Buscar</label>
-        <input
-          type="text"
-          class="search-input"
-          placeholder="Nombre del juego..."
-          [ngModel]="search"
-          (ngModelChange)="onSearchInput($event)"
-          (focus)="openSidebar()">
-      </div>
-
-      <div class="filter-group">
-        <label class="filter-label">Ordenar por</label>
-        <select class="filter-select" [(ngModel)]="orderBy" (change)="onOrderChange()" (focus)="openSidebar()">
-          <option *ngFor="let o of orderOptions" [value]="o.value">{{ o.label }}</option>
-        </select>
+      <div class="sidebar-head">
+        <span class="sidebar-title">Filtros</span>
+        <button type="button" class="sidebar-close" (click)="toggleSidebar()" aria-label="Cerrar filtros">
+          <mat-icon class="gm-icon-sm">close</mat-icon>
+        </button>
       </div>
 
       <div class="filter-group">
@@ -84,7 +72,6 @@
     </aside>
   </div>
 
-  <!-- Botón móvil / acceso explícito -->
   <button
     type="button"
     class="sidebar-toggle"
@@ -98,10 +85,29 @@
 
   <div class="sidebar-backdrop" *ngIf="sidebarOpen" (click)="toggleSidebar()"></div>
 
-  <!-- ── Main ── -->
   <main class="catalog-main">
 
     <div class="catalog-bar">
+      <div class="catalog-search-row">
+        <div class="search-wrap">
+          <mat-icon class="gm-icon-sm search-icon">search</mat-icon>
+          <input
+            type="text"
+            class="search-input main-search"
+            placeholder="Buscar juego por nombre..."
+            [ngModel]="search"
+            (ngModelChange)="onSearchInput($event)"
+            aria-label="Buscar juego">
+        </div>
+        <select
+          class="filter-select order-select"
+          [(ngModel)]="orderBy"
+          (change)="onOrderChange()"
+          aria-label="Ordenar por">
+          <option *ngFor="let o of orderOptions" [value]="o.value">{{ o.label }}</option>
+        </select>
+      </div>
+
       <span class="showing-count" *ngIf="!loading && !errorMsg && totalCount > 0">
         Mostrando {{ showingFrom }}–{{ showingTo }} de {{ totalCount | number }} juegos
       </span>
