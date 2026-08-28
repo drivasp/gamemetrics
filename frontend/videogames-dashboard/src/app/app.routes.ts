@@ -6,6 +6,11 @@ import { StoreHomeComponent } from './components/store/store-home/store-home.com
 import { StoreCatalogComponent } from './components/store/store-catalog/store-catalog.component';
 import { StoreGameDetailComponent } from './components/store/store-game-detail/store-game-detail.component';
 import { ProfileComponent } from './components/auth/profile/profile.component';
+import { ResetPasswordComponent } from './components/auth/reset-password/reset-password.component';
+import { OAuthCallbackComponent } from './components/auth/oauth-callback/oauth-callback.component';
+import { AboutComponent } from './components/about/about.component';
+import { HowItWorksComponent } from './components/about/how-it-works.component';
+import { ContactComponent } from './components/about/contact.component';
 import { CartComponent } from './components/cart/cart.component';
 import { LibraryComponent } from './components/library/library.component';
 import { PaymentComponent } from './components/payment/payment.component';
@@ -78,4 +83,9 @@ export const routes: Routes = [
       { path: 'rewards', component: AccountRewardsComponent },
     ],
   },
+  { path: 'reset-password', component: ResetPasswordComponent },
+  { path: 'oauth-callback', component: OAuthCallbackComponent },
+  { path: 'about', component: AboutComponent },
+  { path: 'how-it-works', component: HowItWorksComponent },
+  { path: 'contact', component: ContactComponent },
 ];

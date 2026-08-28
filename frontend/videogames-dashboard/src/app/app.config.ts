@@ -1,13 +1,16 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
+import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 import { providePrimeNG } from 'primeng/config';
 import { definePreset } from '@primeng/themes';
 import Aura from '@primeng/themes/aura';
+import { provideTranslateService } from '@ngx-translate/core';
+import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 
 import { routes } from './app.routes';
+import { getStoredLang } from './services/language.service';
 
 // Preset de marca GameMetrics: el índigo #6366f1 (--accent existente) como
 // primario de PrimeNG en toda su rampa 50-950. El resto (superficies, texto)
@@ -34,7 +37,11 @@ const GameMetricsPreset = definePreset(Aura, {
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    provideZonelessChangeDetection(),
+    provideRouter(
+      routes,
+      withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
+    ),
     provideHttpClient(),
     provideAnimationsAsync(),
     provideCharts(withDefaultRegisterables()),
@@ -47,5 +54,7 @@ export const appConfig: ApplicationConfig = {
         },
       },
     }),
+    provideTranslateService({ lang: getStoredLang(), fallbackLang: 'es' }),
+    provideTranslateHttpLoader(),
   ],
 };

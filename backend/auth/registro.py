@@ -1,3 +1,4 @@
+import secrets
 import time
 
 from fastapi import APIRouter, HTTPException
@@ -21,10 +22,13 @@ def _esc(s: str) -> str:
 async def _create_user(
     *,
     email: str,
-    password: str,
+    password: str | None,
     display_name: str | None,
     country_code: str,
     role: str,
+    auth_provider: str = "email",
+    provider_id: str | None = None,
+    avatar: str = "",
 ) -> AuthResponseDTO:
     country = normalize_country(country_code)
     if country not in {c["country_code"] for c in list_countries()}:
@@ -50,7 +54,9 @@ async def _create_user(
         print("[auth] Pinot down en register — usando cache + Kafka")
 
     user_id = new_id()
-    password_hash = hash_password(password)
+    # Cuentas sociales no traen password: se genera un hash aleatorio no
+    # utilizable (nadie lo conoce) y se marcan con auth_provider.
+    password_hash = hash_password(password) if password else hash_password(secrets.token_urlsafe(32))
     now_ms = int(time.time() * 1000)
 
     await kafka_send("fact_users", user_id, {
@@ -59,7 +65,11 @@ async def _create_user(
         "password_hash": password_hash,
         "display_name": display_name or "",
         "bio": "",
-        "avatar": "",
+        "avatar": avatar or "",
+        "auth_provider": auth_provider,
+        "provider_id": provider_id or "",
+        "reset_token": "",
+        "reset_token_expiry": 0,
         "deleted": False,
         "created_at": now_ms,
     })
@@ -68,6 +78,9 @@ async def _create_user(
         email=email,
         password_hash=password_hash,
         display_name=display_name or "",
+        avatar=avatar or "",
+        auth_provider=auth_provider,
+        provider_id=provider_id or "",
         created_at=now_ms,
     )
 
@@ -90,9 +103,10 @@ async def _create_user(
             email=email,
             display_name=display_name or None,
             bio=None,
-            avatar=None,
+            avatar=avatar or None,
             country_code=loc.country_code,
             role=role,
+            auth_provider=auth_provider,
         ),
     )
 

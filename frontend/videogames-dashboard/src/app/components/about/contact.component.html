@@ -1,0 +1,46 @@
+<div class="page-shell narrow">
+  <header class="page-hero">
+    <span class="hero-logo"><mat-icon class="gm-icon-xl">mail</mat-icon></span>
+    <h1>{{ 'CONTACT_PAGE.TITLE' | translate }}</h1>
+    <p class="hero-subtitle">{{ 'CONTACT_PAGE.SUBTITLE' | translate }}</p>
+  </header>
+
+  <div class="page-card contact-card">
+    <ng-container *ngIf="!sent; else successBlock">
+      <form (ngSubmit)="submit()" class="contact-form">
+        <div class="field-float">
+          <mat-icon class="field-icon gm-icon-sm">person</mat-icon>
+          <input type="text" id="cName" [(ngModel)]="name" name="cName" placeholder=" ">
+          <label for="cName">{{ 'CONTACT_PAGE.FIELD_NAME' | translate }}</label>
+        </div>
+        <div class="field-float">
+          <mat-icon class="field-icon gm-icon-sm">mail</mat-icon>
+          <input type="email" id="cEmail" [(ngModel)]="email" name="cEmail" placeholder=" " autocomplete="email">
+          <label for="cEmail">{{ 'CONTACT_PAGE.FIELD_EMAIL' | translate }}</label>
+        </div>
+        <div class="field-float">
+          <textarea id="cMessage" [(ngModel)]="message" name="cMessage" rows="5" placeholder=" "></textarea>
+          <label for="cMessage" class="textarea-label">{{ 'CONTACT_PAGE.FIELD_MESSAGE' | translate }}</label>
+        </div>
+
+        <div class="error-msg" *ngIf="errorMsg">
+          <mat-icon class="gm-icon-sm">error_outline</mat-icon>{{ errorMsg }}
+        </div>
+
+        <button type="submit" class="btn-primary" [disabled]="sending">
+          <span *ngIf="!sending">{{ 'CONTACT_PAGE.SUBMIT' | translate }}</span>
+          <span *ngIf="sending" class="spinner-inline"></span>
+        </button>
+      </form>
+    </ng-container>
+
+    <ng-template #successBlock>
+      <div class="contact-success">
+        <mat-icon class="gm-icon-xl success-icon">check_circle</mat-icon>
+        <h2>{{ 'CONTACT_PAGE.SUCCESS_TITLE' | translate }}</h2>
+        <p>{{ 'CONTACT_PAGE.SUCCESS_BODY' | translate }}</p>
+        <button type="button" class="btn-secondary" (click)="sendAnother()">{{ 'CONTACT_PAGE.SEND_ANOTHER' | translate }}</button>
+      </div>
+    </ng-template>
+  </div>
+</div>

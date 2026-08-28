@@ -34,6 +34,7 @@ from reports.router import router as reports_router
 from tax.router import router as tax_router
 from discounts.router import router as discounts_router
 from marketplace.router import router as marketplace_router
+from contact.router import router as contact_router
 from security.middleware import FinancialRateLimitMiddleware
 
 
@@ -86,3 +87,4 @@ app.include_router(reports_router)
 app.include_router(tax_router)
 app.include_router(marketplace_router)
 app.include_router(discounts_router)
+app.include_router(contact_router)

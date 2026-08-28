@@ -1,23 +1,11 @@
-"""Resolución de portadas: SteamGridDB (principal) + RAWG (respaldo, si algún
-día vuelve a estar disponible) + placeholder SVG local."""
+"""Resolución de portadas: SteamGridDB + placeholder SVG local (sin RAWG)."""
 from __future__ import annotations
 
 import urllib.parse
 
-from tienda.cliente_rawg import get_cover_url as _get_cover_url_rawg
-from tienda.cliente_steamgriddb import get_cover_url as _get_cover_url_sgdb
+from tienda.cliente_steamgriddb import get_cover_url
 
 _cover_cache: dict[str, str] = {}
-
-
-async def get_cover_url(slug: str, name: str = "") -> str | None:
-    """SteamGridDB primero (fuente activa); RAWG como respaldo secundario --
-    ambos tienen su propio circuit breaker, así que probar los dos cuando el
-    primero falla no añade latencia perceptible (timeout corto + cooldown)."""
-    url = await _get_cover_url_sgdb(slug, name)
-    if url:
-        return url
-    return await _get_cover_url_rawg(slug, name)
 
 
 def placeholder_image(name: str, slug: str = "") -> str:
@@ -29,8 +17,8 @@ def placeholder_image(name: str, slug: str = "") -> str:
 
 def cover_proxy_url(name: str, slug: str = "") -> str:
     """
-    URL lazy: el navegador pide la portada; el backend consulta RAWG y redirige.
-    Así el listado de tienda responde rápido y las imágenes llegan igual.
+    URL lazy: el navegador pide la portada; el backend consulta SteamGridDB
+    y redirige. Así el listado de tienda responde rápido.
     """
     key = slug or name[:40]
     title = urllib.parse.quote(name[:40], safe="")
@@ -58,11 +46,10 @@ def svg_placeholder(title: str) -> str:
         .replace(">", "&gt;")
         .replace('"', "&quot;")
     )
-    # Dos líneas si el nombre es largo
     if len(raw) > 22:
         cut = raw[:22].rsplit(" ", 1)[0] or raw[:22]
         line1 = cut.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-        rest = raw[len(cut):].strip()[:22]
+        rest = raw[len(cut) :].strip()[:22]
         line2 = rest.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         text_block = (
             f'<text x="300" y="195" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif" '

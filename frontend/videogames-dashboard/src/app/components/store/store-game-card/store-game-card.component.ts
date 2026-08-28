@@ -2,13 +2,14 @@ import { Component, Input, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
+import { TranslatePipe } from '@ngx-translate/core';
 import { StoreGame } from '../../../services/store.service';
 import { GameCoverComponent } from '../../../shared/game-cover/game-cover.component';
 
 @Component({
   selector: 'app-game-card',
   standalone: true,
-  imports: [CommonModule, MatIconModule, GameCoverComponent],
+  imports: [CommonModule, MatIconModule, GameCoverComponent, TranslatePipe],
   templateUrl: './store-game-card.component.html',
   styleUrl: './store-game-card.component.scss',
 })
@@ -32,7 +33,6 @@ export class StoreGameCardComponent {
   }
 
   get priceLabel(): string {
-    if (this.game.is_free) return 'GRATIS';
     return '$' + this.game.price.toFixed(2);
   }
 

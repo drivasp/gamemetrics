@@ -1,0 +1,15 @@
+<div class="callback-page">
+  <div class="callback-card">
+    <ng-container *ngIf="status === 'loading'">
+      <span class="spinner"></span>
+      <p>Completando inicio de sesión...</p>
+    </ng-container>
+
+    <ng-container *ngIf="status === 'error'">
+      <mat-icon class="gm-icon-xl error-icon">error_outline</mat-icon>
+      <h2>No se pudo iniciar sesión</h2>
+      <p>{{ errorMsg }}</p>
+      <button type="button" class="btn-primary" (click)="goHome()">Volver al inicio</button>
+    </ng-container>
+  </div>
+</div>

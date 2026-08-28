@@ -24,7 +24,7 @@
     <span class="discount-pill" *ngIf="game.discount_pct && game.discount_pct > 0">-{{ game.discount_pct }}%</span>
   </div>
   <div class="card-overlay">
-    <p class="card-genre">{{ displayGenres || 'Videojuego' }}</p>
+    <p class="card-genre">{{ displayGenres || ('STORE.GAME_FALLBACK' | translate) }}</p>
     <h3 class="card-name">{{ game.name }}</h3>
     <div class="card-row">
       <span class="card-rating">
@@ -33,7 +33,7 @@
       </span>
       <div class="price-wrap">
         <span class="orig" *ngIf="originalPriceLabel">{{ originalPriceLabel }}</span>
-        <span class="card-price" [class.free]="game.is_free">{{ priceLabel }}</span>
+        <span class="card-price" [class.free]="game.is_free">{{ game.is_free ? ('STORE.FREE' | translate) : priceLabel }}</span>
       </div>
     </div>
   </div>

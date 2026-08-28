@@ -26,6 +26,7 @@
   "/family": { "target": "http://localhost:8080", "changeOrigin": true },
   "/api-keys": { "target": "http://localhost:8080", "changeOrigin": true },
   "/search": { "target": "http://localhost:8080", "changeOrigin": true },
+  "/contact": { "target": "http://localhost:8080", "changeOrigin": true },
 
 
   "/static": { "target": "http://localhost:8080", "changeOrigin": true },

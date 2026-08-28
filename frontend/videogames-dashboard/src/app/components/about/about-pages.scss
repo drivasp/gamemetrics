@@ -1,0 +1,299 @@
+:host {
+  --auth-accent: var(--accent, #6366f1);
+  --auth-cyan: #06b6d4;
+  display: block;
+}
+
+.page-shell {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+
+  &.narrow { max-width: 560px; }
+}
+
+.page-hero {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.hero-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--auth-accent), var(--auth-cyan));
+  color: #fff;
+  margin-bottom: 18px;
+}
+
+.page-hero h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary, #fff);
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+
+.hero-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted, #8f98a0);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+
+  &.two-col { grid-template-columns: repeat(2, 1fr); }
+
+  @media (max-width: 680px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.page-card {
+  background: var(--bg-secondary, #1a1a2e);
+  border: 1px solid var(--border-color, #2a2a3e);
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.card-icon {
+  color: var(--auth-accent);
+  font-size: 32px !important;
+  width: 32px !important;
+  height: 32px !important;
+  margin-bottom: 14px;
+}
+
+.page-card h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary, #fff);
+  margin: 0 0 10px;
+}
+
+.page-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary, #ccc);
+  line-height: 1.6;
+  margin: 0;
+}
+
+// ── Cómo funciona: pasos numerados ──────────────────────────────────────
+.steps-list {
+  list-style: none;
+  counter-reset: step;
+  margin: 0 0 40px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  li {
+    background: var(--bg-secondary, #1a1a2e);
+    border: 1px solid var(--border-color, #2a2a3e);
+    border-left: 3px solid var(--auth-accent);
+    border-radius: 10px;
+    padding: 20px 24px;
+  }
+
+  h2 {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--text-primary, #fff);
+    margin: 0 0 8px;
+  }
+
+  p {
+    font-size: 0.88rem;
+    color: var(--text-secondary, #ccc);
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+// ── Valores ──────────────────────────────────────────────────────────────
+.values-section h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary, #fff);
+  margin: 0 0 16px;
+  text-align: center;
+}
+
+.values-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 560px;
+  margin: 0 auto;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--text-secondary, #ccc);
+
+    mat-icon { color: #22c55e; flex-shrink: 0; }
+  }
+}
+
+// ── Contacto ─────────────────────────────────────────────────────────────
+.contact-card { padding: 32px; }
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field-float {
+  position: relative;
+
+  .field-icon {
+    position: absolute;
+    left: 12px;
+    top: 22px;
+    color: var(--text-muted, #888);
+    pointer-events: none;
+  }
+
+  input, textarea {
+    width: 100%;
+    background: var(--bg-primary, #0f0f0f);
+    border: 1.5px solid var(--border-color, #333);
+    border-radius: 8px;
+    color: var(--text-primary, #fff);
+    font-size: 0.92rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s;
+    resize: vertical;
+
+    &::placeholder { color: transparent; }
+    &:focus { border-color: var(--auth-accent); }
+  }
+
+  input {
+    padding: 18px 14px 6px 40px;
+
+    &:focus + label,
+    &:not(:placeholder-shown) + label {
+      top: 8px;
+      font-size: 0.66rem;
+      color: var(--auth-accent);
+    }
+  }
+
+  textarea {
+    padding: 20px 14px 8px;
+    min-height: 110px;
+
+    &:focus + label,
+    &:not(:placeholder-shown) + label {
+      top: 8px;
+      font-size: 0.66rem;
+      color: var(--auth-accent);
+    }
+  }
+
+  label {
+    position: absolute;
+    left: 40px;
+    top: 18px;
+    font-size: 0.88rem;
+    color: var(--text-muted, #888);
+    pointer-events: none;
+    transition: top 0.15s, font-size 0.15s, color 0.15s;
+
+    &.textarea-label { left: 14px; }
+  }
+}
+
+.error-msg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(233, 69, 96, 0.12);
+  border: 1px solid rgba(233, 69, 96, 0.35);
+  border-radius: 6px;
+  color: #e94560;
+  font-size: 0.82rem;
+  padding: 9px 12px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--auth-accent), var(--auth-cyan));
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 13px;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+
+  &:hover:not(:disabled) { opacity: 0.92; transform: translateY(-1px); }
+  &:disabled { opacity: 0.55; cursor: not-allowed; }
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1.5px solid var(--border-color, #333);
+  border-radius: 8px;
+  color: var(--text-primary, #fff);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 11px 20px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+
+  &:hover { border-color: var(--auth-accent); background: rgba(99, 102, 241, 0.08); }
+}
+
+.spinner-inline {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.contact-success {
+  text-align: center;
+  padding: 12px 0;
+
+  .success-icon { color: #22c55e; margin-bottom: 8px; }
+
+  h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary, #fff);
+    margin: 0 0 8px;
+  }
+
+  p {
+    font-size: 0.9rem;
+    color: var(--text-muted, #8f98a0);
+    margin: 0 0 20px;
+    line-height: 1.5;
+  }
+}

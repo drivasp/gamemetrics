@@ -1,16 +1,20 @@
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { AuthService } from '../../../services/auth.service';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { AuthService, OAuthProviderId } from '../../../services/auth.service';
 import { LocaleService, CountryLocale } from '../../../services/locale.service';
 import { MatIconModule } from '@angular/material/icon';
 import { ModalService } from '../../../services/modal.service';
 import { Router } from '@angular/router';
+import { evaluatePasswordStrength, PasswordStrengthResult } from '../../../shared/utils/password-strength';
+
+type AuthView = 'login' | 'register' | 'forgot' | 'forgot-sent';
 
 @Component({
   selector: 'app-auth-modal',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatIconModule],
+  imports: [CommonModule, FormsModule, MatIconModule, TranslatePipe],
   templateUrl: './auth-modal.component.html',
   styleUrl: './auth-modal.component.scss',
 })
@@ -20,11 +24,13 @@ export class AuthModalComponent implements OnInit {
   private modal = inject(ModalService);
   private router = inject(Router);
   private cdr = inject(ChangeDetectorRef);
+  private translate = inject(TranslateService);
 
   isOpen = false;
-  activeTab: 'login' | 'register' = 'login';
+  view: AuthView = 'login';
   loading = false;
   errorMsg = '';
+  successMsg = '';
 
   loginEmail = '';
   loginPassword = '';
@@ -39,6 +45,14 @@ export class AuthModalComponent implements OnInit {
   regCountry = '';
   countries: CountryLocale[] = [];
 
+  forgotEmail = '';
+
+  countryQuery = '';
+  countryDropdownOpen = false;
+
+  oauthProviders: Record<OAuthProviderId, boolean> = { google: false, discord: false };
+  oauthProvidersLoaded = false;
+
   ngOnInit(): void {
     this.locale.loadCountries();
     this.locale.countriesList$.subscribe(list => {
@@ -47,14 +61,48 @@ export class AuthModalComponent implements OnInit {
     });
     this.modal.authModalOpen$.subscribe(open => {
       this.isOpen = open;
+      if (open) this._loadOAuthProviders();
       if (!open) this._reset();
       this.cdr.detectChanges();
     });
   }
 
-  setTab(tab: 'login' | 'register'): void {
-    this.activeTab = tab;
+  private _loadOAuthProviders(): void {
+    if (this.oauthProvidersLoaded) return;
+    this.auth.oauthProviderStatus().subscribe({
+      next: (status) => {
+        this.oauthProviders = status;
+        this.oauthProvidersLoaded = true;
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.oauthProviders = { google: false, discord: false };
+        this.oauthProvidersLoaded = true;
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
+  get passwordStrength(): PasswordStrengthResult {
+    return evaluatePasswordStrength(this.regPassword);
+  }
+
+  get filteredCountries(): CountryLocale[] {
+    const q = this.countryQuery.trim().toLowerCase();
+    if (!q) return this.countries;
+    return this.countries.filter(c =>
+      c.name.toLowerCase().includes(q) || c.country_code.toLowerCase().includes(q)
+    );
+  }
+
+  get selectedCountry(): CountryLocale | undefined {
+    return this.countries.find(c => c.country_code === this.regCountry);
+  }
+
+  setView(view: AuthView): void {
+    this.view = view;
     this.errorMsg = '';
+    this.successMsg = '';
   }
 
   close(): void {
@@ -67,9 +115,25 @@ export class AuthModalComponent implements OnInit {
     }
   }
 
+  continueWithOAuth(provider: OAuthProviderId): void {
+    if (!this.oauthProviders[provider]) return;
+    window.location.href = this.auth.oauthLoginUrl(provider);
+  }
+
+  toggleCountryDropdown(): void {
+    this.countryDropdownOpen = !this.countryDropdownOpen;
+    if (this.countryDropdownOpen) this.countryQuery = '';
+  }
+
+  selectCountry(c: CountryLocale): void {
+    this.regCountry = c.country_code;
+    this.countryDropdownOpen = false;
+    this.countryQuery = '';
+  }
+
   login(): void {
     if (!this.loginEmail || !this.loginPassword) {
-      this.errorMsg = 'Completa todos los campos';
+      this.errorMsg = this.translate.instant('AUTH.ERRORS.FILL_ALL_FIELDS');
       return;
     }
     this.loading = true;
@@ -85,7 +149,7 @@ export class AuthModalComponent implements OnInit {
       },
       error: (err) => {
         this.loading = false;
-        this.errorMsg = this._errDetail(err) || 'Email o contraseña incorrectos';
+        this.errorMsg = this._errDetail(err) || this.translate.instant('AUTH.ERRORS.LOGIN_FAILED');
         this.cdr.detectChanges();
       },
     });
@@ -93,15 +157,15 @@ export class AuthModalComponent implements OnInit {
 
   register(): void {
     if (!this.regDisplayName || !this.regEmail || !this.regPassword || !this.regCountry) {
-      this.errorMsg = 'Completa todos los campos, incluido el país de residencia';
+      this.errorMsg = this.translate.instant('AUTH.ERRORS.FILL_ALL_FIELDS_REGISTER');
       return;
     }
-    if (this.regPassword.length < 8) {
-      this.errorMsg = 'La contraseña debe tener al menos 8 caracteres';
+    if (this.passwordStrength.score < 2) {
+      this.errorMsg = this.translate.instant('AUTH.ERRORS.WEAK_PASSWORD');
       return;
     }
     if (this.regPassword !== this.regPasswordConfirm) {
-      this.errorMsg = 'Las contraseñas no coinciden';
+      this.errorMsg = this.translate.instant('AUTH.ERRORS.PASSWORD_MISMATCH');
       return;
     }
     this.loading = true;
@@ -122,7 +186,30 @@ export class AuthModalComponent implements OnInit {
       },
       error: (err) => {
         this.loading = false;
-        this.errorMsg = this._errDetail(err) || 'Error al registrar usuario';
+        this.errorMsg = this._errDetail(err) || this.translate.instant('AUTH.ERRORS.REGISTER_FAILED');
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
+  sendForgotPassword(): void {
+    if (!this.forgotEmail) {
+      this.errorMsg = this.translate.instant('AUTH.ERRORS.EMPTY_EMAIL');
+      return;
+    }
+    this.loading = true;
+    this.errorMsg = '';
+    this.cdr.detectChanges();
+    this.auth.forgotPassword(this.forgotEmail.trim()).subscribe({
+      next: (res) => {
+        this.loading = false;
+        this.successMsg = res.message;
+        this.view = 'forgot-sent';
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        this.loading = false;
+        this.errorMsg = this._errDetail(err) || this.translate.instant('AUTH.ERRORS.FORGOT_FAILED');
         this.cdr.detectChanges();
       },
     });
@@ -144,10 +231,10 @@ export class AuthModalComponent implements OnInit {
       return d.map((x: { msg?: string }) => x?.msg || JSON.stringify(x)).join(' ');
     }
     if (err?.status === 503) {
-      return 'Servicio temporalmente no disponible. Intenta de nuevo.';
+      return this.translate.instant('AUTH.ERRORS.SERVICE_UNAVAILABLE');
     }
     if (err?.status === 0) {
-      return 'No se pudo conectar con el servidor. Revisa tu conexion.';
+      return this.translate.instant('AUTH.ERRORS.NO_CONNECTION');
     }
     return '';
   }
@@ -156,11 +243,15 @@ export class AuthModalComponent implements OnInit {
     this.loginEmail = this.loginPassword = '';
     this.regEmail = this.regPassword = this.regPasswordConfirm = this.regDisplayName = '';
     this.regCountry = '';
+    this.forgotEmail = '';
+    this.countryQuery = '';
+    this.countryDropdownOpen = false;
     this.showLoginPassword = false;
     this.showRegPassword = false;
     this.showRegPasswordConfirm = false;
     this.errorMsg = '';
+    this.successMsg = '';
     this.loading = false;
-    this.activeTab = 'login';
+    this.view = 'login';
   }
 }

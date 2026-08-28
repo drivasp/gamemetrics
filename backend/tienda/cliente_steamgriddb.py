@@ -12,6 +12,8 @@ Cómo obtener la API key (gratis):
   2. https://www.steamgriddb.com/profile/preferences/api -> "Generate API Key"
   3. Pegarla en backend/.env como STEAMGRIDDB_API_KEY=...
 """
+from __future__ import annotations
+
 import asyncio
 import os
 import time
@@ -84,7 +86,7 @@ async def get_cover_url(slug: str, name: str = "") -> str | None:
         _cover_cache[key] = None
         return None
 
-    # dimensions 600x900 = pôster vertical estilo Steam library; fallback a
+    # dimensions 600x900 = póster vertical estilo Steam library; fallback a
     # cualquier tamaño estático si no hay ese tamaño exacto para el juego.
     grids = await _sgdb_get(f"/grids/game/{game_id}?dimensions=600x900&types=static")
     grid_hits = grids.get("data") or []

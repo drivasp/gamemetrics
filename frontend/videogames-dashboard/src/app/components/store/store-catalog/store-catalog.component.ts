@@ -39,6 +39,11 @@ export class StoreCatalogComponent implements OnInit, OnDestroy {
   selectedPrice = '';
   orderBy = 'rating';
 
+  /** Drawer de filtros: cerrado por defecto; hover (desktop) o botón (móvil). */
+  sidebarOpen = false;
+  private sidebarPinned = false;
+  private sidebarCloseTimer: ReturnType<typeof setTimeout> | null = null;
+
   readonly orderOptions = [
     { value: 'rating',     label: 'Rating' },
     { value: 'metacritic', label: 'Metacritic' },
@@ -130,7 +135,43 @@ export class StoreCatalogComponent implements OnInit, OnDestroy {
     );
   }
 
-  ngOnDestroy(): void { this.subs.unsubscribe(); }
+  ngOnDestroy(): void {
+    this.clearSidebarCloseTimer();
+    this.subs.unsubscribe();
+  }
+
+  openSidebar(): void {
+    this.clearSidebarCloseTimer();
+    this.sidebarOpen = true;
+  }
+
+  scheduleCloseSidebar(): void {
+    if (this.sidebarPinned) return;
+    this.clearSidebarCloseTimer();
+    this.sidebarCloseTimer = setTimeout(() => {
+      this.sidebarOpen = false;
+      this.sidebarCloseTimer = null;
+      this.cdr.detectChanges();
+    }, 220);
+  }
+
+  toggleSidebar(): void {
+    if (this.sidebarOpen) {
+      this.sidebarPinned = false;
+      this.sidebarOpen = false;
+      this.clearSidebarCloseTimer();
+      return;
+    }
+    this.sidebarPinned = true;
+    this.openSidebar();
+  }
+
+  private clearSidebarCloseTimer(): void {
+    if (this.sidebarCloseTimer != null) {
+      clearTimeout(this.sidebarCloseTimer);
+      this.sidebarCloseTimer = null;
+    }
+  }
 
   onSearchInput(val: string): void { this.searchSubject.next(val); }
 

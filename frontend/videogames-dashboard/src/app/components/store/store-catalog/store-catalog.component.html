@@ -1,87 +1,113 @@
-<div class="catalog-layout">
+<div class="catalog-layout" [class.sidebar-open]="sidebarOpen">
 
-  <!-- ── Sidebar ── -->
-  <aside class="sidebar">
+  <!-- Zona sensible + panel de filtros (hover desktop) -->
+  <div
+    class="sidebar-dock"
+    (mouseenter)="openSidebar()"
+    (mouseleave)="scheduleCloseSidebar()">
 
-    <!-- Search -->
-    <div class="filter-group">
-      <label class="filter-label">Buscar</label>
-      <input
-        type="text"
-        class="search-input"
-        placeholder="Nombre del juego..."
-        [ngModel]="search"
-        (ngModelChange)="onSearchInput($event)">
+    <div class="sidebar-edge" aria-hidden="true" title="Abrir filtros">
+      <span class="edge-hint">Filtros</span>
     </div>
 
-    <!-- Ordenar -->
-    <div class="filter-group">
-      <label class="filter-label">Ordenar por</label>
-      <select class="filter-select" [(ngModel)]="orderBy" (change)="onOrderChange()">
-        <option *ngFor="let o of orderOptions" [value]="o.value">{{ o.label }}</option>
-      </select>
-    </div>
-
-    <!-- Precio -->
-    <div class="filter-group">
-      <label class="filter-label">Precio</label>
-      <div class="checkbox-list">
-        <button
-          *ngFor="let opt of [{v:'',l:'Todos'},{v:'free',l:'Gratis'},{v:'paid',l:'De pago'}]"
-          class="check-item"
-          [class.active]="selectedPrice === opt.v || (opt.v === '' && selectedPrice === '')"
-          (click)="selectPrice(opt.v)">
-          <span class="check-box" [class.checked]="selectedPrice === opt.v || (opt.v === '' && selectedPrice === '')">
-            <mat-icon class="gm-icon-sm">check</mat-icon>
-          </span>
-          {{ opt.l }}
+    <aside class="sidebar" [class.is-open]="sidebarOpen" [attr.aria-hidden]="!sidebarOpen">
+      <div class="sidebar-head">
+        <span class="sidebar-title">Filtros</span>
+        <button type="button" class="sidebar-close" (click)="toggleSidebar()" aria-label="Cerrar filtros">
+          <mat-icon class="gm-icon-sm">close</mat-icon>
         </button>
       </div>
-    </div>
 
-    <!-- Géneros -->
-    <div class="filter-group" *ngIf="allGenres.length > 0">
-      <label class="filter-label">Género</label>
-      <div class="checkbox-list scrollable">
-        <button
-          *ngFor="let g of allGenres"
-          class="check-item"
-          [class.active]="selectedGenre === g"
-          (click)="selectGenre(g)">
-          <span class="check-box" [class.checked]="selectedGenre === g">
-            <mat-icon class="gm-icon-sm">check</mat-icon>
-          </span>
-          {{ g }}
-        </button>
+      <div class="filter-group">
+        <label class="filter-label">Precio</label>
+        <div class="checkbox-list">
+          <button
+            *ngFor="let opt of [{v:'',l:'Todos'},{v:'free',l:'Gratis'},{v:'paid',l:'De pago'}]"
+            class="check-item"
+            [class.active]="selectedPrice === opt.v || (opt.v === '' && selectedPrice === '')"
+            (click)="selectPrice(opt.v)">
+            <span class="check-box" [class.checked]="selectedPrice === opt.v || (opt.v === '' && selectedPrice === '')">
+              <mat-icon class="gm-icon-sm">check</mat-icon>
+            </span>
+            {{ opt.l }}
+          </button>
+        </div>
       </div>
-    </div>
 
-    <!-- Plataformas -->
-    <div class="filter-group" *ngIf="allPlatforms.length > 0">
-      <label class="filter-label">Plataforma</label>
-      <div class="checkbox-list scrollable">
-        <button
-          *ngFor="let p of allPlatforms"
-          class="check-item"
-          [class.active]="selectedPlatform === p"
-          (click)="selectPlatform(p)">
-          <span class="check-box" [class.checked]="selectedPlatform === p">
-            <mat-icon class="gm-icon-sm">check</mat-icon>
-          </span>
-          {{ p }}
-        </button>
+      <div class="filter-group" *ngIf="allGenres.length > 0">
+        <label class="filter-label">Género</label>
+        <div class="checkbox-list scrollable">
+          <button
+            *ngFor="let g of allGenres"
+            class="check-item"
+            [class.active]="selectedGenre === g"
+            (click)="selectGenre(g)">
+            <span class="check-box" [class.checked]="selectedGenre === g">
+              <mat-icon class="gm-icon-sm">check</mat-icon>
+            </span>
+            {{ g }}
+          </button>
+        </div>
       </div>
-    </div>
 
-    <button *ngIf="hasActiveFilters" class="btn-clear" (click)="clearFilters()">
-      Limpiar filtros
-    </button>
-  </aside>
+      <div class="filter-group" *ngIf="allPlatforms.length > 0">
+        <label class="filter-label">Plataforma</label>
+        <div class="checkbox-list scrollable">
+          <button
+            *ngFor="let p of allPlatforms"
+            class="check-item"
+            [class.active]="selectedPlatform === p"
+            (click)="selectPlatform(p)">
+            <span class="check-box" [class.checked]="selectedPlatform === p">
+              <mat-icon class="gm-icon-sm">check</mat-icon>
+            </span>
+            {{ p }}
+          </button>
+        </div>
+      </div>
 
-  <!-- ── Main ── -->
+      <button *ngIf="hasActiveFilters" class="btn-clear" (click)="clearFilters()">
+        Limpiar filtros
+      </button>
+    </aside>
+  </div>
+
+  <button
+    type="button"
+    class="sidebar-toggle"
+    (click)="toggleSidebar()"
+    [attr.aria-expanded]="sidebarOpen"
+    [attr.aria-label]="sidebarOpen ? 'Cerrar filtros' : 'Abrir filtros'">
+    <mat-icon class="gm-icon-sm">{{ sidebarOpen ? 'close' : 'tune' }}</mat-icon>
+    <span>Filtros</span>
+    <span class="toggle-badge" *ngIf="hasActiveFilters && !sidebarOpen"></span>
+  </button>
+
+  <div class="sidebar-backdrop" *ngIf="sidebarOpen" (click)="toggleSidebar()"></div>
+
   <main class="catalog-main">
 
     <div class="catalog-bar">
+      <div class="catalog-search-row">
+        <div class="search-wrap">
+          <mat-icon class="gm-icon-sm search-icon">search</mat-icon>
+          <input
+            type="text"
+            class="search-input main-search"
+            placeholder="Buscar juego por nombre..."
+            [ngModel]="search"
+            (ngModelChange)="onSearchInput($event)"
+            aria-label="Buscar juego">
+        </div>
+        <select
+          class="filter-select order-select"
+          [(ngModel)]="orderBy"
+          (change)="onOrderChange()"
+          aria-label="Ordenar por">
+          <option *ngFor="let o of orderOptions" [value]="o.value">{{ o.label }}</option>
+        </select>
+      </div>
+
       <span class="showing-count" *ngIf="!loading && !errorMsg && totalCount > 0">
         Mostrando {{ showingFrom }}–{{ showingTo }} de {{ totalCount | number }} juegos
       </span>
@@ -93,24 +119,20 @@
       {{ errorMsg }}
     </div>
 
-    <!-- Loading -->
     <div *ngIf="loading" class="loading-state">
       <div class="spinner"></div>
     </div>
 
-    <!-- Empty -->
     <div *ngIf="!loading && games.length === 0" class="empty-state">
       <mat-icon class="gm-icon-xl">search_off</mat-icon>
       <p>No se encontraron juegos con los filtros seleccionados.</p>
       <button class="btn-clear" (click)="clearFilters()">Limpiar filtros</button>
     </div>
 
-    <!-- Grid -->
     <div *ngIf="!loading && games.length > 0" class="games-grid">
       <app-game-card *ngFor="let g of games" [game]="g"></app-game-card>
     </div>
 
-    <!-- Pagination -->
     <div class="pagination" *ngIf="totalPages > 1">
       <button class="page-btn" [disabled]="page === 0" (click)="goPage(page)">
         <mat-icon class="gm-icon-sm">chevron_left</mat-icon>

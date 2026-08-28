@@ -77,7 +77,7 @@ async def enrich(
 ) -> list[StoreGameDTO]:
     """
     Enriquece juegos con precio + URL de portada lazy (/store/cover/…).
-    La tienda responde rápido; cada <img> llama RAWG vía el proxy de portadas.
+    La tienda responde rápido; cada <img> llama SteamGridDB vía el proxy de portadas.
     """
     if not games:
         return []

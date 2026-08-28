@@ -1,0 +1,201 @@
+{
+  "NAVBAR": {
+    "DASHBOARD": "Dashboard",
+    "EMPRESA": "Empresa",
+    "DIMENSIONES": "Dimensiones",
+    "REPORTES": "Reportes",
+    "TIENDA": "Tienda",
+    "BACK_TO_DASHBOARD": "Dashboard",
+    "STORE_TAB": "TIENDA",
+    "LIBRARY_TAB": "BIBLIOTECA",
+    "FRIENDS_TAB": "AMIGOS",
+    "CATALOG_TAB": "CATÁLOGO",
+    "WISHLIST_TAB": "DESEOS",
+    "BROWSE_TRIGGER": "Explorar",
+    "ABOUT_TRIGGER": "Acerca de",
+    "REGION_LABEL": "País de residencia",
+    "REGION_TAX_INFO": "Precios e impuestos fiscales",
+    "REGION_LOCKED_MSG": "Se definió al crear tu cuenta (como en Steam) y no se puede cambiar desde la tienda para evitar evasión de impuestos.",
+    "MARKETPLACE_TITLE": "Marketplace",
+    "GIFTS": "Regalos",
+    "CART": "Carrito",
+    "LOGIN_BTN": "Iniciar sesión",
+    "NOTIFICATIONS": "Notificaciones",
+    "MARK_ALL_READ": "Marcar leídas",
+    "NO_NOTIFICATIONS": "Sin notificaciones",
+    "MENU": {
+      "PROFILE": "Mi perfil",
+      "LIBRARY": "Mi biblioteca",
+      "FRIENDS": "Amigos",
+      "SUPPORT": "Soporte",
+      "FAMILY": "Familia",
+      "PUBLISHER": "Publisher",
+      "ADMIN": "Admin",
+      "LOGOUT": "Cerrar sesión"
+    },
+    "LANGUAGE": {
+      "LABEL": "Idioma",
+      "ES": "Español",
+      "EN": "English"
+    },
+    "THEME_LIGHT": "Cambiar a tema claro",
+    "THEME_DARK": "Cambiar a tema oscuro",
+    "EPIC": {
+      "STORE_SECTION": "Tienda",
+      "ACCOUNT_SECTION": "Cuenta",
+      "REWARDS": "Mis logros",
+      "SOON": "Próximamente",
+      "WALLET": "Saldo de la cuenta",
+      "GIFTS": "Regalos",
+      "PENDING": "pendiente(s)",
+      "MARKETPLACE": "Marketplace",
+      "LIBRARY": "Mi biblioteca",
+      "WISHLIST": "Lista de deseos",
+      "FRIENDS": "Amigos",
+      "SETTINGS": "Ajustes de cuenta",
+      "SETTINGS_SHORT": "Ajustes",
+      "REDEEM": "Canjear código",
+      "SUPPORT": "Asistencia",
+      "MARKETING": "Marketing"
+    }
+  },
+  "MEGAMENU": {
+    "PLAY": "JUGAR",
+    "STORE": "Tienda",
+    "CATALOG": "Catálogo",
+    "NEW_RELEASES": "Novedades",
+    "FREE": "Gratis",
+    "FOR_DEVELOPERS": "PARA DESARROLLADORES",
+    "PUBLISHER_PORTAL": "Portal de Publisher",
+    "PUBLISH_GAME": "Publicar tu juego",
+    "ANALYTICS": "Analytics / Reportes",
+    "DISCOVER": "DESCUBRE",
+    "LIBRARY": "Biblioteca",
+    "WISHLIST": "Lista de deseos"
+  },
+  "ABOUT_MENU": {
+    "COMPANY": "Empresa",
+    "HOW_IT_WORKS": "Cómo funciona",
+    "CONTACT": "Contacto"
+  },
+  "STORE": {
+    "LOADING": "Cargando GameMetrics Store...",
+    "PREV": "Anterior",
+    "NEXT": "Siguiente",
+    "NEW_RELEASES": "Nuevos lanzamientos",
+    "SEE_ALL": "Ver todos",
+    "MOST_POPULAR": "Más populares",
+    "FREE_TO_PLAY": "Gratis para jugar",
+    "EXPLORE_CATALOG": "Explorar catálogo completo",
+    "FREE": "GRATIS",
+    "GAME_FALLBACK": "Videojuego"
+  },
+  "AUTH": {
+    "TABS": {
+      "LOGIN": "Iniciar Sesión",
+      "REGISTER": "Registrarse"
+    },
+    "BRAND": {
+      "TAGLINE": "Tu biblioteca, tus amigos y las mejores ofertas en un solo lugar.",
+      "FEATURE_LIBRARY": "Biblioteca en la nube",
+      "FEATURE_OFFERS": "Ofertas exclusivas",
+      "FEATURE_COMMUNITY": "Comunidad activa"
+    },
+    "FIELDS": {
+      "EMAIL": "Email",
+      "PASSWORD": "Contraseña",
+      "CONFIRM_PASSWORD": "Confirmar contraseña",
+      "DISPLAY_NAME": "Nombre de usuario",
+      "COUNTRY": "País de residencia",
+      "COUNTRY_PLACEHOLDER": "Selecciona tu país",
+      "COUNTRY_SEARCH": "Buscar país...",
+      "COUNTRY_NO_RESULTS": "Sin resultados"
+    },
+    "ACTIONS": {
+      "SHOW_PASSWORD": "Ver contraseña",
+      "HIDE_PASSWORD": "Ocultar contraseña",
+      "FORGOT_PASSWORD": "¿Olvidaste tu contraseña?",
+      "LOGIN_SUBMIT": "Iniciar Sesión",
+      "REGISTER_SUBMIT": "Crear cuenta",
+      "SEND_INSTRUCTIONS": "Enviar instrucciones",
+      "BACK_TO_LOGIN": "Volver a iniciar sesión",
+      "CONTINUE_GOOGLE": "Continuar con Google",
+      "CONTINUE_DISCORD": "Continuar con Discord",
+      "OR_CONTINUE_WITH": "o continúa con",
+      "CLOSE": "Cerrar"
+    },
+    "OAUTH": {
+      "NOT_CONFIGURED": "Disponible al configurar credenciales"
+    },
+    "PASSWORD_STRENGTH": {
+      "RULE_LENGTH": "Al menos 8 caracteres",
+      "RULE_UPPER": "Una letra mayúscula",
+      "RULE_NUMBER": "Un número",
+      "RULE_SYMBOL": "Un símbolo (!@#$%...)"
+    },
+    "FORGOT": {
+      "TITLE": "Recuperar contraseña",
+      "HINT": "Ingresa tu email y, si tiene una cuenta asociada, te enviaremos instrucciones para restablecer tu contraseña.",
+      "SENT_TITLE": "Revisa tu email"
+    },
+    "ERRORS": {
+      "FILL_ALL_FIELDS": "Completa todos los campos",
+      "FILL_ALL_FIELDS_REGISTER": "Completa todos los campos, incluido el país de residencia",
+      "WEAK_PASSWORD": "Usa una contraseña más segura (mínimo 8 caracteres)",
+      "PASSWORD_MISMATCH": "Las contraseñas no coinciden",
+      "LOGIN_FAILED": "Email o contraseña incorrectos",
+      "REGISTER_FAILED": "Error al registrar usuario",
+      "FORGOT_FAILED": "No se pudo procesar la solicitud",
+      "EMPTY_EMAIL": "Ingresa tu email",
+      "SERVICE_UNAVAILABLE": "Servicio temporalmente no disponible. Intenta de nuevo.",
+      "NO_CONNECTION": "No se pudo conectar con el servidor. Revisa tu conexión."
+    }
+  },
+  "ABOUT_PAGE": {
+    "TITLE": "Acerca de GameMetrics",
+    "SUBTITLE": "Análisis y tienda de videojuegos para LATAM",
+    "MISSION_TITLE": "Nuestra misión",
+    "MISSION_BODY": "Darle a estudios y jugadores de Latinoamérica una plataforma propia: una tienda de videojuegos moderna con analítica de negocio real detrás, sin depender de infraestructura extranjera.",
+    "VISION_TITLE": "Nuestra visión",
+    "VISION_BODY": "Ser la plataforma de referencia para publicar, vender y analizar videojuegos en la región, con precios e impuestos justos para cada país.",
+    "WHAT_TITLE": "¿Qué es GameMetrics?",
+    "WHAT_BODY": "GameMetrics es a la vez una tienda de videojuegos al estilo Steam y una plataforma de analítica de negocio (BI) para publishers: catálogo, biblioteca, wallet, marketplace de reventa, reportes financieros y RBAC por rol, todo integrado.",
+    "STACK_TITLE": "Stack tecnológico",
+    "STACK_BODY": "Frontend en Angular, backend en FastAPI (Python), eventos en tiempo real con Kafka y analítica OLAP con Apache Pinot — pensado para procesar volúmenes altos de datos de ventas y comportamiento de usuarios.",
+    "VALUES_TITLE": "Lo que nos importa",
+    "VALUE_TRANSPARENCY": "Transparencia en comisiones y reportes financieros",
+    "VALUE_REGION": "Precios e impuestos correctos por país de LATAM",
+    "VALUE_DEVELOPERS": "Herramientas reales para publishers independientes"
+  },
+  "HOW_IT_WORKS_PAGE": {
+    "TITLE": "Cómo funciona GameMetrics",
+    "SUBTITLE": "De la cuenta al catálogo, en cuatro pasos",
+    "STEP1_TITLE": "1. Crea tu cuenta",
+    "STEP1_BODY": "Regístrate con tu email o con Google/Discord. Tu país de residencia define tu moneda y tus impuestos, igual que en Steam.",
+    "STEP2_TITLE": "2. Explora y compra",
+    "STEP2_BODY": "Navega el catálogo, arma tu carrito y paga con tu wallet de GameMetrics. Todo compra queda en tu biblioteca al instante.",
+    "STEP3_TITLE": "3. Juega y gestiona tu cuenta",
+    "STEP3_BODY": "Descarga desde tu biblioteca, gestiona amigos, familia y regalos, y sigue tus notificaciones desde el mismo panel.",
+    "STEP4_TITLE": "4. Publica y analiza (developers)",
+    "STEP4_BODY": "Si eres publisher, usa el Portal de Publisher para subir tu juego y el módulo de Reportes para ver ventas, revenue share y KPIs en tiempo real.",
+    "FOR_PLAYERS_TITLE": "Para jugadores",
+    "FOR_PLAYERS_BODY": "Biblioteca en la nube, wallet, marketplace de reventa, regalos y comunidad de amigos.",
+    "FOR_DEVS_TITLE": "Para desarrolladores",
+    "FOR_DEVS_BODY": "Publicación de juegos, revenue share configurable, analítica financiera y control de acceso por rol."
+  },
+  "CONTACT_PAGE": {
+    "TITLE": "Contacto",
+    "SUBTITLE": "¿Tienes una pregunta, sugerencia o problema? Escríbenos.",
+    "FIELD_NAME": "Nombre",
+    "FIELD_EMAIL": "Email",
+    "FIELD_MESSAGE": "Mensaje",
+    "SUBMIT": "Enviar mensaje",
+    "SENDING": "Enviando...",
+    "SUCCESS_TITLE": "¡Mensaje enviado!",
+    "SUCCESS_BODY": "Gracias por escribirnos. Te responderemos a la brevedad.",
+    "SEND_ANOTHER": "Enviar otro mensaje",
+    "ERROR_REQUIRED": "Completa todos los campos",
+    "ERROR_EMAIL": "Ingresa un email válido",
+    "ERROR_SUBMIT": "No se pudo enviar tu mensaje. Intenta de nuevo."
+  }
+}
