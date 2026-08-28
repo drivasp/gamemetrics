@@ -34,7 +34,7 @@ input, select {
 }
 label { display: block; color: var(--steam-text-muted); font-size: 0.78rem; margin: 6px 0 4px; }
 button {
-  background: linear-gradient(90deg, #06bfff, #2d73ff); border: none; color: var(--steam-text-primary);
+  background: linear-gradient(90deg, var(--steam-cta-blue), var(--steam-cta-blue-dark)); border: none; color: var(--steam-text-primary);
   font-weight: 700; padding: 10px 14px; border-radius: 2px; cursor: pointer;
 }
 .row-input { display: flex; gap: 8px;
@@ -49,7 +49,7 @@ button {
 }
 .avatar {
   width: 36px; height: 36px; border-radius: 50%;
-  background: #0f3460; color: var(--steam-text-primary); display: flex; align-items: center; justify-content: center; font-weight: 800;
+  background: var(--auth-border-color); color: var(--steam-text-primary); display: flex; align-items: center; justify-content: center; font-weight: 800;
 }
 .ok { color: var(--steam-price); } .err { color: var(--steam-negative); }
 .empty, .state { color: var(--steam-text-muted); }

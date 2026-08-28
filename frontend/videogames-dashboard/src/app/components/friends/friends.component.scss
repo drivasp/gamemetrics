@@ -18,7 +18,7 @@ header { margin-bottom: 18px;
     padding: 10px; border-radius: 2px;
   }
   button {
-    background: linear-gradient(90deg, #06bfff, #2d73ff); border: none; color: var(--steam-text-primary);
+    background: linear-gradient(90deg, var(--steam-cta-blue), var(--steam-cta-blue-dark)); border: none; color: var(--steam-text-primary);
     font-weight: 700; padding: 10px 14px; border-radius: 2px; cursor: pointer;
   }
 }
@@ -30,7 +30,7 @@ header { margin-bottom: 18px;
     padding: 8px 14px; cursor: pointer; border-radius: 2px;
     &.active { color: var(--steam-text-primary); border-color: var(--steam-accent); background: rgba(102,192,244,0.12); }
   }
-  .badge { background: #c45500; color: var(--steam-text-primary); font-size: 0.7rem; padding: 1px 6px; border-radius: 10px; }
+  .badge { background: var(--steam-orange-badge); color: var(--steam-text-primary); font-size: 0.7rem; padding: 1px 6px; border-radius: 10px; }
 }
 .card, .activity {
   display: flex; align-items: center; gap: 12px;
@@ -42,7 +42,7 @@ header { margin-bottom: 18px;
 .grow { flex: 1; }
 .avatar {
   width: 40px; height: 40px; border-radius: 50%;
-  background: linear-gradient(135deg, #1b8fd6, #0f3460);
+  background: linear-gradient(135deg, var(--steam-accent), var(--auth-border-color));
   display: flex; align-items: center; justify-content: center;
   color: var(--steam-text-primary); font-weight: 800;
   &.sm { width: 32px; height: 32px; font-size: 0.8rem; }
@@ -50,16 +50,16 @@ header { margin-bottom: 18px;
 .avatar-wrap { position: relative; display: inline-flex; }
 .dot {
   position: absolute; right: 0; bottom: 0; width: 10px; height: 10px;
-  border-radius: 50%; border: 2px solid var(--steam-bg-secondary); background: #4b5563;
-  &[data-status="online"], &[data-status="playing"] { background: #3ddc84; }
-  &[data-status="away"] { background: #e5a813; }
+  border-radius: 50%; border: 2px solid var(--steam-bg-secondary); background: var(--text-secondary);
+  &[data-status="online"], &[data-status="playing"] { background: var(--positive); }
+  &[data-status="away"] { background: var(--warning); }
 }
 .accept {
-  background: #75b022; border: none; color: var(--steam-text-primary); font-weight: 700;
+  background: var(--steam-cta-green); border: none; color: var(--steam-text-primary); font-weight: 700;
   padding: 7px 12px; border-radius: 2px; cursor: pointer;
 }
 .decline {
-  background: #3d2a2a; border: none; color: #ff9b9b;
+  background: var(--status-error-badge-bg); border: none; color: var(--negative);
   padding: 7px 12px; border-radius: 2px; cursor: pointer;
 }
 .sec { color: var(--steam-text-muted); font-size: 0.8rem; text-transform: uppercase; margin: 16px 0 8px; }

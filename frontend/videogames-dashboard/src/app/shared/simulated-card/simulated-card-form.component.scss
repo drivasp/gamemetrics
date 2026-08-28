@@ -9,7 +9,7 @@
   border-radius: 14px;
   padding: 22px 24px;
   min-height: 168px;
-  background: linear-gradient(135deg, #312e81 0%, #1e1b4b 45%, #0f172a 100%);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--bg-secondary) 45%, var(--bg-primary) 100%);
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
   overflow: hidden;
@@ -26,11 +26,11 @@
   }
 
   &[data-brand='visa'] {
-    background: linear-gradient(135deg, #1e3a5f 0%, #0c1929 100%);
+    background: linear-gradient(135deg, var(--status-running-badge-bg) 0%, var(--auth-bg-primary) 100%);
   }
 
   &[data-brand='mastercard'] {
-    background: linear-gradient(135deg, #3d1f1f 0%, #1a0f0f 50%, #0f172a 100%);
+    background: linear-gradient(135deg, var(--status-error-badge-bg) 0%, var(--status-error-bg) 50%, var(--bg-primary) 100%);
   }
 }
 
@@ -47,7 +47,7 @@
   width: 38px;
   height: 28px;
   border-radius: 5px;
-  background: linear-gradient(135deg, #d4af37, #f5e6a3, #c9a227);
+  background: linear-gradient(135deg, var(--warning), var(--warning), var(--warning));
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
 }
 
@@ -63,7 +63,7 @@
   font-family: 'Courier New', Courier, monospace;
   font-size: 1.15rem;
   letter-spacing: 0.12em;
-  color: #fff;
+  color: var(--steam-text-primary);
   margin-bottom: 20px;
   position: relative;
   z-index: 1;
@@ -93,7 +93,7 @@
 
   .val {
     font-size: 0.82rem;
-    color: #fff;
+    color: var(--steam-text-primary);
     text-transform: uppercase;
     letter-spacing: 0.04em;
     max-width: 160px;
@@ -108,7 +108,7 @@
   align-items: center;
   gap: 8px;
   font-size: 0.78rem;
-  color: #34d399;
+  color: var(--positive);
   padding: 8px 12px;
   background: rgba(52, 211, 153, 0.08);
   border-radius: 8px;
@@ -123,7 +123,7 @@
 
   span {
     font-size: 0.75rem;
-    color: #8f98a0;
+    color: var(--steam-text-muted);
     font-weight: 600;
     letter-spacing: 0.02em;
   }
@@ -131,7 +131,7 @@
   input {
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #fff;
+    color: var(--steam-text-primary);
     padding: 11px 12px;
     border-radius: 8px;
     font-size: 0.95rem;
@@ -141,7 +141,7 @@
 
     &:focus {
       outline: none;
-      border-color: #6366f1;
+      border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
     }
 
@@ -168,11 +168,11 @@
   padding: 4px 8px;
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.06);
-  color: #8f98a0;
+  color: var(--steam-text-muted);
   flex-shrink: 0;
 
-  &[data-brand='visa'] { color: #67e8f9; background: rgba(6, 182, 212, 0.12); }
-  &[data-brand='mastercard'] { color: #fbbf24; background: rgba(251, 191, 36, 0.12); }
+  &[data-brand='visa'] { color: var(--brand-data); background: rgba(6, 182, 212, 0.12); }
+  &[data-brand='mastercard'] { color: var(--warning); background: rgba(251, 191, 36, 0.12); }
 }
 
 .row-2 {
@@ -188,7 +188,7 @@
 .ghost {
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #c7d5e0;
+  color: var(--steam-text-secondary);
   border-radius: 8px;
   padding: 8px;
   cursor: pointer;
@@ -196,13 +196,13 @@
   align-items: center;
 
   &:hover {
-    border-color: #6366f1;
-    color: #fff;
+    border-color: var(--accent);
+    color: var(--steam-text-primary);
   }
 }
 
 .err {
-  color: #f87171;
+  color: var(--negative);
   font-size: 0.78rem;
   font-style: normal;
 }
@@ -217,7 +217,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #6b7280;
+    color: var(--text-muted);
     padding: 4px 10px;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 4px;
@@ -230,8 +230,8 @@
   border: none;
   border-radius: 8px;
   padding: 14px 16px;
-  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 50%, #06b6d4 100%);
-  color: #fff;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent) 50%, var(--brand-data) 100%);
+  color: var(--steam-text-primary);
   font-weight: 700;
   cursor: pointer;
   font-size: 0.95rem;

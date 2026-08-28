@@ -21,14 +21,14 @@
 
   h1 {
     margin: 0 0 6px;
-    color: #fff;
+    color: var(--steam-text-primary);
     font-size: 1.65rem;
     font-weight: 700;
   }
 
   .sub {
     margin: 0;
-    color: #8f98a0;
+    color: var(--steam-text-muted);
     font-size: 0.92rem;
   }
 }
@@ -51,7 +51,7 @@ header {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    &:hover { color: #67e8f9; }
+    &:hover { color: var(--brand-data); }
   }
 }
 
@@ -92,7 +92,7 @@ header {
   font-weight: 800;
   color: var(--steam-text-primary);
   margin: 6px 0 0;
-  background: linear-gradient(135deg, #67e8f9, var(--accent-secondary));
+  background: linear-gradient(135deg, var(--brand-data), var(--accent-secondary));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -130,20 +130,20 @@ header {
     font-size: 0.72rem;
     font-weight: 700;
     background: rgba(255, 255, 255, 0.08);
-    color: #8f98a0;
+    color: var(--steam-text-muted);
     border: 1px solid rgba(255, 255, 255, 0.1);
   }
 
   &.current .dot {
-    background: #6366f1;
-    color: #fff;
-    border-color: #6366f1;
+    background: var(--accent);
+    color: var(--steam-text-primary);
+    border-color: var(--accent);
     box-shadow: 0 0 12px rgba(99, 102, 241, 0.4);
   }
 
   &.active:not(.current) .dot {
     background: rgba(52, 211, 153, 0.15);
-    color: #34d399;
+    color: var(--positive);
     border-color: rgba(52, 211, 153, 0.3);
   }
 
@@ -151,10 +151,10 @@ header {
     font-size: 0.65rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #8f98a0;
+    color: var(--steam-text-muted);
   }
 
-  &.current .lbl { color: #fff; }
+  &.current .lbl { color: var(--steam-text-primary); }
 }
 
 .step-line {
@@ -166,12 +166,12 @@ header {
   background: rgba(255, 255, 255, 0.08);
   transition: background 0.2s;
 
-  &.done { background: #34d399; }
+  &.done { background: var(--positive); }
 }
 
 h3 {
   margin: 0 0 14px;
-  color: #fff;
+  color: var(--steam-text-primary);
   font-size: 1rem;
   font-weight: 600;
 }
@@ -253,9 +253,9 @@ h3 {
 .btn-topup {
   width: 100%;
   margin-top: 10px;
-  background: linear-gradient(135deg, var(--accent) 0%, #4f46e5 50%, var(--brand-data) 100%);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent) 50%, var(--brand-data) 100%);
   border: none;
-  color: #fff;
+  color: var(--steam-text-primary);
   font-weight: 700;
   padding: 14px 16px;
   cursor: pointer;
@@ -287,7 +287,7 @@ h3 {
   gap: 4px;
   font-size: 0.88rem;
 
-  &:hover { color: #67e8f9; }
+  &:hover { color: var(--brand-data); }
 }
 
 .result {
@@ -328,7 +328,7 @@ h3 {
   font-size: 0.88rem;
   text-decoration: none;
 
-  &:hover { color: #67e8f9; }
+  &:hover { color: var(--brand-data); }
 }
 
 .ok-box mat-icon { color: var(--positive); }

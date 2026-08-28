@@ -12,7 +12,7 @@
 .steam-modal {
   width: min(560px, 94vw);
   background: linear-gradient(180deg, var(--steam-bg-secondary) 0%, var(--steam-bg-primary) 100%);
-  border: 1px solid #3d5a73;
+  border: 1px solid var(--steam-border-color);
   border-radius: 4px;
   box-shadow: 0 18px 60px rgba(0, 0, 0, 0.65);
   color: var(--steam-text-secondary);
@@ -54,7 +54,7 @@
 .lead {
   margin: 0 0 14px;
   font-size: 0.88rem;
-  color: #a4d7f5;
+  color: var(--steam-accent);
   line-height: 1.45;
 }
 
@@ -129,11 +129,11 @@
 .btn-secondary {
   background: var(--steam-border-color);
   color: var(--steam-text-primary);
-  &:hover { background: #3d6a8f; }
+  &:hover { background: var(--steam-bg-tertiary); }
 }
 
 .btn-primary {
-  background: linear-gradient(90deg, #06bfff 0%, #2d73ff 100%);
+  background: linear-gradient(90deg, var(--steam-cta-blue) 0%, var(--steam-cta-blue-dark) 100%);
   color: var(--steam-text-primary);
   font-weight: 600;
   &:hover { filter: brightness(1.08); }

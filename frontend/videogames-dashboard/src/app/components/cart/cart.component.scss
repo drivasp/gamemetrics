@@ -52,7 +52,7 @@
   white-space: nowrap;
   flex-shrink: 0;
 
-  &:hover { color: #67e8f9; }
+  &:hover { color: var(--brand-data); }
 }
 
 .state {
@@ -71,9 +71,9 @@
 
 .empty .btn-primary {
   margin-top: 16px;
-  background: linear-gradient(135deg, var(--accent), #4f46e5);
+  background: linear-gradient(135deg, var(--accent), var(--accent));
   border: none;
-  color: #fff;
+  color: var(--steam-text-primary);
   padding: 12px 24px;
   border-radius: 8px;
   cursor: pointer;
@@ -256,8 +256,8 @@
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  background: linear-gradient(135deg, var(--accent) 0%, #4f46e5 50%, var(--brand-data) 100%);
-  color: #fff;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent) 50%, var(--brand-data) 100%);
+  color: var(--steam-text-primary);
   font-weight: 700;
   font-size: 0.95rem;
   transition: opacity 0.15s, transform 0.1s;

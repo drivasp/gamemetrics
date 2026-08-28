@@ -20,7 +20,7 @@ input {
   padding: 10px; border-radius: 2px;
 }
 button {
-  background: linear-gradient(90deg, #75b022, #588a1b);
+  background: linear-gradient(90deg, var(--steam-cta-green), var(--steam-cta-green));
   border: none; color: var(--steam-text-primary); font-weight: 700; padding: 10px 14px;
   border-radius: 2px; cursor: pointer;
 }
@@ -36,7 +36,7 @@ button {
   .badge {
     display: inline-block; margin-top: 6px; padding: 2px 6px; border-radius: 3px;
     font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
-    background: #1a3d1a; color: var(--steam-price);
+    background: var(--status-ok-badge-bg); color: var(--steam-price);
   }
 }
 .grid {
@@ -72,15 +72,15 @@ button {
 }
 .selected-game {
   margin-top: 8px; padding: 10px; background: rgba(75, 176, 34, 0.12);
-  border: 1px solid #4c6b22; border-radius: 3px;
+  border: 1px solid var(--steam-sale-green); border-radius: 3px;
   p { margin: 0 0 8px; color: var(--steam-text-secondary); }
   strong { color: var(--steam-price); }
 }
 .status-pill {
   display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 0.7rem; font-weight: 700;
-  background: #3d2a2a; color: #ff9b9b; text-transform: uppercase;
-  &.ok { background: #1a3d1a; color: var(--steam-price); }
-  &.wait { background: #3d3a1a; color: #e6c35c; }
+  background: var(--status-error-badge-bg); color: var(--negative); text-transform: uppercase;
+  &.ok { background: var(--status-ok-badge-bg); color: var(--steam-price); }
+  &.wait { background: var(--status-running-badge-bg); color: var(--warning); }
 }
 .secondary {
   background: var(--steam-border-color) !important; margin-top: 10px;
@@ -93,11 +93,11 @@ button {
 
 .empty, .state { color: var(--steam-text-muted); }
 .key-reveal {
-  margin: 12px 0; padding: 10px; background: var(--steam-bg-primary); border: 1px solid #4c6b22; border-radius: 3px;
+  margin: 12px 0; padding: 10px; background: var(--steam-bg-primary); border: 1px solid var(--steam-sale-green); border-radius: 3px;
   code { display: block; margin-top: 6px; color: var(--steam-price); word-break: break-all; }
 }
 .revoke {
-  background: #3d2a2a !important; color: #ff9b9b !important; padding: 6px 10px !important;
+  background: var(--status-error-badge-bg) !important; color: var(--negative) !important; padding: 6px 10px !important;
 }
 .game-upload {
   align-items: flex-start;
@@ -105,7 +105,7 @@ button {
   .ver-input { width: 110px; margin: 0; }
   .file-btn {
     display: inline-flex; align-items: center;
-    background: linear-gradient(90deg, #06bfff, #2d73ff);
+    background: linear-gradient(90deg, var(--steam-cta-blue), var(--steam-cta-blue-dark));
     color: var(--steam-text-primary); font-weight: 700; font-size: 0.8rem;
     padding: 8px 12px; border-radius: 2px; cursor: pointer;
     &.busy { opacity: 0.6; pointer-events: none; }

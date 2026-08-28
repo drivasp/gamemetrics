@@ -21,15 +21,15 @@ header {
   margin-bottom: 16px;
   padding: 12px 14px;
   background: rgba(196, 85, 0, 0.18);
-  border: 1px solid #c45500;
+  border: 1px solid var(--steam-orange-badge);
   border-radius: 3px;
-  color: #ffd9b0;
+  color: var(--warning);
   font-size: 0.9rem;
 
   .dot {
     width: 10px; height: 10px; border-radius: 50%;
-    background: #ff7b00;
-    box-shadow: 0 0 8px #ff7b00;
+    background: var(--steam-orange-badge);
+    box-shadow: 0 0 8px var(--steam-orange-badge);
   }
   strong { color: var(--steam-text-primary); }
 }
@@ -43,7 +43,7 @@ header {
     &.active { color: var(--steam-text-primary); border-color: var(--steam-accent); background: rgba(102,192,244,0.1); }
   }
   .tab-badge {
-    background: #c45500; color: var(--steam-text-primary); font-size: 0.7rem; font-weight: 800;
+    background: var(--steam-orange-badge); color: var(--steam-text-primary); font-size: 0.7rem; font-weight: 800;
     padding: 1px 6px; border-radius: 10px;
   }
 }
@@ -55,13 +55,13 @@ header {
   border-radius: 4px; margin-bottom: 10px;
 
   &.pending {
-    border-color: #c45500;
+    border-color: var(--steam-orange-badge);
     box-shadow: 0 0 0 1px rgba(196, 85, 0, 0.25);
   }
 
   .new-tag {
     position: absolute; top: 8px; right: 8px;
-    background: #c45500; color: var(--steam-text-primary); font-size: 0.65rem; font-weight: 800;
+    background: var(--steam-orange-badge); color: var(--steam-text-primary); font-size: 0.65rem; font-weight: 800;
     padding: 2px 6px; border-radius: 2px; letter-spacing: 0.04em;
   }
 
@@ -75,7 +75,7 @@ header {
 
   img { width: 120px; height: 68px; object-fit: cover; border-radius: 2px; }
   h3 { margin: 0 0 6px; color: var(--steam-text-primary); }
-  .msg { margin: 0 0 6px; font-style: italic; color: #a4d7f5; }
+  .msg { margin: 0 0 6px; font-style: italic; color: var(--steam-accent); }
   .meta { margin: 0; font-size: 0.82rem; color: var(--steam-text-muted); }
 }
 
@@ -84,8 +84,8 @@ header {
   button {
     border: none; padding: 7px 14px; border-radius: 2px; cursor: pointer; font-weight: 700;
   }
-  .accept { background: #75b022; color: var(--steam-text-primary); }
-  .decline { background: #3d2a2a; color: #ff9b9b; }
+  .accept { background: var(--steam-cta-green); color: var(--steam-text-primary); }
+  .decline { background: var(--status-error-badge-bg); color: var(--negative); }
 }
 
 .ok { color: var(--steam-price); }

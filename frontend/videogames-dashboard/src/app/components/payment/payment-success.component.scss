@@ -60,7 +60,7 @@
 }
 
 .btn-primary {
-  background: linear-gradient(90deg, #06bfff 0%, #2d73ff 100%);
+  background: linear-gradient(90deg, var(--steam-cta-blue) 0%, var(--steam-cta-blue-dark) 100%);
   color: var(--steam-text-primary);
 }
 

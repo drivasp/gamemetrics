@@ -117,7 +117,7 @@
   gap: 12px;
   margin-bottom: 10px;
   font-size: 0.9rem;
-  color: #a8b8c8;
+  color: var(--steam-text-secondary);
 
   &.total {
     font-size: 1.05rem;
@@ -162,8 +162,8 @@
   border: none;
   border-radius: 8px;
   padding: 14px 16px;
-  background: linear-gradient(135deg, var(--accent) 0%, #4f46e5 50%, var(--brand-data) 100%);
-  color: #fff;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent) 50%, var(--brand-data) 100%);
+  color: var(--steam-text-primary);
   font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
@@ -185,7 +185,7 @@
   width: 100%;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: transparent;
-  color: #c7d5e0;
+  color: var(--steam-text-secondary);
   border-radius: 8px;
   padding: 12px;
   cursor: pointer;
@@ -227,7 +227,7 @@
   cursor: pointer;
   padding: 0;
 
-  &:hover { color: #67e8f9; }
+  &:hover { color: var(--brand-data); }
 }
 
 .coupon-box {
@@ -307,7 +307,7 @@
   }
 
   &.active {
-    border-color: #6366f1;
+    border-color: var(--accent);
     background: rgba(99, 102, 241, 0.12);
     box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.25);
   }
@@ -341,12 +341,12 @@
 
   &.wallet {
     background: rgba(6, 182, 212, 0.15);
-    mat-icon { color: #67e8f9; }
+    mat-icon { color: var(--brand-data); }
   }
 
   &.card {
     background: rgba(99, 102, 241, 0.15);
-    mat-icon { color: #a5b4fc; }
+    mat-icon { color: var(--accent-secondary); }
   }
 }
 
@@ -356,20 +356,20 @@
 
   strong {
     display: block;
-    color: #fff;
+    color: var(--steam-text-primary);
     font-size: 0.92rem;
     font-weight: 600;
   }
 
   span {
     display: block;
-    color: #8f98a0;
+    color: var(--steam-text-muted);
     font-size: 0.78rem;
     margin-top: 3px;
   }
 
   .warn {
-    color: #fbbf24 !important;
+    color: var(--warning) !important;
     font-weight: 500;
   }
 }
@@ -391,12 +391,12 @@
 
   &.recommended {
     background: rgba(52, 211, 153, 0.15);
-    color: #34d399;
+    color: var(--positive);
   }
 }
 
 .method-check {
-  color: #6366f1 !important;
+  color: var(--accent) !important;
   font-size: 1.25rem !important;
   width: 1.25rem !important;
   height: 1.25rem !important;
@@ -408,7 +408,7 @@
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 .trust-row {
@@ -420,9 +420,9 @@
   background: rgba(52, 211, 153, 0.08);
   border-radius: 8px;
   font-size: 0.75rem;
-  color: #34d399;
+  color: var(--positive);
 
-  mat-icon { flex-shrink: 0; color: #34d399; }
+  mat-icon { flex-shrink: 0; color: var(--positive); }
 }
 
 .card-brands {
@@ -437,7 +437,7 @@
     padding: 2px 6px;
     border-radius: 3px;
     background: rgba(255, 255, 255, 0.06);
-    color: #8f98a0 !important;
+    color: var(--steam-text-muted) !important;
     margin-top: 0 !important;
   }
 }
@@ -455,15 +455,15 @@
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #6b7280;
+  color: var(--text-muted);
 
-  span.active { color: #67e8f9; font-weight: 700; }
+  span.active { color: var(--brand-data); font-weight: 700; }
 
   mat-icon {
     font-size: 0.9rem !important;
     width: 0.9rem !important;
     height: 0.9rem !important;
-    color: #4b5563 !important;
+    color: var(--text-secondary) !important;
   }
 }
 
@@ -474,12 +474,12 @@
   font: inherit;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #34d399;
+  color: var(--positive);
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
 
-  &:hover { color: #6ee7b7; }
+  &:hover { color: var(--positive); }
 }
 
 .panel-back {
@@ -488,13 +488,13 @@
   gap: 6px;
   background: none;
   border: none;
-  color: #06b6d4;
+  color: var(--brand-data);
   font-size: 0.88rem;
   cursor: pointer;
   padding: 0;
   margin-bottom: 14px;
 
-  &:hover { color: #67e8f9; }
+  &:hover { color: var(--brand-data); }
 }
 
 .back:disabled {
@@ -507,11 +507,11 @@
   align-items: center;
   gap: 4px;
   margin: -4px 0 12px 4px;
-  color: #06b6d4;
+  color: var(--brand-data);
   font-size: 0.82rem;
   text-decoration: none;
 
-  &:hover { color: #67e8f9; }
+  &:hover { color: var(--brand-data); }
 }
 
 .flow-panel {
@@ -521,17 +521,17 @@
 
   h3 {
     margin: 0 0 12px;
-    color: #fff;
+    color: var(--steam-text-primary);
     font-size: 1.05rem;
     font-weight: 600;
   }
 
   .step-sub, .confirm-line {
     margin: 0 0 8px;
-    color: #a8b8c8;
+    color: var(--steam-text-secondary);
     font-size: 0.9rem;
 
-    strong { color: #fff; }
+    strong { color: var(--steam-text-primary); }
   }
 
   &.done {
@@ -539,7 +539,7 @@
     padding: 16px 0;
 
     mat-icon {
-      color: #34d399;
+      color: var(--positive);
       font-size: 48px;
       width: 48px;
       height: 48px;
@@ -548,7 +548,7 @@
     h3 { margin-top: 8px; }
 
     .redirect {
-      color: #8f98a0;
+      color: var(--steam-text-muted);
       font-size: 0.85rem;
     }
   }

@@ -25,7 +25,7 @@ input, select, textarea {
 }
 button {
   margin-top: 12px; width: 100%;
-  background: linear-gradient(90deg, #06bfff, #2d73ff);
+  background: linear-gradient(90deg, var(--steam-cta-blue), var(--steam-cta-blue-dark));
   border: none; color: var(--steam-text-primary); font-weight: 700; padding: 11px; border-radius: 2px; cursor: pointer;
 }
 .ticket {
