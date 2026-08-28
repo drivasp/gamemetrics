@@ -56,36 +56,6 @@
       </div>
     </section>
 
-    <section class="section store-toolbar-section">
-      <div class="store-toolbar">
-        <div class="search-wrap">
-          <mat-icon class="gm-icon-sm search-icon">search</mat-icon>
-          <input
-            type="text"
-            class="search-input"
-            [placeholder]="'STORE.SEARCH_PLACEHOLDER' | translate"
-            [(ngModel)]="homeSearch"
-            (keyup.enter)="goSearch()"
-            aria-label="Buscar juego">
-          <button type="button" class="btn-search" (click)="goSearch()">
-            {{ 'STORE.SEARCH_BTN' | translate }}
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <section class="guest-cta section" *ngIf="!isLoggedIn">
-      <div class="guest-cta-inner">
-        <div>
-          <h3>{{ 'STORE.GUEST_TITLE' | translate }}</h3>
-          <p>{{ 'STORE.GUEST_HINT' | translate }}</p>
-        </div>
-        <button type="button" class="btn-guest-login" (click)="openLogin()">
-          {{ 'NAVBAR.LOGIN_BTN' | translate }}
-        </button>
-      </div>
-    </section>
-
     <section class="section" id="new-releases" *ngIf="newReleases.length > 0">
       <div class="section-header">
         <h2 class="section-title">{{ 'STORE.NEW_RELEASES' | translate }}</h2>
