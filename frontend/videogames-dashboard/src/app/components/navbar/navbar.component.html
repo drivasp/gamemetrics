@@ -254,6 +254,11 @@
             <span class="epic-item-text"><strong>Publisher</strong></span>
           </button>
 
+          <button *ngIf="canMarketing" class="epic-dropdown-item" type="button" (click)="goMarketing()">
+            <mat-icon>campaign</mat-icon>
+            <span class="epic-item-text"><strong>Marketing</strong></span>
+          </button>
+
           <button *ngIf="isAdmin" class="epic-dropdown-item" type="button" (click)="goAdmin()">
             <mat-icon>admin_panel_settings</mat-icon>
             <span class="epic-item-text"><strong>Admin</strong></span>

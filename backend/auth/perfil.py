@@ -4,6 +4,7 @@ from fastapi import APIRouter, Header, HTTPException
 
 from auth.cliente_jwt import verify_token, create_token
 from auth.modelos_auth import UpdateProfileDTO, UserDTO
+from auth.permissions import permissions_for_role
 from auth.roles import get_user_role
 from shared.auth_deps import esc, require_token
 from shared.cliente_pinot import pinot_query
@@ -41,6 +42,7 @@ async def get_profile(authorization: Annotated[str | None, Header()] = None):
             bio=None,
             avatar=None,
             role=role,
+            permissions=permissions_for_role(role),
         )
     return UserDTO(
         id=user["user_id"],
@@ -49,6 +51,7 @@ async def get_profile(authorization: Annotated[str | None, Header()] = None):
         bio=user["bio"] or None,
         avatar=user["avatar"] or None,
         role=role,
+        permissions=permissions_for_role(role),
     )
 
 
@@ -84,4 +87,5 @@ async def update_profile(
         bio=new_bio or None,
         avatar=user["avatar"] or None,
         role=role,
+        permissions=permissions_for_role(role),
     )

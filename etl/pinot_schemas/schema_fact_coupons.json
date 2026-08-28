@@ -6,13 +6,21 @@
     {"name": "max_uses", "dataType": "INT"},
     {"name": "uses_count", "dataType": "INT"},
     {"name": "valid_until", "dataType": "LONG"},
-    {"name": "deleted", "dataType": "BOOLEAN"}
+    {"name": "status", "dataType": "STRING"},
+    {"name": "created_by", "dataType": "STRING"},
+    {"name": "approved_by", "dataType": "STRING"},
+    {"name": "rejection_reason", "dataType": "STRING"},
+    {"name": "product_scope", "dataType": "STRING"},
+    {"name": "deleted", "dataType": "BOOLEAN"},
+    {"name": "is_launch_discount", "dataType": "BOOLEAN"}
   ],
   "metricFieldSpecs": [
     {"name": "discount_value", "dataType": "DOUBLE"}
   ],
   "dateTimeFieldSpecs": [
-    {"name": "valid_from", "dataType": "LONG", "format": "1:MILLISECONDS:EPOCH", "granularity": "1:MILLISECONDS"}
+    {"name": "valid_from", "dataType": "LONG", "format": "1:MILLISECONDS:EPOCH", "granularity": "1:MILLISECONDS"},
+    {"name": "created_at", "dataType": "LONG", "format": "1:MILLISECONDS:EPOCH", "granularity": "1:MILLISECONDS"},
+    {"name": "approved_at", "dataType": "LONG", "format": "1:MILLISECONDS:EPOCH", "granularity": "1:MILLISECONDS"}
   ],
   "primaryKeyColumns": ["coupon_code"]
 }

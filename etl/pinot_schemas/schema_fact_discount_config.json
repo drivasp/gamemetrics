@@ -1,0 +1,24 @@
+{
+  "schemaName": "fact_discount_config",
+  "dimensionFieldSpecs": [
+    {"name": "config_key", "dataType": "STRING"},
+    {"name": "updated_by", "dataType": "STRING"},
+    {"name": "block_price_change_when_active", "dataType": "BOOLEAN"},
+    {"name": "require_approval_all", "dataType": "BOOLEAN"},
+    {"name": "deleted", "dataType": "BOOLEAN"}
+  ],
+  "metricFieldSpecs": [
+    {"name": "min_discount_pct", "dataType": "DOUBLE"},
+    {"name": "max_discount_pct", "dataType": "DOUBLE"},
+    {"name": "max_launch_discount_pct", "dataType": "DOUBLE"},
+    {"name": "cooldown_days", "dataType": "INT"},
+    {"name": "min_duration_days", "dataType": "INT"},
+    {"name": "max_duration_days", "dataType": "INT"},
+    {"name": "price_floor", "dataType": "DOUBLE"},
+    {"name": "auto_approve_below_pct", "dataType": "INT"}
+  ],
+  "dateTimeFieldSpecs": [
+    {"name": "updated_at", "dataType": "LONG", "format": "1:MILLISECONDS:EPOCH", "granularity": "1:MILLISECONDS"}
+  ],
+  "primaryKeyColumns": ["config_key"]
+}

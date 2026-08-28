@@ -9,7 +9,7 @@
   },
   "tableIndexConfig": {
     "loadMode": "MMAP",
-    "invertedIndexColumns": ["coupon_code", "deleted"],
+    "invertedIndexColumns": ["coupon_code", "deleted", "status", "created_by", "product_scope"],
     "streamConfigs": {
       "streamType": "kafka",
       "stream.kafka.consumer.type": "lowlevel",

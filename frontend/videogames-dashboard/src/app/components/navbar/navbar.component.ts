@@ -210,6 +210,15 @@ export class NavbarComponent implements OnInit, OnDestroy {
     this.router.navigate(['/admin']);
   }
 
+  goMarketing(): void {
+    this.closeDropdown();
+    this.router.navigate(['/marketing']);
+  }
+
+  get canMarketing(): boolean {
+    return this.auth.hasPermission('discount.propose') || this.auth.hasPermission('discount.approve');
+  }
+
   get isAdmin(): boolean {
     return this.user?.role === 'admin';
   }
@@ -249,7 +258,8 @@ export class NavbarComponent implements OnInit, OnDestroy {
       || url.startsWith('/my-marketplace')
       || url.startsWith('/my-friends') || url.startsWith('/my-support')
       || url.startsWith('/my-partner') || url.startsWith('/my-family')
-      || url.startsWith('/profile') || url.startsWith('/account') || url.startsWith('/admin');
+      || url.startsWith('/profile') || url.startsWith('/account') || url.startsWith('/admin')
+      || url.startsWith('/marketing');
   }
 
   private startPresenceHeartbeat(): void {

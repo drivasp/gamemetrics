@@ -21,6 +21,7 @@ class UserDTO(BaseModel):
     bio: str | None = None
     country_code: str | None = None
     role: str = "player"
+    permissions: list[str] = []
 
 
 class AuthResponseDTO(BaseModel):

@@ -29,9 +29,13 @@ import { AccountTransactionsComponent } from './components/account/account-trans
 import { AccountWalletComponent } from './components/account/account-wallet.component';
 import { AccountRedeemComponent } from './components/account/account-redeem.component';
 import { AccountRewardsComponent } from './components/account/account-rewards.component';
+import { DiscountConfigComponent } from './components/admin/discount-config.component';
+import { MarketingComponent } from './components/marketing/marketing.component';
+import { MarketingApprovalsComponent } from './components/marketing/marketing-approvals.component';
 import { authGuard } from './guards/auth.guard';
 import { adminGuard } from './guards/admin.guard';
 import { opsGuard } from './guards/ops.guard';
+import { permissionGuard } from './guards/permission.guard';
 
 export const routes: Routes = [
   { path: '', component: DashboardComponent, pathMatch: 'full', canActivate: [opsGuard] },
@@ -55,6 +59,9 @@ export const routes: Routes = [
   { path: 'my-partner', component: PartnerComponent, canActivate: [authGuard] },
   { path: 'my-family', component: FamilyComponent, canActivate: [authGuard] },
   { path: 'admin', component: AdminComponent, canActivate: [authGuard, adminGuard] },
+  { path: 'admin/discount-config', component: DiscountConfigComponent, canActivate: [authGuard, permissionGuard('discount.config')] },
+  { path: 'marketing', component: MarketingComponent, canActivate: [authGuard, permissionGuard('discount.propose')] },
+  { path: 'marketing/aprobaciones', component: MarketingApprovalsComponent, canActivate: [authGuard, permissionGuard('discount.approve')] },
   { path: 'profile', component: ProfileComponent, canActivate: [authGuard] },
   {
     path: 'account',

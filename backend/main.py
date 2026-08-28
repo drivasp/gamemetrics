@@ -32,6 +32,7 @@ from regional.router import router as locale_router
 from admin.router import router as admin_router
 from reports.router import router as reports_router
 from tax.router import router as tax_router
+from discounts.router import router as discounts_router
 from marketplace.router import router as marketplace_router
 from security.middleware import FinancialRateLimitMiddleware
 
@@ -84,3 +85,4 @@ app.include_router(admin_router)
 app.include_router(reports_router)
 app.include_router(tax_router)
 app.include_router(marketplace_router)
+app.include_router(discounts_router)
