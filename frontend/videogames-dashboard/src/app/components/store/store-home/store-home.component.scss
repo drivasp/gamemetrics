@@ -74,7 +74,7 @@
   gap: 8px;
 
   .disc {
-    background: #4c6b22;
+    background: var(--steam-sale-green);
     color: var(--steam-price);
     font-size: 0.75rem;
     font-weight: 700;
@@ -194,7 +194,7 @@
   display: flex; align-items: center; gap: 12px; margin-bottom: 22px;
 }
 
-.hero-rating { font-size: 0.9rem; color: #f5a623; font-weight: 600; }
+.hero-rating { font-size: 0.9rem; color: var(--warning); font-weight: 600; }
 
 .hero-meta-score {
   font-size: 0.78rem; background: var(--auth-border-color);
@@ -205,7 +205,7 @@
 .hero-actions { display: flex; align-items: center; gap: 20px; }
 
 .btn-hero {
-  background: linear-gradient(135deg, var(--auth-accent), #c72d47);
+  background: linear-gradient(135deg, var(--auth-accent), var(--auth-accent));
   color: var(--steam-text-primary); border: none; padding: 13px 32px;
   border-radius: 6px; font-size: 1rem; font-weight: 700;
   cursor: pointer; transition: opacity 0.2s, transform 0.2s;
@@ -215,7 +215,7 @@
 
 .hero-price {
   font-size: 1.2rem; font-weight: 800; color: var(--steam-text-primary);
-  &.free { color: #00d4aa; }
+  &.free { color: var(--price-free); }
 }
 
 .hero-dots {
@@ -254,7 +254,7 @@
   font-size: 0.85rem; cursor: pointer; padding: 0;
   transition: color 0.2s;
 
-  &:hover { color: #ff7a8e; }
+  &:hover { color: var(--auth-accent); }
 }
 
 // ── Featured grid (2 + 2 layout) ──────────────────────────────────────────────
@@ -317,7 +317,7 @@
   }
 
   .search-icon {
-    color: var(--brand-data, #06b6d4);
+    color: var(--brand-data, var(--brand-data));
     flex-shrink: 0;
   }
 
@@ -325,16 +325,16 @@
     flex: 1;
     background: transparent;
     border: none;
-    color: var(--steam-text-primary, #fff);
+    color: var(--steam-text-primary, var(--steam-text-primary));
     font-size: 0.95rem;
     outline: none;
     min-width: 0;
   }
 
   .btn-search {
-    background: linear-gradient(135deg, var(--accent, #6366f1), var(--brand-data, #06b6d4));
+    background: linear-gradient(135deg, var(--accent, var(--accent)), var(--brand-data, var(--brand-data)));
     border: none;
-    color: #fff;
+    color: var(--steam-text-primary);
     font-weight: 600;
     font-size: 0.85rem;
     padding: 8px 16px;
@@ -349,7 +349,7 @@
     gap: 6px;
     background: transparent;
     border: 1px solid var(--steam-border-color, rgba(255, 255, 255, 0.15));
-    color: var(--steam-text-secondary, #c7d5e0);
+    color: var(--steam-text-secondary, var(--steam-text-secondary));
     padding: 10px 16px;
     border-radius: 8px;
     cursor: pointer;
@@ -357,8 +357,8 @@
     font-size: 0.88rem;
 
     &:hover {
-      border-color: var(--brand-data, #06b6d4);
-      color: var(--brand-data, #06b6d4);
+      border-color: var(--brand-data, var(--brand-data));
+      color: var(--brand-data, var(--brand-data));
     }
   }
 }
@@ -388,13 +388,13 @@
     cursor: pointer;
 
     &:hover {
-      border-color: var(--brand-data, #06b6d4);
-      color: var(--brand-data, #06b6d4);
+      border-color: var(--brand-data, var(--brand-data));
+      color: var(--brand-data, var(--brand-data));
     }
 
     &.chip-accent {
       border-color: rgba(0, 212, 170, 0.35);
-      color: #00d4aa;
+      color: var(--price-free);
     }
   }
 }
@@ -428,9 +428,9 @@
   }
 
   .btn-guest-login {
-    background: linear-gradient(135deg, var(--auth-accent), #c72d47);
+    background: linear-gradient(135deg, var(--auth-accent), var(--auth-accent));
     border: none;
-    color: #fff;
+    color: var(--steam-text-primary);
     font-weight: 700;
     padding: 10px 22px;
     border-radius: 8px;

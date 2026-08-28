@@ -49,13 +49,13 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #66c0f4;
+    color: var(--steam-accent);
     opacity: 0.7;
     user-select: none;
   }
 
   &:hover {
-    background: linear-gradient(90deg, #0a0a14, rgba(26, 47, 94, 0.6));
+    background: linear-gradient(90deg, var(--auth-bg-primary), color-mix(in srgb, var(--auth-border-color) 60%, transparent));
     .edge-hint { opacity: 1; }
   }
 
@@ -116,7 +116,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #c7d5e0;
+  color: var(--steam-text-secondary);
 }
 
 .sidebar-close {
@@ -124,14 +124,14 @@
   align-items: center;
   justify-content: center;
   background: transparent;
-  border: 1px solid #1a1a2e;
-  color: #a0a0b0;
+  border: 1px solid var(--steam-bg-secondary);
+  color: var(--auth-text-secondary);
   border-radius: 6px;
   width: 32px;
   height: 32px;
   cursor: pointer;
 
-  &:hover { color: #fff; border-color: #66c0f4; }
+  &:hover { color: var(--steam-text-primary); border-color: var(--steam-accent); }
 }
 
 // ── Toggle (siempre visible: desktop + móvil) ──────────────────────────────────
@@ -144,8 +144,8 @@
   z-index: 46;
   align-items: center;
   gap: 8px;
-  background: #e94560;
-  color: #fff;
+  background: var(--auth-accent);
+  color: var(--steam-text-primary);
   border: none;
   border-radius: 999px;
   padding: 12px 16px;
@@ -159,8 +159,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #66c0f4;
-  box-shadow: 0 0 0 2px #e94560;
+  background: var(--steam-accent);
+  box-shadow: 0 0 0 2px var(--auth-accent);
 }
 
 .sidebar-backdrop {
@@ -275,17 +275,17 @@
   left: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: #8f98a0;
+  color: var(--steam-text-muted);
   pointer-events: none;
 }
 
 .main-search {
   padding-left: 40px !important;
   height: 42px;
-  border-color: #1a3a5c;
+  border-color: var(--auth-border-color);
   font-size: 0.95rem;
 
-  &:focus { border-color: #66c0f4; }
+  &:focus { border-color: var(--steam-accent); }
 }
 
 .order-select {
@@ -298,7 +298,7 @@
 .catalog-error {
   background: rgba(248, 113, 113, 0.12);
   border: 1px solid rgba(248, 113, 113, 0.45);
-  color: #fecaca;
+  color: var(--negative);
   padding: 0.85rem 1rem;
   border-radius: 8px;
   margin-bottom: 1rem;

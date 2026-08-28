@@ -1,24 +1,24 @@
-:host { display: block; background: #0f0f0f; min-height: 100vh; color: #fff; }
+:host { display: block; background: var(--auth-bg-primary); min-height: 100vh; color: var(--steam-text-primary); }
 
 // ── Loading / Error ────────────────────────────────────────────────────────────
 
 .loading-full, .error-state {
   display: flex; flex-direction: column; align-items: center;
-  justify-content: center; min-height: 65vh; gap: 16px; color: #a0a0b0;
+  justify-content: center; min-height: 65vh; gap: 16px; color: var(--auth-text-secondary);
   span { font-size: 3rem; }
   p { margin: 0; }
 }
 
 .spinner {
-  width: 42px; height: 42px; border: 3px solid #1a1a2e;
-  border-top-color: #e94560; border-radius: 50%;
+  width: 42px; height: 42px; border: 3px solid var(--steam-bg-secondary);
+  border-top-color: var(--auth-accent); border-radius: 50%;
   animation: spin 0.75s linear infinite;
 }
 
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .btn-back {
-  background: #e94560; color: #fff; border: none;
+  background: var(--auth-accent); color: var(--steam-text-primary); border: none;
   padding: 10px 22px; border-radius: 6px; cursor: pointer;
 }
 
@@ -27,7 +27,7 @@
 .hero {
   height: 440px;
   background-size: cover; background-position: center top;
-  background-color: #16213e; position: relative;
+  background-color: var(--auth-bg-secondary); position: relative;
 
   @media (max-width: 768px) { height: 240px; }
 }
@@ -46,14 +46,14 @@
 }
 
 .breadcrumb {
-  background: none; border: none; color: #a0a0b0;
+  background: none; border: none; color: var(--auth-text-secondary);
   cursor: pointer; padding: 0; font-size: 0.82rem;
   transition: color 0.2s;
-  &:hover { color: #fff; }
-  &.current { color: #fff; font-weight: 600; cursor: default; }
+  &:hover { color: var(--steam-text-primary); }
+  &.current { color: var(--steam-text-primary); font-weight: 600; cursor: default; }
 }
 
-.breadcrumb-sep { color: #a0a0b0; }
+.breadcrumb-sep { color: var(--auth-text-secondary); }
 
 // ── Main content ───────────────────────────────────────────────────────────────
 
@@ -69,7 +69,7 @@
 
 .gallery-main {
   border-radius: 8px; overflow: hidden;
-  aspect-ratio: 16/9; background: #16213e; margin-bottom: 10px;
+  aspect-ratio: 16/9; background: var(--auth-bg-secondary); margin-bottom: 10px;
 
   img, .gallery-video { width: 100%; height: 100%; object-fit: cover; display: block; }
 }
@@ -90,17 +90,17 @@
     border: 2px solid transparent; opacity: 0.55;
     transition: opacity 0.2s, border-color 0.2s;
 
-    &:hover, &.active { opacity: 1; border-color: #66c0f4; }
+    &:hover, &.active { opacity: 1; border-color: var(--steam-accent); }
   }
 
   .thumb-btn.trailer {
     width: 110px; height: 65px; flex-shrink: 0;
     border: 2px solid transparent; border-radius: 4px;
-    background: #0f1923; color: #66c0f4;
+    background: var(--auth-bg-primary); color: var(--steam-accent);
     font-size: 0.72rem; font-weight: 700; cursor: pointer;
     opacity: 0.75; transition: opacity 0.2s, border-color 0.2s;
 
-    &:hover, &.active { opacity: 1; border-color: #66c0f4; }
+    &:hover, &.active { opacity: 1; border-color: var(--steam-accent); }
   }
 }
 
@@ -110,7 +110,7 @@
   margin-bottom: 28px;
 
   h3 { font-size: 1rem; font-weight: 700; margin: 0 0 12px; }
-  p  { font-size: 0.88rem; color: #a0a0b0; line-height: 1.75; margin: 0;
+  p  { font-size: 0.88rem; color: var(--auth-text-secondary); line-height: 1.75; margin: 0;
        white-space: pre-line; }
 }
 
@@ -119,18 +119,18 @@
 .info-grid {
   display: grid; grid-template-columns: 1fr 1fr;
   gap: 0; margin-bottom: 28px;
-  border: 1px solid #1a1a2e; border-radius: 8px; overflow: hidden;
+  border: 1px solid var(--steam-bg-secondary); border-radius: 8px; overflow: hidden;
 }
 
 .info-item {
   display: flex; flex-direction: column; padding: 12px 16px;
-  border-bottom: 1px solid #1a1a2e;
+  border-bottom: 1px solid var(--steam-bg-secondary);
 
   &:nth-last-child(-n+2) { border-bottom: none; }
 
-  .info-key { font-size: 0.7rem; color: #a0a0b0; text-transform: uppercase;
+  .info-key { font-size: 0.7rem; color: var(--auth-text-secondary); text-transform: uppercase;
               letter-spacing: 0.06em; margin-bottom: 4px; }
-  .info-val { font-size: 0.88rem; color: #fff; }
+  .info-val { font-size: 0.88rem; color: var(--steam-text-primary); }
 }
 
 // ── Rating bars ────────────────────────────────────────────────────────────────
@@ -140,12 +140,12 @@
 .bar-row {
   display: flex; align-items: center; gap: 12px;
 
-  .bar-label { font-size: 0.8rem; color: #a0a0b0; width: 70px; flex-shrink: 0; }
-  .bar-value { font-size: 0.8rem; color: #fff; font-weight: 600; width: 56px; flex-shrink: 0; text-align: right; }
+  .bar-label { font-size: 0.8rem; color: var(--auth-text-secondary); width: 70px; flex-shrink: 0; }
+  .bar-value { font-size: 0.8rem; color: var(--steam-text-primary); font-weight: 600; width: 56px; flex-shrink: 0; text-align: right; }
 }
 
 .bar-track {
-  flex: 1; height: 6px; background: #1a1a2e;
+  flex: 1; height: 6px; background: var(--steam-bg-secondary);
   border-radius: 3px; overflow: hidden;
 }
 
@@ -154,8 +154,8 @@
   transition: width 0.6s ease;
 }
 
-.rating-fill { background: linear-gradient(90deg, #e94560, #f5a623); }
-.meta-fill   { background: linear-gradient(90deg, #0f3460, #00d4aa); }
+.rating-fill { background: linear-gradient(90deg, var(--auth-accent), var(--warning)); }
+.meta-fill   { background: linear-gradient(90deg, var(--auth-border-color), var(--price-free)); }
 
 // ── Right panel ────────────────────────────────────────────────────────────────
 
@@ -163,7 +163,7 @@
 
 .game-cover {
   border-radius: 8px; overflow: hidden; aspect-ratio: 16/9;
-  background: #16213e;
+  background: var(--auth-bg-secondary);
 
   app-game-cover { display: block; width: 100%; height: 100%; }
 }
@@ -173,8 +173,8 @@
 .price-block { }
 
 .price-tag {
-  font-size: 2rem; font-weight: 900; color: #fff;
-  &.free { color: #00d4aa; }
+  font-size: 2rem; font-weight: 900; color: var(--steam-text-primary);
+  &.free { color: var(--price-free); }
 }
 
 .side-actions { display: flex; flex-direction: column; gap: 10px; }
@@ -193,113 +193,113 @@
 }
 
 .btn-cart {
-  background: linear-gradient(135deg, #75b022, #588a1b);
-  color: #fff; cursor: pointer; opacity: 1;
+  background: linear-gradient(135deg, var(--steam-cta-green), var(--steam-cta-green));
+  color: var(--steam-text-primary); cursor: pointer; opacity: 1;
   &:hover:not(:disabled) { filter: brightness(1.08); }
   &:disabled { opacity: 0.65; cursor: not-allowed; }
-  &.in-cart { background: linear-gradient(135deg, #66c0f4, #1b8fd6); }
+  &.in-cart { background: linear-gradient(135deg, var(--steam-accent), var(--steam-accent)); }
 }
 
 .btn-owned {
   width: 100%; padding: 13px; border-radius: 6px; border: none;
-  background: linear-gradient(135deg, #1b8fd6, #0f3460);
-  color: #fff; font-weight: 700; cursor: pointer;
+  background: linear-gradient(135deg, var(--steam-accent), var(--auth-border-color));
+  color: var(--steam-text-primary); font-weight: 700; cursor: pointer;
 }
 
 .discount-badge {
-  display: inline-block; background: #4c6b22; color: #beee11;
+  display: inline-block; background: var(--steam-sale-green); color: var(--steam-price);
   font-weight: 800; padding: 2px 8px; border-radius: 3px; margin-right: 8px; font-size: 0.9rem;
 }
 
 .price-original {
-  text-decoration: line-through; color: #8f98a0; margin-right: 8px; font-size: 1rem;
+  text-decoration: line-through; color: var(--steam-text-muted); margin-right: 8px; font-size: 1rem;
 }
 
 .btn-gift {
-  width: 100%; padding: 11px; border-radius: 6px; border: 1px solid #66c0f4;
-  background: transparent; color: #66c0f4; font-weight: 700; cursor: pointer;
+  width: 100%; padding: 11px; border-radius: 6px; border: 1px solid var(--steam-accent);
+  background: transparent; color: var(--steam-accent); font-weight: 700; cursor: pointer;
   &:hover { background: rgba(102,192,244,0.1); }
 }
 
 .gift-panel, .alert-panel {
   margin-top: 12px; padding: 12px; background: rgba(0,0,0,0.25);
-  border: 1px solid #2a475e; border-radius: 4px;
-  h4 { margin: 0 0 8px; color: #c7d5e0; font-size: 0.85rem; }
+  border: 1px solid var(--steam-border-color); border-radius: 4px;
+  h4 { margin: 0 0 8px; color: var(--steam-text-secondary); font-size: 0.85rem; }
   input, textarea {
     width: 100%; box-sizing: border-box; margin-bottom: 8px;
-    background: #16202d; border: 1px solid #2a475e; color: #fff;
+    background: var(--auth-bg-secondary); border: 1px solid var(--steam-border-color); color: var(--steam-text-primary);
     padding: 8px; border-radius: 2px;
   }
   .btn-gift-send {
-    width: 100%; border: none; background: #75b022; color: #fff;
+    width: 100%; border: none; background: var(--steam-cta-green); color: var(--steam-text-primary);
     font-weight: 700; padding: 9px; cursor: pointer; border-radius: 2px;
   }
   .alert-row {
     display: flex; gap: 8px; align-items: center; font-size: 0.85rem;
     input { width: 80px; margin: 0; }
     button {
-      background: #2a475e; border: none; color: #fff; padding: 8px 12px;
+      background: var(--steam-border-color); border: none; color: var(--steam-text-primary); padding: 8px 12px;
       cursor: pointer; border-radius: 2px;
     }
   }
-  .ok { color: #beee11; font-size: 0.8rem; margin: 6px 0 0; }
-  .err { color: #ff6b6b; font-size: 0.8rem; margin: 6px 0 0; }
+  .ok { color: var(--steam-price); font-size: 0.8rem; margin: 6px 0 0; }
+  .err { color: var(--steam-negative); font-size: 0.8rem; margin: 6px 0 0; }
 }
 
 .vote-row {
   display: flex; align-items: center; gap: 8px; margin-top: 10px;
-  font-size: 0.8rem; color: #8f98a0;
+  font-size: 0.8rem; color: var(--steam-text-muted);
   button {
-    background: #16202d; border: 1px solid #2a475e; color: #c7d5e0;
+    background: var(--auth-bg-secondary); border: 1px solid var(--steam-border-color); color: var(--steam-text-secondary);
     padding: 4px 10px; border-radius: 2px; cursor: pointer;
-    &.active { border-color: #66c0f4; color: #66c0f4; }
+    &.active { border-color: var(--steam-accent); color: var(--steam-accent); }
   }
 }
 
 .forum-section {
   margin: 32px 0;
-  h2 { color: #fff; margin: 0 0 14px; }
+  h2 { color: var(--steam-text-primary); margin: 0 0 14px; }
 }
 .forum-create {
-  background: rgba(0,0,0,0.22); border: 1px solid #2a475e; border-radius: 4px;
+  background: rgba(0,0,0,0.22); border: 1px solid var(--steam-border-color); border-radius: 4px;
   padding: 12px; margin-bottom: 14px;
   input, textarea {
     width: 100%; box-sizing: border-box; margin-bottom: 8px;
-    background: #16202d; border: 1px solid #2a475e; color: #fff; padding: 8px; border-radius: 2px;
+    background: var(--auth-bg-secondary); border: 1px solid var(--steam-border-color); color: var(--steam-text-primary); padding: 8px; border-radius: 2px;
   }
   button {
-    background: #1b8fd6; border: none; color: #fff; font-weight: 700;
+    background: var(--steam-accent); border: none; color: var(--steam-text-primary); font-weight: 700;
     padding: 8px 14px; border-radius: 2px; cursor: pointer;
   }
-  .ok { color: #beee11; } .err { color: #ff6b6b; }
+  .ok { color: var(--steam-price); } .err { color: var(--steam-negative); }
 }
-.forum-login, .empty { color: #8f98a0; font-size: 0.88rem; }
+.forum-login, .empty { color: var(--steam-text-muted); font-size: 0.88rem; }
 .thread {
-  background: rgba(0,0,0,0.2); border: 1px solid #2a475e; border-radius: 3px;
+  background: rgba(0,0,0,0.2); border: 1px solid var(--steam-border-color); border-radius: 3px;
   padding: 12px; margin-bottom: 8px; cursor: pointer;
-  h3 { margin: 0 0 4px; color: #66c0f4; font-size: 0.95rem; }
-  p { margin: 0; color: #8f98a0; font-size: 0.8rem; }
-  &:hover { border-color: #66c0f4; }
+  h3 { margin: 0 0 4px; color: var(--steam-accent); font-size: 0.95rem; }
+  p { margin: 0; color: var(--steam-text-muted); font-size: 0.8rem; }
+  &:hover { border-color: var(--steam-accent); }
 }
 .thread-view {
-  margin-top: 14px; background: #0e141b; border: 1px solid #2a475e; border-radius: 4px; padding: 14px;
+  margin-top: 14px; background: var(--auth-bg-primary); border: 1px solid var(--steam-border-color); border-radius: 4px; padding: 14px;
   header { display: flex; justify-content: space-between; align-items: center;
-    h3 { margin: 0; color: #fff; }
-    .close { background: none; border: none; color: #8f98a0; cursor: pointer; font-size: 1.1rem; }
+    h3 { margin: 0; color: var(--steam-text-primary); }
+    .close { background: none; border: none; color: var(--steam-text-muted); cursor: pointer; font-size: 1.1rem; }
   }
   .post {
-    padding: 10px 0; border-bottom: 1px solid #2a475e;
-    strong { color: #66c0f4; display: block; margin-bottom: 4px; }
-    p { margin: 0; color: #c7d5e0; }
+    padding: 10px 0; border-bottom: 1px solid var(--steam-border-color);
+    strong { color: var(--steam-accent); display: block; margin-bottom: 4px; }
+    p { margin: 0; color: var(--steam-text-secondary); }
   }
   .reply {
     margin-top: 10px;
     textarea {
-      width: 100%; box-sizing: border-box; background: #16202d; border: 1px solid #2a475e;
-      color: #fff; padding: 8px; border-radius: 2px; margin-bottom: 8px;
+      width: 100%; box-sizing: border-box; background: var(--auth-bg-secondary); border: 1px solid var(--steam-border-color);
+      color: var(--steam-text-primary); padding: 8px; border-radius: 2px; margin-bottom: 8px;
     }
     button {
-      background: #75b022; border: none; color: #fff; font-weight: 700;
+      background: var(--steam-cta-green); border: none; color: var(--steam-text-primary); font-weight: 700;
       padding: 8px 12px; border-radius: 2px; cursor: pointer;
     }
   }
@@ -307,36 +307,36 @@
 
 .btn-wishlist {
   background: transparent;
-  border: 1.5px solid #0f3460 !important;
-  color: #a0a0b0;
+  border: 1.5px solid var(--auth-border-color) !important;
+  color: var(--auth-text-secondary);
   cursor: pointer;
 
-  &:hover:not(:disabled) { border-color: #00d4aa !important; color: #00d4aa; }
+  &:hover:not(:disabled) { border-color: var(--price-free) !important; color: var(--price-free); }
   &:disabled { opacity: 0.55; cursor: not-allowed; }
 
   &.in-wishlist {
-    border-color: #00d4aa !important;
-    color: #00d4aa;
+    border-color: var(--price-free) !important;
+    color: var(--price-free);
     background: rgba(0, 212, 170, 0.08);
   }
 }
 
 .action-note {
-  font-size: 0.72rem; color: #a0a0b0; text-align: center; margin: 0;
+  font-size: 0.72rem; color: var(--auth-text-secondary); text-align: center; margin: 0;
 }
 
 .side-meta {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 12px 16px; background: #1a1a2e;
-  border-radius: 6px; border: 1px solid #0f3460;
+  padding: 12px 16px; background: var(--steam-bg-secondary);
+  border-radius: 6px; border: 1px solid var(--auth-border-color);
 
-  .meta-key { font-size: 0.75rem; color: #a0a0b0; text-transform: uppercase;
+  .meta-key { font-size: 0.75rem; color: var(--auth-text-secondary); text-transform: uppercase;
               letter-spacing: 0.06em; }
 }
 
 .esrb-badge {
-  font-size: 0.8rem; font-weight: 700; color: #fff;
-  background: #0f3460; padding: 3px 10px; border-radius: 4px;
+  font-size: 0.8rem; font-weight: 700; color: var(--steam-text-primary);
+  background: var(--auth-border-color); padding: 3px 10px; border-radius: 4px;
 }
 
 // ── Similar games ──────────────────────────────────────────────────────────────
@@ -362,82 +362,82 @@
 }
 
 .reviews-summary {
-  display: flex; align-items: center; gap: 12px; margin-bottom: 20px; color: #8f98a0;
-  .avg { font-size: 2rem; font-weight: 900; color: #66c0f4; }
+  display: flex; align-items: center; gap: 12px; margin-bottom: 20px; color: var(--steam-text-muted);
+  .avg { font-size: 2rem; font-weight: 900; color: var(--steam-accent); }
 }
 
 .review-form {
-  background: #1b2838; border: 1px solid #2a475e; border-radius: 4px; padding: 16px; margin-bottom: 20px;
+  background: var(--steam-bg-secondary); border: 1px solid var(--steam-border-color); border-radius: 4px; padding: 16px; margin-bottom: 20px;
   h3 { margin: 0 0 12px; font-size: 1rem; }
   textarea {
-    width: 100%; box-sizing: border-box; background: #0f0f0f; border: 1px solid #2a475e;
-    color: #fff; border-radius: 4px; padding: 10px; margin: 10px 0;
+    width: 100%; box-sizing: border-box; background: var(--auth-bg-primary); border: 1px solid var(--steam-border-color);
+    color: var(--steam-text-primary); border-radius: 4px; padding: 10px; margin: 10px 0;
   }
-  select { background: #0f0f0f; color: #fff; border: 1px solid #2a475e; padding: 6px; }
+  select { background: var(--auth-bg-primary); color: var(--steam-text-primary); border: 1px solid var(--steam-border-color); padding: 6px; }
 }
 
 .btn-review {
-  background: #66c0f4; color: #1b2838; border: none; padding: 10px 18px;
+  background: var(--steam-accent); color: var(--steam-bg-secondary); border: none; padding: 10px 18px;
   border-radius: 3px; font-weight: 700; cursor: pointer;
 }
 
-.review-err { color: #ff6b6b; font-size: 0.85rem; }
+.review-err { color: var(--steam-negative); font-size: 0.85rem; }
 
 .review-card {
-  background: #1b2838; border: 1px solid #2a475e; border-radius: 4px;
+  background: var(--steam-bg-secondary); border: 1px solid var(--steam-border-color); border-radius: 4px;
   padding: 14px; margin-bottom: 10px;
   .review-head { display: flex; justify-content: space-between; margin-bottom: 8px; }
-  .stars-display { color: #beee11; }
-  .date { font-size: 0.75rem; color: #8f98a0; }
-  p { margin: 0; color: #c7d5e0; line-height: 1.5; }
+  .stars-display { color: var(--steam-price); }
+  .date { font-size: 0.75rem; color: var(--steam-text-muted); }
+  p { margin: 0; color: var(--steam-text-secondary); line-height: 1.5; }
 }
 
-.no-reviews { color: #8f98a0; font-style: italic; }
+.no-reviews { color: var(--steam-text-muted); font-style: italic; }
 
 .forum-section {
   margin: 32px 0;
-  h2 { color: #fff; margin: 0 0 14px; }
+  h2 { color: var(--steam-text-primary); margin: 0 0 14px; }
 }
 .forum-create {
-  background: rgba(0,0,0,0.22); border: 1px solid #2a475e; border-radius: 4px;
+  background: rgba(0,0,0,0.22); border: 1px solid var(--steam-border-color); border-radius: 4px;
   padding: 12px; margin-bottom: 14px;
   input, textarea {
     width: 100%; box-sizing: border-box; margin-bottom: 8px;
-    background: #16202d; border: 1px solid #2a475e; color: #fff; padding: 8px; border-radius: 2px;
+    background: var(--auth-bg-secondary); border: 1px solid var(--steam-border-color); color: var(--steam-text-primary); padding: 8px; border-radius: 2px;
   }
   button {
-    background: #1b8fd6; border: none; color: #fff; font-weight: 700;
+    background: var(--steam-accent); border: none; color: var(--steam-text-primary); font-weight: 700;
     padding: 8px 14px; border-radius: 2px; cursor: pointer;
   }
-  .ok { color: #beee11; } .err { color: #ff6b6b; }
+  .ok { color: var(--steam-price); } .err { color: var(--steam-negative); }
 }
-.forum-login, .forum-section .empty { color: #8f98a0; font-size: 0.88rem; }
+.forum-login, .forum-section .empty { color: var(--steam-text-muted); font-size: 0.88rem; }
 .thread {
-  background: rgba(0,0,0,0.2); border: 1px solid #2a475e; border-radius: 3px;
+  background: rgba(0,0,0,0.2); border: 1px solid var(--steam-border-color); border-radius: 3px;
   padding: 12px; margin-bottom: 8px; cursor: pointer;
-  h3 { margin: 0 0 4px; color: #66c0f4; font-size: 0.95rem; }
-  p { margin: 0; color: #8f98a0; font-size: 0.8rem; }
-  &:hover { border-color: #66c0f4; }
+  h3 { margin: 0 0 4px; color: var(--steam-accent); font-size: 0.95rem; }
+  p { margin: 0; color: var(--steam-text-muted); font-size: 0.8rem; }
+  &:hover { border-color: var(--steam-accent); }
 }
 .thread-view {
-  margin-top: 14px; background: #0e141b; border: 1px solid #2a475e; border-radius: 4px; padding: 14px;
+  margin-top: 14px; background: var(--auth-bg-primary); border: 1px solid var(--steam-border-color); border-radius: 4px; padding: 14px;
   header { display: flex; justify-content: space-between; align-items: center;
-    h3 { margin: 0; color: #fff; }
-    .close { background: none; border: none; color: #8f98a0; cursor: pointer; font-size: 1.1rem; }
+    h3 { margin: 0; color: var(--steam-text-primary); }
+    .close { background: none; border: none; color: var(--steam-text-muted); cursor: pointer; font-size: 1.1rem; }
   }
   .post {
-    padding: 10px 0; border-bottom: 1px solid #2a475e;
-    strong { color: #66c0f4; display: block; margin-bottom: 4px; }
-    p { margin: 0; color: #c7d5e0; }
+    padding: 10px 0; border-bottom: 1px solid var(--steam-border-color);
+    strong { color: var(--steam-accent); display: block; margin-bottom: 4px; }
+    p { margin: 0; color: var(--steam-text-secondary); }
   }
   .reply {
     margin-top: 10px;
     textarea {
-      width: 100%; box-sizing: border-box; background: #16202d; border: 1px solid #2a475e;
-      color: #fff; padding: 8px; border-radius: 2px; margin-bottom: 8px;
+      width: 100%; box-sizing: border-box; background: var(--auth-bg-secondary); border: 1px solid var(--steam-border-color);
+      color: var(--steam-text-primary); padding: 8px; border-radius: 2px; margin-bottom: 8px;
     }
     button {
-      background: #75b022; border: none; color: #fff; font-weight: 700;
+      background: var(--steam-cta-green); border: none; color: var(--steam-text-primary); font-weight: 700;
       padding: 8px 12px; border-radius: 2px; cursor: pointer;
     }
   }
