@@ -5,16 +5,21 @@ from fastapi import APIRouter, Header, HTTPException, Query
 from discounts.config import get_discount_config, list_config_audit, update_discount_config
 from discounts.governance import (
     approve_discount,
+    deactivate_discount,
+    delete_discount,
+    list_all_discounts,
     list_my_discounts,
     list_pending_discounts,
     propose_discount,
     reject_discount,
 )
 from discounts.models import (
+    AssignCouponDTO,
     DiscountConfigDTO,
     DiscountConfigUpdateDTO,
     ProposeDiscountDTO,
     RejectDiscountDTO,
+    ScopePreviewDTO,
 )
 from shared.auth_deps import require_permission
 
@@ -70,10 +75,39 @@ async def propose(
             valid_until=body.valid_until,
             product_scope=body.product_scope,
             is_launch_discount=body.is_launch_discount,
+            scope_type=body.scope_type,
+            scope_value=body.scope_value,
+            audience_type=body.audience_type,
         )
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
     return {"ok": True, "discount": item}
+
+
+@router.post("/scope/preview")
+async def scope_preview(
+    body: ScopePreviewDTO,
+    authorization: Annotated[str | None, Header()] = None,
+):
+    await require_permission(authorization, "discount.propose")
+    from discounts import scope as scope_mod
+    count = await scope_mod.preview_count(body.scope_type, body.scope_value)
+    return {"scope_type": body.scope_type, "count": count}
+
+
+@router.post("/{coupon_code}/assign")
+async def assign(
+    coupon_code: str,
+    body: AssignCouponDTO,
+    authorization: Annotated[str | None, Header()] = None,
+):
+    _, user_id, _ = await require_permission(authorization, "discount.approve")
+    from discounts.assignments import assign_coupon
+    try:
+        res = await assign_coupon(coupon_code, body.user_ref, user_id)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    return {"ok": True, "assignment": res}
 
 
 @router.get("/pending")
@@ -86,6 +120,15 @@ async def pending(authorization: Annotated[str | None, Header()] = None):
 async def mine(authorization: Annotated[str | None, Header()] = None):
     _, user_id, _ = await require_permission(authorization, "discount.propose")
     return {"items": await list_my_discounts(user_id)}
+
+
+@router.get("/all")
+async def all_discounts(
+    authorization: Annotated[str | None, Header()] = None,
+    status: str | None = Query(None),
+):
+    await require_permission(authorization, "discount.approve")
+    return {"items": await list_all_discounts(status)}
 
 
 @router.post("/{coupon_code}/approve")
@@ -114,6 +157,32 @@ async def reject(
         item = await reject_discount(coupon_code, user_id, body.reason)
     except PermissionError as exc:
         raise HTTPException(403, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    return {"ok": True, "discount": item}
+
+
+@router.post("/{coupon_code}/deactivate")
+async def deactivate(
+    coupon_code: str,
+    authorization: Annotated[str | None, Header()] = None,
+):
+    _, user_id, _ = await require_permission(authorization, "discount.approve")
+    try:
+        item = await deactivate_discount(coupon_code, user_id)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    return {"ok": True, "discount": item}
+
+
+@router.delete("/{coupon_code}")
+async def remove(
+    coupon_code: str,
+    authorization: Annotated[str | None, Header()] = None,
+):
+    _, user_id, _ = await require_permission(authorization, "discount.approve")
+    try:
+        item = await delete_discount(coupon_code, user_id)
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
     return {"ok": True, "discount": item}

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -14,6 +14,7 @@ import { ConfigAuditEntry, DiscountConfig, DiscountService } from '../../service
 })
 export class DiscountConfigComponent implements OnInit {
   private discountSvc = inject(DiscountService);
+  private cdr = inject(ChangeDetectorRef);
 
   config: DiscountConfig | null = null;
   audit: ConfigAuditEntry[] = [];
@@ -32,11 +33,12 @@ export class DiscountConfigComponent implements OnInit {
       next: cfg => {
         this.config = { ...cfg };
         this.loading = false;
+        this.cdr.markForCheck();
       },
-      error: () => { this.loading = false; },
+      error: () => { this.loading = false; this.cdr.markForCheck(); },
     });
     this.discountSvc.getConfigAudit().subscribe({
-      next: res => { this.audit = res.items; },
+      next: res => { this.audit = res.items; this.cdr.markForCheck(); },
     });
   }
 
@@ -50,11 +52,13 @@ export class DiscountConfigComponent implements OnInit {
         this.config = cfg;
         this.saving = false;
         this.success = 'Configuración guardada correctamente';
-        this.discountSvc.getConfigAudit().subscribe(res => { this.audit = res.items; });
+        this.cdr.markForCheck();
+        this.discountSvc.getConfigAudit().subscribe(res => { this.audit = res.items; this.cdr.markForCheck(); });
       },
       error: err => {
         this.saving = false;
         this.error = err.error?.detail || 'Error al guardar';
+        this.cdr.markForCheck();
       },
     });
   }

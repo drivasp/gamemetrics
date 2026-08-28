@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -15,6 +15,7 @@ import { AuthService } from '../../services/auth.service';
 })
 export class MarketingApprovalsComponent implements OnInit {
   private discountSvc = inject(DiscountService);
+  private cdr = inject(ChangeDetectorRef);
   auth = inject(AuthService);
 
   items: DiscountProposal[] = [];
@@ -33,10 +34,12 @@ export class MarketingApprovalsComponent implements OnInit {
       next: res => {
         this.items = res.items;
         this.loading = false;
+        this.cdr.markForCheck();
       },
       error: err => {
         this.error = err.error?.detail || 'No se pudo cargar la bandeja';
         this.loading = false;
+        this.cdr.markForCheck();
       },
     });
   }
@@ -49,7 +52,7 @@ export class MarketingApprovalsComponent implements OnInit {
   approve(code: string): void {
     this.discountSvc.approve(code).subscribe({
       next: () => this.load(),
-      error: err => { this.error = err.error?.detail || 'Error al aprobar'; },
+      error: err => { this.error = err.error?.detail || 'Error al aprobar'; this.cdr.markForCheck(); },
     });
   }
 
@@ -65,7 +68,7 @@ export class MarketingApprovalsComponent implements OnInit {
         this.rejectCode = '';
         this.load();
       },
-      error: err => { this.error = err.error?.detail || 'Error al rechazar'; },
+      error: err => { this.error = err.error?.detail || 'Error al rechazar'; this.cdr.markForCheck(); },
     });
   }
 }

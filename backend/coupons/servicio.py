@@ -4,6 +4,7 @@ from __future__ import annotations
 import time
 import uuid
 
+from discounts import scope as scope_mod
 from discounts.governance import is_redeemable_status
 from shared.auth_deps import esc
 from shared.cliente_pinot import pinot_query
@@ -13,8 +14,28 @@ from shared.pinot_utils import to_bool, to_ms
 _COUPON_SELECT = (
     "coupon_code, discount_type, discount_value, max_uses, uses_count, "
     "valid_from, valid_until, deleted, status, created_by, created_at, "
-    "approved_by, approved_at, rejection_reason, is_launch_discount, product_scope"
+    "approved_by, approved_at, rejection_reason, is_launch_discount, product_scope, "
+    "scope_type, scope_value, audience_type"
 )
+
+
+async def _eligible_subtotal(items: list, scope_type: str, scope_value: str) -> float:
+    """Suma de los ítems del carrito que el alcance del cupón cubre."""
+    idset = set(scope_mod.parse_products(scope_value)) if scope_type == "products" else set()
+    total = 0.0
+    for it in items:
+        pid = str(getattr(it, "product_id", None) or (it.get("product_id") if isinstance(it, dict) else ""))
+        unit = float(getattr(it, "unit_price", None) if not isinstance(it, dict) else it.get("unit_price", 0) or 0)
+        qty = int(getattr(it, "quantity", None) if not isinstance(it, dict) else it.get("quantity", 1) or 1)
+        line = unit * max(1, qty)
+        if scope_type == "products":
+            if pid in idset:
+                total += line
+        else:
+            genres, platforms = await scope_mod.product_facets(pid)
+            if scope_mod.covers_product(scope_type, scope_value, pid, genres, platforms):
+                total += line
+    return round(total, 2)
 
 
 class CouponResult:
@@ -50,7 +71,28 @@ async def _fetch_coupon_row(code: str) -> list | None:
     return rows[0] if rows else None
 
 
-async def validate_coupon(code: str, subtotal: float, user_id: str | None = None) -> CouponResult:
+async def _is_new_user(user_id: str) -> bool:
+    """Cuenta sin compras válidas previas (para audiencia new_users)."""
+    rows = await pinot_query(
+        f"SELECT purchase_id FROM fact_purchases "
+        f"WHERE user_id = '{esc(user_id)}' AND deleted = false AND refunded = false LIMIT 1"
+    )
+    return not rows
+
+
+async def _is_assigned(code: str, user_id: str) -> bool:
+    """El cupón fue asignado a esta cuenta (para audiencia assigned)."""
+    rows = await pinot_query(
+        f"SELECT assignment_id FROM fact_coupon_assignments "
+        f"WHERE coupon_code = '{esc(code.strip().upper())}' "
+        f"AND user_ref = '{esc(user_id)}' AND deleted = false LIMIT 1"
+    )
+    return bool(rows)
+
+
+async def validate_coupon(
+    code: str, subtotal: float, user_id: str | None = None, items: list | None = None,
+) -> CouponResult:
     row = await _fetch_coupon_row(code)
     if not row or to_bool(row[7]):
         raise ValueError("Cupón no válido")
@@ -59,6 +101,7 @@ async def validate_coupon(code: str, subtotal: float, user_id: str | None = None
         code_v, dtype, dval, max_uses, uses_count, valid_from, valid_until, _deleted,
         status, _created_by, _created_at, _approved_by, _approved_at,
         _rejection_reason, _is_launch, _product_scope,
+        _scope_type, _scope_value, _audience_type,
     ) = row
 
     status_s = str(status or "active").lower()
@@ -90,14 +133,30 @@ async def validate_coupon(code: str, subtotal: float, user_id: str | None = None
         if prior:
             raise ValueError("Ya usaste este cupón")
 
+    audience = str(_audience_type or "public").lower()
+    if audience == "new_users":
+        if not user_id or not await _is_new_user(user_id):
+            raise ValueError("Este cupón es solo para cuentas nuevas (sin compras previas)")
+    elif audience == "assigned":
+        if not user_id or not await _is_assigned(code, user_id):
+            raise ValueError("Este cupón no está asignado a tu cuenta")
+
+    st_scope, sv_scope = scope_mod.normalize(_scope_type, _scope_value, _product_scope)
+
     dtype_s = str(dtype or "pct").lower()
     dval_f = float(dval or 0)
     sub = max(0.0, float(subtotal))
+    base_amount = sub
+    if items and st_scope != "all":
+        base_amount = await _eligible_subtotal(items, st_scope, sv_scope)
+        if base_amount <= 0:
+            raise ValueError("El cupón no aplica a los productos de tu carrito")
+
     if dtype_s == "fixed":
-        applied = min(dval_f, sub)
+        applied = min(dval_f, base_amount)
     else:
-        applied = round(sub * (dval_f / 100.0), 2)
-        applied = min(applied, sub)
+        applied = round(base_amount * (dval_f / 100.0), 2)
+        applied = min(applied, base_amount)
 
     if applied <= 0:
         raise ValueError("El cupón no aplica a este carrito")
@@ -162,6 +221,9 @@ async def redeem_coupon(
             "rejection_reason": str(row[13] or ""),
             "is_launch_discount": bool(row[14]) if row[14] is not None else False,
             "product_scope": str(row[15] or ""),
+            "scope_type": str(row[16] or "") if len(row) > 16 else "",
+            "scope_value": str(row[17] or "") if len(row) > 17 else "",
+            "audience_type": str(row[18] or "public") if len(row) > 18 else "public",
         })
         max_u = int(max_uses or 0)
         if max_u > 0 and payload["uses_count"] >= max_u:
@@ -176,6 +238,9 @@ async def redeem_coupon(
             "rejection_reason": "",
             "is_launch_discount": False,
             "product_scope": "",
+            "scope_type": "",
+            "scope_value": "",
+            "audience_type": "public",
         })
 
     await kafka_send("fact_coupons", safe, payload)

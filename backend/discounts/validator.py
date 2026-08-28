@@ -4,18 +4,21 @@ from __future__ import annotations
 import time
 from typing import Any
 
+from discounts import scope as scope_mod
 from shared.auth_deps import esc
 from shared.cliente_pinot import pinot_query
+from shared.pinot_utils import to_ms
 from tienda.precio import calc_price, resolve_price
 
 ACTIVE_STATUSES = ("pending_approval", "approved", "active")
+# Para scopes amplios (all/genre/platform) acotamos el bucle de validación
+# por-producto (floor/cooldown/solapamiento) a una muestra; 'products' siempre
+# se valida completo porque suele ser una lista corta y explícita.
+_VALIDATE_SAMPLE = 60
 
 
 def _parse_product_scope(scope: str) -> list[str]:
-    raw = (scope or "").strip()
-    if not raw or raw == "*":
-        return []
-    return [p.strip() for p in raw.split(",") if p.strip()]
+    return scope_mod.parse_products(scope)
 
 
 def _duration_days(valid_from: int, valid_until: int) -> float:
@@ -60,36 +63,59 @@ async def _has_price_change_in_progress(product_id: str) -> bool:
     return len(prices) > 1
 
 
-async def _last_discount_end_ms(product_id: str) -> int | None:
+async def _candidate_coupons(exclude_code: str | None = None) -> list[dict]:
+    """Cupones vigentes/históricos con su scope normalizado (para matching exacto).
+
+    Reemplaza el viejo `product_scope LIKE '%pid%'` (que hacía casar game-1 con
+    game-10). Traemos candidatos y decidimos cobertura en Python con scope_mod.
+    """
     rows = await pinot_query(
-        f"SELECT valid_until FROM fact_coupons "
-        f"WHERE deleted = false AND status IN ('approved', 'active', 'expired', 'exhausted') "
-        f"AND (product_scope = '{esc(product_id)}' "
-        f"OR product_scope LIKE '%{esc(product_id)}%') "
-        f"ORDER BY valid_until DESC LIMIT 1"
+        "SELECT coupon_code, valid_from, valid_until, status, product_scope, "
+        "scope_type, scope_value FROM fact_coupons "
+        "WHERE deleted = false AND status IN "
+        "('pending_approval', 'approved', 'active', 'expired', 'exhausted') "
+        "LIMIT 500"
     )
-    if not rows or not rows[0][0]:
-        return None
-    return int(rows[0][0])
+    excl = (exclude_code or "").upper()
+    out: list[dict] = []
+    for r in rows:
+        code = str(r[0]).upper()
+        if excl and code == excl:
+            continue
+        st, sv = scope_mod.normalize(r[5], r[6], r[4])
+        out.append({
+            "code": code,
+            "valid_from": to_ms(r[1]),
+            "valid_until": int(r[2] or 0),
+            "status": str(r[3] or ""),
+            "scope_type": st,
+            "scope_value": sv,
+        })
+    return out
 
 
-async def _has_overlapping_discount(
-    product_id: str,
-    valid_from: int,
-    valid_until: int,
-    exclude_code: str | None = None,
-) -> bool:
-    exclude = f" AND coupon_code != '{esc(exclude_code.upper())}'" if exclude_code else ""
-    rows = await pinot_query(
-        f"SELECT coupon_code FROM fact_coupons "
-        f"WHERE deleted = false "
-        f"AND status IN ('pending_approval', 'approved', 'active') "
-        f"AND (product_scope = '{esc(product_id)}' "
-        f"OR product_scope LIKE '%{esc(product_id)}%') "
-        f"AND valid_from <= {valid_until} AND valid_until >= {valid_from} "
-        f"{exclude} LIMIT 1"
-    )
-    return bool(rows)
+def _covering(candidates: list[dict], pid: str, genres: list[str], platforms: list[str]) -> list[dict]:
+    return [
+        c for c in candidates
+        if scope_mod.covers_product(c["scope_type"], c["scope_value"], pid, genres, platforms)
+    ]
+
+
+def _last_discount_end_ms(covering: list[dict]) -> int | None:
+    ends = [
+        c["valid_until"] for c in covering
+        if c["status"] in ("approved", "active", "expired", "exhausted") and c["valid_until"]
+    ]
+    return max(ends) if ends else None
+
+
+def _has_overlapping_discount(covering: list[dict], valid_from: int, valid_until: int) -> bool:
+    for c in covering:
+        if c["status"] not in ("pending_approval", "approved", "active"):
+            continue
+        if c["valid_from"] <= valid_until and c["valid_until"] >= valid_from:
+            return True
+    return False
 
 
 async def validate_discount_proposal(
@@ -104,6 +130,8 @@ async def validate_discount_proposal(
     config: dict[str, Any],
     exclude_code: str | None = None,
     subtotal_hint: float | None = None,
+    scope_type: str | None = None,
+    scope_value: str | None = None,
 ) -> list[str]:
     errors: list[str] = []
     dtype = (discount_type or "pct").lower()
@@ -163,16 +191,23 @@ async def validate_discount_proposal(
     else:
         errors.append(f"Rechazado: tipo de descuento inválido ({discount_type})")
 
-    products = _parse_product_scope(product_scope)
+    st, sv = scope_mod.normalize(scope_type, scope_value, product_scope)
+    products = await scope_mod.resolve_product_ids(st, sv)
     if not products:
-        errors.append("Rechazado: debe indicar al menos un producto en el alcance")
+        if st == "products":
+            errors.append("Rechazado: debe indicar al menos un producto en el alcance")
+        else:
+            errors.append("Rechazado: el alcance seleccionado no cubre ningún producto")
         return errors
 
+    to_check = products if st == "products" else products[:_VALIDATE_SAMPLE]
+    candidates = await _candidate_coupons(exclude_code)
     now_ms = int(time.time() * 1000)
-    for pid in products:
+    for pid in to_check:
         base = await _product_base_price(pid)
         if base <= 0:
-            errors.append(f"Rechazado: no se encontró precio base para el producto {pid}")
+            if st == "products":
+                errors.append(f"Rechazado: no se encontró precio base para el producto {pid}")
             continue
 
         final = _final_price(base, dtype, dval)
@@ -182,14 +217,17 @@ async def validate_discount_proposal(
                 f"quedaría por debajo del piso permitido (${floor:.2f})"
             )
 
-        last_end = await _last_discount_end_ms(pid)
+        genres, platforms = await scope_mod.product_facets(pid)
+        covering = _covering(candidates, pid, genres, platforms)
+
+        last_end = _last_discount_end_ms(covering)
         if last_end and now_ms < last_end + cooldown * 24 * 60 * 60 * 1000:
             errors.append(
                 f"Rechazado: el producto {pid} está en período de enfriamiento "
                 f"({cooldown} días desde el último descuento)"
             )
 
-        if await _has_overlapping_discount(pid, valid_from, valid_until, exclude_code):
+        if _has_overlapping_discount(covering, valid_from, valid_until):
             errors.append(
                 f"Rechazado: ya existe un descuento activo o programado para el producto {pid}"
             )

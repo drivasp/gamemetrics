@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -15,6 +15,7 @@ import { AuthService } from '../../services/auth.service';
 })
 export class MarketingComponent implements OnInit {
   private discountSvc = inject(DiscountService);
+  private cdr = inject(ChangeDetectorRef);
   auth = inject(AuthService);
 
   config: DiscountConfig | null = null;
@@ -40,15 +41,16 @@ export class MarketingComponent implements OnInit {
       next: cfg => {
         this.config = cfg;
         this.loading = false;
+        this.cdr.markForCheck();
       },
-      error: () => { this.loading = false; },
+      error: () => { this.loading = false; this.cdr.markForCheck(); },
     });
     this.loadMine();
   }
 
   loadMine(): void {
     this.discountSvc.getMine().subscribe({
-      next: res => { this.mine = res.items; },
+      next: res => { this.mine = res.items; this.cdr.markForCheck(); },
     });
   }
 
@@ -81,10 +83,12 @@ export class MarketingComponent implements OnInit {
         this.saving = false;
         this.success = `Propuesta enviada — estado: ${res.discount.status}`;
         this.loadMine();
+        this.cdr.markForCheck();
       },
       error: err => {
         this.saving = false;
         this.error = err.error?.detail || err.message || 'Error al proponer descuento';
+        this.cdr.markForCheck();
       },
     });
   }

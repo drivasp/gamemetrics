@@ -35,6 +35,7 @@ import { AccountWalletComponent } from './components/account/account-wallet.comp
 import { AccountRedeemComponent } from './components/account/account-redeem.component';
 import { AccountRewardsComponent } from './components/account/account-rewards.component';
 import { DiscountConfigComponent } from './components/admin/discount-config.component';
+import { CouponsAdminComponent } from './components/admin/coupons-admin.component';
 import { MarketingComponent } from './components/marketing/marketing.component';
 import { MarketingApprovalsComponent } from './components/marketing/marketing-approvals.component';
 import { authGuard } from './guards/auth.guard';
@@ -65,6 +66,7 @@ export const routes: Routes = [
   { path: 'my-family', component: FamilyComponent, canActivate: [authGuard] },
   { path: 'admin', component: AdminComponent, canActivate: [authGuard, adminGuard] },
   { path: 'admin/discount-config', component: DiscountConfigComponent, canActivate: [authGuard, permissionGuard('discount.config')] },
+  { path: 'admin/coupons', component: CouponsAdminComponent, canActivate: [authGuard, permissionGuard('discount.approve')] },
   { path: 'marketing', component: MarketingComponent, canActivate: [authGuard, permissionGuard('discount.propose')] },
   { path: 'marketing/aprobaciones', component: MarketingApprovalsComponent, canActivate: [authGuard, permissionGuard('discount.approve')] },
   { path: 'profile', component: ProfileComponent, canActivate: [authGuard] },

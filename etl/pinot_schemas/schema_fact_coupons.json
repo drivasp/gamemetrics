@@ -11,6 +11,9 @@
     {"name": "approved_by", "dataType": "STRING"},
     {"name": "rejection_reason", "dataType": "STRING"},
     {"name": "product_scope", "dataType": "STRING"},
+    {"name": "scope_type", "dataType": "STRING", "defaultNullValue": ""},
+    {"name": "scope_value", "dataType": "STRING", "defaultNullValue": ""},
+    {"name": "audience_type", "dataType": "STRING", "defaultNullValue": ""},
     {"name": "deleted", "dataType": "BOOLEAN"},
     {"name": "is_launch_discount", "dataType": "BOOLEAN"}
   ],

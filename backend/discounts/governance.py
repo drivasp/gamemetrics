@@ -17,6 +17,13 @@ TERMINAL_STATUSES = frozenset({"rejected", "expired", "exhausted"})
 
 
 def _row_to_discount(row: list) -> dict[str, Any]:
+    from discounts import scope as scope_mod
+
+    product_scope = str(row[14] or "")
+    scope_type_raw = str(row[16] or "") if len(row) > 16 else ""
+    scope_value_raw = str(row[17] or "") if len(row) > 17 else ""
+    audience = str(row[18] or "") if len(row) > 18 else ""
+    st, sv = scope_mod.normalize(scope_type_raw, scope_value_raw, product_scope)
     return {
         "coupon_code": str(row[0]).upper(),
         "discount_type": str(row[1] or "pct"),
@@ -32,8 +39,11 @@ def _row_to_discount(row: list) -> dict[str, Any]:
         "approved_at": int(row[11] or 0),
         "rejection_reason": str(row[12] or ""),
         "is_launch_discount": bool(row[13]) if row[13] is not None else False,
-        "product_scope": str(row[14] or ""),
+        "product_scope": product_scope,
         "deleted": bool(row[15]) if len(row) > 15 else False,
+        "scope_type": st,
+        "scope_value": sv,
+        "audience_type": audience or "public",
     }
 
 
@@ -41,7 +51,8 @@ def _select_fields() -> str:
     return (
         "coupon_code, discount_type, discount_value, max_uses, uses_count, "
         "valid_from, valid_until, status, created_by, created_at, approved_by, "
-        "approved_at, rejection_reason, is_launch_discount, product_scope, deleted"
+        "approved_at, rejection_reason, is_launch_discount, product_scope, deleted, "
+        "scope_type, scope_value, audience_type"
     )
 
 
@@ -84,11 +95,14 @@ def _should_auto_approve(config: dict[str, Any], discount_type: str, discount_va
     return False
 
 
-async def _estimate_impact(product_scope: str, discount_type: str, discount_value: float) -> dict[str, Any]:
-    from discounts.validator import _final_price, _parse_product_scope, _product_base_price
+async def _estimate_impact(scope_type: str, scope_value: str, discount_type: str, discount_value: float) -> dict[str, Any]:
+    from discounts import scope as scope_mod
+    from discounts.validator import _final_price, _product_base_price
 
+    all_ids = await scope_mod.resolve_product_ids(scope_type, scope_value)
+    total = len(all_ids)
     items = []
-    for pid in _parse_product_scope(product_scope):
+    for pid in all_ids[:12]:
         base = await _product_base_price(pid)
         final = _final_price(base, discount_type, discount_value)
         margin = round(base - final, 2)
@@ -98,7 +112,7 @@ async def _estimate_impact(product_scope: str, discount_type: str, discount_valu
             "final_price": final,
             "margin_impact": margin,
         })
-    return {"products": items}
+    return {"products": items, "total_products": total}
 
 
 async def propose_discount(
@@ -112,16 +126,26 @@ async def propose_discount(
     valid_until: int,
     product_scope: str,
     is_launch_discount: bool,
+    scope_type: str | None = None,
+    scope_value: str | None = None,
+    audience_type: str | None = None,
 ) -> dict[str, Any]:
+    from discounts import scope as scope_mod
+
     code = coupon_code.strip().upper()
     existing = await _get_discount(code)
     config = await get_discount_config()
 
+    st, sv = scope_mod.normalize(scope_type, scope_value, product_scope)
+    aud = (audience_type or "public").strip().lower()
+    if aud not in ("public", "new_users", "assigned"):
+        aud = "public"
+
     subtotal_hint = None
-    from discounts.validator import _parse_product_scope, _product_base_price
-    products = _parse_product_scope(product_scope)
-    if products:
-        subtotal_hint = await _product_base_price(products[0])
+    from discounts.validator import _product_base_price
+    resolved = await scope_mod.resolve_product_ids(st, sv)
+    if resolved:
+        subtotal_hint = await _product_base_price(resolved[0])
 
     errors = await validate_discount_proposal(
         coupon_code=code,
@@ -130,6 +154,8 @@ async def propose_discount(
         valid_from=valid_from,
         valid_until=valid_until,
         product_scope=product_scope,
+        scope_type=st,
+        scope_value=sv,
         is_launch_discount=is_launch_discount,
         config=config,
         exclude_code=code if existing else None,
@@ -167,7 +193,10 @@ async def propose_discount(
         "approved_at": approved_at,
         "rejection_reason": "",
         "is_launch_discount": bool(is_launch_discount),
-        "product_scope": product_scope.strip(),
+        "product_scope": scope_mod.to_product_scope(st, sv),
+        "scope_type": st,
+        "scope_value": sv,
+        "audience_type": aud,
         "deleted": False,
     }
     await _write_discount(payload)
@@ -175,9 +204,9 @@ async def propose_discount(
         code,
         "auto_approved" if auto else "proposed",
         user_id,
-        details={"status": status, "discount_value": discount_value},
+        details={"status": status, "discount_value": discount_value, "scope_type": st, "audience_type": aud},
     )
-    impact = await _estimate_impact(product_scope, discount_type, discount_value)
+    impact = await _estimate_impact(st, sv, discount_type, discount_value)
     return {**payload, "impact": impact}
 
 
@@ -191,7 +220,7 @@ async def list_pending_discounts() -> list[dict[str, Any]]:
     for row in rows:
         item = _row_to_discount(row)
         item["impact"] = await _estimate_impact(
-            item["product_scope"], item["discount_type"], item["discount_value"]
+            item["scope_type"], item["scope_value"], item["discount_type"], item["discount_value"]
         )
         items.append(item)
     return items
@@ -205,6 +234,50 @@ async def list_my_discounts(user_id: str) -> list[dict[str, Any]]:
         f"ORDER BY created_at DESC LIMIT 100"
     )
     return [_row_to_discount(r) for r in rows]
+
+
+async def _savings_by_coupon() -> dict[str, dict[str, float]]:
+    """Ahorro real y redenciones por cupón desde fact_coupon_redemptions."""
+    rows = await pinot_query(
+        "SELECT coupon_code, SUM(discount_applied), COUNT(*) "
+        "FROM fact_coupon_redemptions WHERE deleted = false "
+        "GROUP BY coupon_code LIMIT 1000"
+    )
+    out: dict[str, dict[str, float]] = {}
+    for r in rows:
+        out[str(r[0]).upper()] = {
+            "savings": round(float(r[1] or 0), 2),
+            "redemptions": int(r[2] or 0),
+        }
+    return out
+
+
+async def list_all_discounts(status_filter: str | None = None) -> list[dict[str, Any]]:
+    """Todos los cupones (gestión admin/finance) con estado efectivo + ahorro real."""
+    where = "deleted = false"
+    valid = {"pending_approval", "approved", "active", "expired", "exhausted", "rejected", "inactive"}
+    rows = await pinot_query(
+        f"SELECT {_select_fields()} FROM fact_coupons "
+        f"WHERE {where} ORDER BY created_at DESC LIMIT 500"
+    )
+    from discounts.assignments import assignment_counts
+
+    savings = await _savings_by_coupon()
+    assigns = await assignment_counts()
+    items: list[dict[str, Any]] = []
+    for row in rows:
+        item = _row_to_discount(row)
+        item["effective_status"] = _effective_status_for_dates(
+            item["status"], item["valid_from"], item["valid_until"]
+        )
+        agg = savings.get(item["coupon_code"], {})
+        item["savings"] = agg.get("savings", 0.0)
+        item["redemptions"] = int(agg.get("redemptions", 0))
+        item["assignments"] = int(assigns.get(item["coupon_code"], 0))
+        items.append(item)
+    if status_filter and status_filter in valid:
+        items = [it for it in items if it["effective_status"] == status_filter]
+    return items
 
 
 async def approve_discount(coupon_code: str, approver_id: str) -> dict[str, Any]:
@@ -252,6 +325,34 @@ async def reject_discount(coupon_code: str, approver_id: str, reason: str) -> di
     }
     await _write_discount(payload)
     await log_governance_action(coupon_code, "rejected", approver_id, reason=reason.strip())
+    return payload
+
+
+async def deactivate_discount(coupon_code: str, actor_id: str) -> dict[str, Any]:
+    item = await _get_discount(coupon_code)
+    if not item:
+        raise ValueError("Descuento no encontrado")
+    if item["status"] in ("rejected", "expired", "exhausted", "inactive"):
+        raise ValueError(f"No se puede desactivar: estado actual es {item['status']}")
+    now_ms = int(time.time() * 1000)
+    payload = {
+        **item,
+        "status": "inactive",
+        "valid_until": min(int(item.get("valid_until") or now_ms), now_ms),
+        "deleted": False,
+    }
+    await _write_discount(payload)
+    await log_governance_action(coupon_code, "deactivated", actor_id)
+    return payload
+
+
+async def delete_discount(coupon_code: str, actor_id: str) -> dict[str, Any]:
+    item = await _get_discount(coupon_code)
+    if not item:
+        raise ValueError("Descuento no encontrado")
+    payload = {**item, "deleted": True}
+    await _write_discount(payload)
+    await log_governance_action(coupon_code, "deleted", actor_id)
     return payload
 
 

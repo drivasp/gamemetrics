@@ -52,6 +52,7 @@ interface AdminDashboard {
     <div class="admin-page">
       <header>
         <a routerLink="/store">← Tienda</a>
+        <a routerLink="/admin/coupons" class="config-link">Cupones</a>
         <a routerLink="/admin/discount-config" class="config-link">Config. descuentos</a>
         <h1>
           <mat-icon>admin_panel_settings</mat-icon>

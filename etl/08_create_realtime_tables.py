@@ -33,6 +33,7 @@ REALTIME_TABLES = [
     "fact_gifts",
     "fact_coupons",
     "fact_coupon_redemptions",
+    "fact_coupon_assignments",
     "fact_discount_config",
     "fact_discount_config_audit",
     "fact_discount_governance_audit",

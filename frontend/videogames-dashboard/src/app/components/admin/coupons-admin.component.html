@@ -1,0 +1,249 @@
+<div class="coupons-view">
+  <div class="glow" aria-hidden="true"></div>
+
+  <header class="page-head">
+    <nav class="breadcrumb">
+      <a routerLink="/admin">{{ 'COUPONS_ADMIN.BREADCRUMB_ROOT' | translate }}</a>
+      <mat-icon class="sep">chevron_right</mat-icon>
+      <span>{{ 'COUPONS_ADMIN.BREADCRUMB_CURRENT' | translate }}</span>
+    </nav>
+    <div class="head-row">
+      <div class="head-text">
+        <h1>{{ 'COUPONS_ADMIN.TITLE' | translate }}</h1>
+        <p>{{ 'COUPONS_ADMIN.SUBTITLE' | translate }}</p>
+      </div>
+      <span class="ctx-chip">
+        <mat-icon>shopping_cart_checkout</mat-icon>
+        {{ 'COUPONS_ADMIN.CONTEXT_CHIP' | translate }}
+      </span>
+    </div>
+  </header>
+
+  <section class="kpi-row">
+    <article class="kpi-card">
+      <span class="kpi-label">{{ 'COUPONS_ADMIN.KPI_ACTIVE' | translate }}</span>
+      <strong class="kpi-value">{{ activeCount }}</strong>
+      <small>{{ 'COUPONS_ADMIN.KPI_ACTIVE_HINT' | translate }}</small>
+    </article>
+    <article class="kpi-card">
+      <span class="kpi-label">{{ 'COUPONS_ADMIN.KPI_TOTAL' | translate }}</span>
+      <strong class="kpi-value">{{ totalCount }}</strong>
+      <small>{{ 'COUPONS_ADMIN.KPI_TOTAL_HINT' | translate }}</small>
+    </article>
+    <article class="kpi-card">
+      <span class="kpi-label">{{ 'COUPONS_ADMIN.KPI_USES' | translate }}</span>
+      <strong class="kpi-value">{{ totalUses }}</strong>
+      <small>{{ 'COUPONS_ADMIN.KPI_USES_HINT' | translate }}</small>
+    </article>
+  </section>
+
+  <section class="codes-section">
+    <div class="section-head">
+      <div class="section-title">
+        <h2>{{ 'COUPONS_ADMIN.CODES_TITLE' | translate }}</h2>
+        <span class="savings-pill" *ngIf="totalSavings > 0">
+          {{ 'COUPONS_ADMIN.SAVINGS_TOTAL' | translate }} ${{ totalSavings | number:'1.2-2' }}
+        </span>
+      </div>
+      <button type="button" class="cta-new" *ngIf="canPropose()" (click)="openCreate()">
+        <mat-icon>add</mat-icon>{{ 'COUPONS_ADMIN.NEW_COUPON' | translate }}
+      </button>
+    </div>
+
+    <div class="filter-chips">
+      <button type="button" *ngFor="let f of filters" class="chip" [class.on]="statusFilter === f" (click)="setFilter(f)">
+        {{ ('COUPONS_ADMIN.FILTER_' + (f || 'ALL')) | uppercase | translate }}
+      </button>
+    </div>
+
+    <p class="action-msg ok" *ngIf="actionMsg">{{ actionMsg }}</p>
+    <p class="action-msg err" *ngIf="actionErr">{{ actionErr }}</p>
+
+    <div class="state" *ngIf="loading">{{ 'COUPONS_ADMIN.LOADING' | translate }}</div>
+    <div class="state err" *ngIf="!loading && error">{{ error }}</div>
+    <div class="state empty" *ngIf="!loading && !error && !coupons.length">
+      <mat-icon>local_activity</mat-icon>
+      <p>{{ 'COUPONS_ADMIN.EMPTY' | translate }}</p>
+    </div>
+
+    <div class="grid" *ngIf="!loading && coupons.length">
+      <article class="coupon-card" *ngFor="let c of coupons; trackBy: trackByCode"
+               [class.is-inactive]="c.effective_status === 'inactive' || c.effective_status === 'expired' || c.effective_status === 'rejected'">
+        <div class="card-top">
+          <span class="code">{{ c.coupon_code }}</span>
+          <span class="badges">
+            <span class="badge" [ngClass]="'st-' + c.effective_status">
+              {{ ('COUPONS_ADMIN.ST_' + c.effective_status) | uppercase | translate }}
+            </span>
+            <span class="badge aud" [ngClass]="'aud-' + (c.audience_type || 'public')">
+              {{ audienceKey(c) | translate }}
+            </span>
+          </span>
+        </div>
+        <div class="value">{{ valueLabel(c) }}</div>
+        <p class="scope">
+          <mat-icon>sell</mat-icon>{{ scopeLabel(c) }}
+          <span class="launch" *ngIf="c.is_launch_discount">· {{ 'COUPONS_ADMIN.LAUNCH' | translate }}</span>
+        </p>
+        <div class="usage">
+          <span>{{ 'COUPONS_ADMIN.USES' | translate }}: <b>{{ usesLabel(c) }}</b>
+            <em *ngIf="c.max_uses === 0">· {{ 'COUPONS_ADMIN.UNLIMITED' | translate }}</em>
+          </span>
+          <span class="save">{{ 'COUPONS_ADMIN.SAVINGS' | translate }} ${{ c.savings | number:'1.2-2' }}</span>
+        </div>
+
+        <div class="assign-block" *ngIf="c.audience_type === 'assigned' && canManage()">
+          <div class="assign-count">
+            <mat-icon>person</mat-icon>
+            {{ c.assignments || 0 }} {{ 'COUPONS_ADMIN.ASSIGNED_ACCOUNTS' | translate }}
+            <button type="button" class="link" (click)="openAssign(c)">{{ 'COUPONS_ADMIN.ASSIGN' | translate }}</button>
+          </div>
+          <div class="assign-form" *ngIf="assignFor === c.coupon_code">
+            <input type="text" [(ngModel)]="assignRef" [placeholder]="'COUPONS_ADMIN.ASSIGN_PLACEHOLDER' | translate">
+            <button type="button" class="mini-cta" [disabled]="assignBusy || !assignRef.trim()" (click)="submitAssign(c)">
+              {{ 'COUPONS_ADMIN.ASSIGN' | translate }}
+            </button>
+          </div>
+        </div>
+
+        <div class="card-foot" *ngIf="canManage()">
+          <ng-container *ngIf="confirmDeleteCode !== c.coupon_code">
+            <button type="button" class="btn-deact"
+                    [disabled]="busyCode === c.coupon_code || c.effective_status === 'inactive' || c.effective_status === 'expired' || c.effective_status === 'rejected' || c.effective_status === 'exhausted'"
+                    (click)="deactivate(c)">
+              {{ 'COUPONS_ADMIN.DEACTIVATE' | translate }}
+            </button>
+            <button type="button" class="btn-del" [disabled]="busyCode === c.coupon_code" (click)="askDelete(c)">
+              {{ 'COUPONS_ADMIN.DELETE' | translate }}
+            </button>
+          </ng-container>
+          <ng-container *ngIf="confirmDeleteCode === c.coupon_code">
+            <span class="confirm-q">{{ 'COUPONS_ADMIN.CONFIRM_DELETE' | translate }}</span>
+            <button type="button" class="btn-del solid" (click)="confirmDelete(c)">{{ 'COUPONS_ADMIN.YES' | translate }}</button>
+            <button type="button" class="btn-deact" (click)="cancelDelete()">{{ 'COUPONS_ADMIN.NO' | translate }}</button>
+          </ng-container>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+
+<div class="modal-backdrop" *ngIf="showCreate" (click)="closeCreate()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-head">
+      <h3>{{ 'COUPONS_ADMIN.NEW_COUPON' | translate }}</h3>
+      <button type="button" class="close" (click)="closeCreate()"><mat-icon>close</mat-icon></button>
+    </div>
+    <div class="rules-hint" *ngIf="config">
+      {{ 'COUPONS_ADMIN.RULES_HINT' | translate }}:
+      {{ config.min_discount_pct }}%–{{ config.max_discount_pct }}%,
+      {{ config.min_duration_days }}–{{ config.max_duration_days }} {{ 'COUPONS_ADMIN.DAYS' | translate }}
+    </div>
+    <form class="modal-body" (ngSubmit)="submitCreate()">
+      <label>
+        {{ 'COUPONS_ADMIN.F_CODE' | translate }}
+        <input type="text" [(ngModel)]="form.coupon_code" name="code" required maxlength="40" placeholder="VERANO25">
+      </label>
+      <div class="two">
+        <label>
+          {{ 'COUPONS_ADMIN.F_TYPE' | translate }}
+          <select [(ngModel)]="form.discount_type" name="type">
+            <option value="pct">{{ 'COUPONS_ADMIN.TYPE_PCT' | translate }}</option>
+            <option value="fixed">{{ 'COUPONS_ADMIN.TYPE_FIXED' | translate }}</option>
+          </select>
+        </label>
+        <label>
+          {{ 'COUPONS_ADMIN.F_VALUE' | translate }}
+          <input type="number" [(ngModel)]="form.discount_value" name="value" min="0" step="0.01">
+        </label>
+      </div>
+      <div class="two">
+        <label>
+          {{ 'COUPONS_ADMIN.F_MAXUSES' | translate }}
+          <input type="number" [(ngModel)]="form.max_uses" name="maxuses" min="0" step="1">
+        </label>
+        <label class="chk">
+          <input type="checkbox" [(ngModel)]="form.is_launch_discount" name="launch">
+          {{ 'COUPONS_ADMIN.F_LAUNCH' | translate }}
+        </label>
+      </div>
+      <div class="two">
+        <label>
+          {{ 'COUPONS_ADMIN.F_FROM' | translate }}
+          <input type="datetime-local" [(ngModel)]="form.valid_from" name="from">
+        </label>
+        <label>
+          {{ 'COUPONS_ADMIN.F_UNTIL' | translate }}
+          <input type="datetime-local" [(ngModel)]="form.valid_until" name="until" required>
+        </label>
+      </div>
+      <label>
+        {{ 'COUPONS_ADMIN.F_SCOPE_TYPE' | translate }}
+        <select [(ngModel)]="scopeType" name="scopeType" (ngModelChange)="onScopeChange()">
+          <option value="all">{{ 'COUPONS_ADMIN.SCOPE_ALL' | translate }}</option>
+          <option value="genre">{{ 'COUPONS_ADMIN.SCOPE_GENRE' | translate }}</option>
+          <option value="platform">{{ 'COUPONS_ADMIN.SCOPE_PLATFORM' | translate }}</option>
+          <option value="products">{{ 'COUPONS_ADMIN.SCOPE_PRODUCTS' | translate }}</option>
+        </select>
+      </label>
+
+      <label *ngIf="scopeType === 'genre'">
+        {{ 'COUPONS_ADMIN.SCOPE_GENRE' | translate }}
+        <select [(ngModel)]="scopeGenre" name="scopeGenre" (ngModelChange)="onScopeChange()">
+          <option value="">—</option>
+          <option *ngFor="let g of genres" [value]="g">{{ g }}</option>
+        </select>
+      </label>
+
+      <label *ngIf="scopeType === 'platform'">
+        {{ 'COUPONS_ADMIN.SCOPE_PLATFORM' | translate }}
+        <select [(ngModel)]="scopePlatform" name="scopePlatform" (ngModelChange)="onScopeChange()">
+          <option value="">—</option>
+          <option *ngFor="let p of platforms" [value]="p">{{ p }}</option>
+        </select>
+      </label>
+
+      <div class="product-picker" *ngIf="scopeType === 'products'">
+        <label>
+          {{ 'COUPONS_ADMIN.SCOPE_PRODUCTS' | translate }}
+          <input type="text" [ngModel]="productQuery" (ngModelChange)="onProductQuery($event)"
+                 name="pquery" [placeholder]="'COUPONS_ADMIN.PRODUCT_SEARCH' | translate" autocomplete="off">
+        </label>
+        <ul class="autocomplete" *ngIf="productResults.length">
+          <li *ngFor="let r of productResults" (click)="addProduct(r)">
+            <span>{{ r.name }}</span><mat-icon>add</mat-icon>
+          </li>
+        </ul>
+        <p class="search-hint" *ngIf="searching">{{ 'COUPONS_ADMIN.SEARCHING' | translate }}</p>
+        <div class="chips" *ngIf="selectedProducts.length">
+          <span class="chip-pick" *ngFor="let p of selectedProducts">
+            {{ p.name }}
+            <button type="button" (click)="removeProduct(p.id)"><mat-icon>close</mat-icon></button>
+          </span>
+        </div>
+      </div>
+
+      <p class="scope-affects" *ngIf="scopeCount !== null">
+        {{ 'COUPONS_ADMIN.AFFECTS' | translate }} <b>{{ scopeCount }}</b> {{ 'COUPONS_ADMIN.PRODUCTS_WORD' | translate }}
+      </p>
+
+      <label>
+        {{ 'COUPONS_ADMIN.F_AUDIENCE' | translate }}
+        <select [(ngModel)]="audienceType" name="audience">
+          <option value="public">{{ 'COUPONS_ADMIN.AUD_PUBLIC' | translate }}</option>
+          <option value="new_users">{{ 'COUPONS_ADMIN.AUD_NEW_USERS' | translate }}</option>
+          <option value="assigned">{{ 'COUPONS_ADMIN.AUD_ASSIGNED' | translate }}</option>
+        </select>
+        <small class="scope-note">{{ 'COUPONS_ADMIN.AUD_HINT' | translate }}</small>
+      </label>
+
+      <p class="create-err" *ngIf="createErr">{{ createErr }}</p>
+      <div class="modal-foot">
+        <button type="button" class="ghost" (click)="closeCreate()">{{ 'COUPONS_ADMIN.CANCEL' | translate }}</button>
+        <button type="submit" class="cta-new" [disabled]="saving">
+          {{ (saving ? 'COUPONS_ADMIN.SAVING' : 'COUPONS_ADMIN.CREATE') | translate }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

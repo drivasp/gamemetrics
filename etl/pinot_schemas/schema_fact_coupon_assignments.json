@@ -1,0 +1,14 @@
+{
+  "schemaName": "fact_coupon_assignments",
+  "dimensionFieldSpecs": [
+    {"name": "assignment_id", "dataType": "STRING"},
+    {"name": "coupon_code", "dataType": "STRING"},
+    {"name": "user_ref", "dataType": "STRING"},
+    {"name": "assigned_by", "dataType": "STRING"},
+    {"name": "deleted", "dataType": "BOOLEAN"}
+  ],
+  "dateTimeFieldSpecs": [
+    {"name": "created_at", "dataType": "LONG", "format": "1:MILLISECONDS:EPOCH", "granularity": "1:MILLISECONDS"}
+  ],
+  "primaryKeyColumns": ["assignment_id"]
+}

@@ -49,11 +49,11 @@ async def _validate_cart(user_id: str):
     return cart
 
 
-async def _apply_coupon(user_id: str, code: str | None, subtotal: float):
+async def _apply_coupon(user_id: str, code: str | None, subtotal: float, items=None):
     if not code or not code.strip():
         return None, 0.0, subtotal
     try:
-        coupon = await validate_coupon(code, subtotal, user_id)
+        coupon = await validate_coupon(code, subtotal, user_id, items=items)
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
     final = round(max(0.0, subtotal - coupon.discount_applied), 2)
@@ -130,7 +130,7 @@ async def checkout(
     cart = await _validate_cart(user_id)
 
     coupon, coupon_discount, taxable = await _apply_coupon(
-        user_id, req.coupon_code, cart.total
+        user_id, req.coupon_code, cart.total, items=cart.items
     )
     tax = _tax_after_coupon(cart, taxable)
     final_total = tax["total_with_tax"]

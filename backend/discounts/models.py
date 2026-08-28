@@ -36,8 +36,20 @@ class ProposeDiscountDTO(BaseModel):
     max_uses: int = Field(ge=0, default=0)
     valid_from: int = Field(ge=0)
     valid_until: int = Field(gt=0)
-    product_scope: str = Field(min_length=1, max_length=500)
+    product_scope: str = Field(default="", max_length=500)
+    scope_type: str | None = Field(default=None, pattern="^(all|genre|platform|products)$")
+    scope_value: str | None = Field(default=None, max_length=2000)
+    audience_type: str | None = Field(default=None, pattern="^(public|new_users|assigned)$")
     is_launch_discount: bool = False
+
+
+class ScopePreviewDTO(BaseModel):
+    scope_type: str = Field(pattern="^(all|genre|platform|products)$")
+    scope_value: str = Field(default="", max_length=2000)
+
+
+class AssignCouponDTO(BaseModel):
+    user_ref: str = Field(min_length=1, max_length=200)
 
 
 class RejectDiscountDTO(BaseModel):
