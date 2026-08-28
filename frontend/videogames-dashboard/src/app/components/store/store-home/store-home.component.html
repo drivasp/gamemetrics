@@ -56,6 +56,26 @@
       </div>
     </section>
 
+    <section class="store-toolbar">
+      <div class="search-wrap">
+        <mat-icon class="gm-icon-sm search-icon">search</mat-icon>
+        <input
+          type="text"
+          class="search-input"
+          [placeholder]="'STORE.SEARCH_PLACEHOLDER' | translate"
+          [(ngModel)]="homeSearch"
+          (keyup.enter)="goSearch()"
+          aria-label="Buscar juego">
+        <button type="button" class="btn-search" (click)="goSearch()">
+          {{ 'STORE.SEARCH_BTN' | translate }}
+        </button>
+      </div>
+      <button type="button" class="btn-filters" (click)="goToCatalog()">
+        <mat-icon class="gm-icon-sm">tune</mat-icon>
+        {{ 'STORE.FILTERS_BTN' | translate }}
+      </button>
+    </section>
+
     <section class="section" id="new-releases" *ngIf="newReleases.length > 0">
       <div class="section-header">
         <h2 class="section-title">{{ 'STORE.NEW_RELEASES' | translate }}</h2>

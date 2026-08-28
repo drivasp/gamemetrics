@@ -4,7 +4,7 @@ from typing import Annotated
 from fastapi import APIRouter, Header
 
 from shared.cliente_pinot import pinot_query, TABLE, GAME_COLUMNS
-from shared.helpers_filas import _int, map_game
+from shared.helpers_filas import _int, dedupe_game_rows, map_game
 from shared.request_locale import resolve_request_locale
 from tienda.calcular_precio import to_store_async
 from tienda.imagen_juego import cover_proxy_url
@@ -68,6 +68,7 @@ async def store_games(
         pinot_query(sql),
         pinot_query(f"SELECT COUNT(*) FROM {TABLE} WHERE {where}"),
     )
+    rows = dedupe_game_rows(rows)
     mapped = [map_game(r) for r in rows]
     games = list(await asyncio.gather(*[
         to_store_async(

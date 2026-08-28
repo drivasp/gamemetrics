@@ -129,6 +129,7 @@ export class StoreCatalogComponent implements OnInit, OnDestroy {
       this.route.queryParams.subscribe(p => {
         if (p['genre']) this.selectedGenre = p['genre'];
         if (p['price_filter']) this.selectedPrice = p['price_filter'];
+        if (p['search']) this.search = p['search'];
         this.page = 0;
         this.fetchGames();
       })

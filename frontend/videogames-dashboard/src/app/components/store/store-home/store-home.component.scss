@@ -290,6 +290,75 @@
   width: 220px;
 }
 
+// ── Toolbar búsqueda + filtros ────────────────────────────────────────────────
+
+.store-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 24px 0 8px;
+  padding: 0 4px;
+
+  .search-wrap {
+    flex: 1;
+    min-width: 240px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--steam-bg-tertiary, rgba(255, 255, 255, 0.04));
+    border: 1px solid var(--steam-border-color, rgba(255, 255, 255, 0.1));
+    border-radius: 8px;
+    padding: 6px 10px 6px 12px;
+  }
+
+  .search-icon {
+    color: var(--brand-data, #06b6d4);
+    flex-shrink: 0;
+  }
+
+  .search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--steam-text-primary, #fff);
+    font-size: 0.95rem;
+    outline: none;
+    min-width: 0;
+  }
+
+  .btn-search {
+    background: linear-gradient(135deg, var(--accent, #6366f1), var(--brand-data, #06b6d4));
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .btn-filters {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: 1px solid var(--steam-border-color, rgba(255, 255, 255, 0.15));
+    color: var(--steam-text-secondary, #c7d5e0);
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.88rem;
+
+    &:hover {
+      border-color: var(--brand-data, #06b6d4);
+      color: var(--brand-data, #06b6d4);
+    }
+  }
+}
+
 // ── Free games grid ────────────────────────────────────────────────────────────
 
 .free-section { margin-top: 8px; }

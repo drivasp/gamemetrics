@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { timeout, catchError, of } from 'rxjs';
 import { StoreService, StoreGame } from '../../../services/store.service';
@@ -11,7 +12,7 @@ import { GameCoverComponent } from '../../../shared/game-cover/game-cover.compon
 @Component({
   selector: 'app-store-home',
   standalone: true,
-  imports: [CommonModule, StoreGameCardComponent, MatIconModule, GameCoverComponent, TranslatePipe],
+  imports: [CommonModule, FormsModule, StoreGameCardComponent, MatIconModule, GameCoverComponent, TranslatePipe],
   templateUrl: './store-home.component.html',
   styleUrl: './store-home.component.scss',
 })
@@ -27,6 +28,7 @@ export class StoreHomeComponent implements OnInit {
   freeGames: StoreGame[] = [];
   spotIndex = 0;
   spotHoverSlug: string | null = null;
+  homeSearch = '';
 
   get visibleFeatured(): StoreGame[] {
     if (this.featured.length <= 3) return this.featured;
@@ -94,5 +96,14 @@ export class StoreHomeComponent implements OnInit {
     } else {
       this.router.navigate(['/store/catalog']);
     }
+  }
+
+  goSearch(): void {
+    const q = this.homeSearch.trim();
+    if (q) {
+      this.router.navigate(['/store/catalog'], { queryParams: { search: q } });
+      return;
+    }
+    this.goToCatalog();
   }
 }

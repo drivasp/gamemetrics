@@ -45,6 +45,19 @@ def map_game(row: list) -> VideoGameDTO:
     )
 
 
+def dedupe_game_rows(rows: list[list]) -> list[list]:
+    """Pinot puede devolver varias filas por juego (semanas distintas)."""
+    seen: set[str] = set()
+    out: list[list] = []
+    for row in rows:
+        gid = _str(row, 0)
+        if not gid or gid in seen:
+            continue
+        seen.add(gid)
+        out.append(row)
+    return out
+
+
 async def count_by_split_field(field: str, semana: int) -> list[CountDTO]:
     sql = (
         f"SELECT {field}, COUNT(*) AS cnt "

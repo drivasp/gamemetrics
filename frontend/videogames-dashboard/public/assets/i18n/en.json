@@ -87,6 +87,9 @@
     "MOST_POPULAR": "Most popular",
     "FREE_TO_PLAY": "Free to play",
     "EXPLORE_CATALOG": "Explore full catalog",
+    "SEARCH_PLACEHOLDER": "Search games by name...",
+    "SEARCH_BTN": "Search",
+    "FILTERS_BTN": "Filters & catalog",
     "FREE": "FREE",
     "GAME_FALLBACK": "Video game"
   },

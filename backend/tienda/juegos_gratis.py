@@ -3,7 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Header
 
 from shared.cliente_pinot import pinot_query, TABLE, GAME_COLUMNS
-from shared.helpers_filas import map_game
+from shared.helpers_filas import dedupe_game_rows, map_game
 from shared.request_locale import resolve_request_locale
 from tienda.calcular_precio import enrich
 from tienda.modelos_store import StoreGameDTO
@@ -23,7 +23,7 @@ async def store_free_games(
         f"WHERE semana <= {semana} AND rating = 0 AND metacritic = 0 LIMIT 12"
     )
     return await enrich(
-        [map_game(r) for r in await pinot_query(sql)],
+        [map_game(r) for r in dedupe_game_rows(await pinot_query(sql))],
         region=loc["pricing_region"],
         currency=loc["currency"],
     )
