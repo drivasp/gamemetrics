@@ -3,7 +3,7 @@
 .card-hint {
   margin: -8px 0 16px;
   font-size: 0.82rem;
-  color: #8f98a0;
+  color: var(--auth-text-secondary);
 }
 
 .pay-card {
@@ -17,7 +17,7 @@
   margin-bottom: 12px;
 
   mat-icon {
-    color: #a5b4fc;
+    color: var(--accent-secondary);
     font-size: 1.5rem;
     width: 1.5rem;
     height: 1.5rem;
@@ -30,8 +30,8 @@
   flex-direction: column;
   gap: 2px;
 
-  strong { color: #fff; font-size: 0.92rem; }
-  span { color: #8f98a0; font-size: 0.8rem; }
+  strong { color: var(--auth-text-primary); font-size: 0.92rem; }
+  span { color: var(--auth-text-secondary); font-size: 0.8rem; }
 }
 
 .primary-badge {
@@ -39,7 +39,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #67e8f9;
+  color: var(--brand-data);
   background: rgba(6, 182, 212, 0.15);
   padding: 4px 8px;
   border-radius: 4px;
@@ -48,18 +48,18 @@
 .empty-cards {
   margin: 0;
   font-size: 0.85rem;
-  color: #8f98a0;
+  color: var(--auth-text-secondary);
 }
 
 .wallet-desc {
   margin: 0;
-  color: #c7d5e0;
+  color: var(--auth-text-primary);
   font-size: 0.9rem;
   line-height: 1.5;
 
   a {
-    color: #06b6d4;
+    color: var(--brand-data);
     text-decoration: none;
-    &:hover { color: #67e8f9; }
+    &:hover { color: var(--brand-data); }
   }
 }

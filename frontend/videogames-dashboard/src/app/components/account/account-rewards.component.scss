@@ -21,7 +21,7 @@
   }
 
   mat-icon {
-    color: #6366f1;
+    color: var(--accent);
     font-size: 1.4rem;
     width: 1.4rem;
     height: 1.4rem;
@@ -33,8 +33,8 @@
     flex-direction: column;
     gap: 2px;
 
-    strong { color: #fff; font-size: 0.9rem; }
-    span { color: #8f98a0; font-size: 0.78rem; }
+    strong { color: var(--auth-text-primary); font-size: 0.9rem; }
+    span { color: var(--auth-text-secondary); font-size: 0.78rem; }
   }
 }
 
@@ -43,7 +43,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #8f98a0;
+  color: var(--auth-text-secondary);
   background: rgba(255, 255, 255, 0.06);
   padding: 4px 8px;
   border-radius: 4px;

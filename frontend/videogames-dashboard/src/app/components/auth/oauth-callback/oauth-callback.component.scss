@@ -1,6 +1,6 @@
 :host {
-  --auth-accent: var(--accent, #6366f1);
-  --auth-cyan: #06b6d4;
+  --auth-accent: var(--accent, var(--accent));
+  --auth-cyan: var(--brand-data);
   display: block;
   min-height: 100vh;
 }
@@ -11,12 +11,12 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: var(--bg-primary, #0f0f1a);
+  background: var(--bg-primary);
 }
 
 .callback-card {
-  background: var(--bg-secondary, #1a1a2e);
-  border: 1px solid var(--border-color, #2a2a3e);
+  background: var(--bg-secondary, var(--auth-bg-secondary));
+  border: 1px solid var(--border-color, var(--auth-border-color));
   border-radius: 16px;
   width: 100%;
   max-width: 380px;
@@ -24,26 +24,26 @@
   text-align: center;
 
   p {
-    color: var(--text-muted, #8f98a0);
+    color: var(--text-muted, var(--auth-text-secondary));
     font-size: 0.88rem;
     line-height: 1.5;
     margin: 10px 0 0;
   }
 
   h2 {
-    color: var(--text-primary, #fff);
+    color: var(--text-primary, var(--auth-text-primary));
     font-size: 1.1rem;
     margin: 4px 0 4px;
   }
 }
 
-.error-icon { color: #e94560; margin-bottom: 4px; }
+.error-icon { color: var(--auth-accent); margin-bottom: 4px; }
 
 .spinner {
   display: inline-block;
   width: 32px;
   height: 32px;
-  border: 3px solid var(--border-color, #2a2a3e);
+  border: 3px solid var(--border-color, var(--auth-border-color));
   border-top-color: var(--auth-accent);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
@@ -56,7 +56,7 @@
   background: linear-gradient(135deg, var(--auth-accent), var(--auth-cyan));
   border: none;
   border-radius: 8px;
-  color: #fff;
+  color: var(--auth-text-primary);
   font-size: 0.92rem;
   font-weight: 700;
   padding: 11px 20px;

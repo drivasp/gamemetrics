@@ -121,7 +121,7 @@
 }
 
 .btn-save {
-  background: linear-gradient(135deg, var(--auth-accent), #c73652);
+  background: linear-gradient(135deg, var(--auth-accent), var(--auth-accent));
   border: none;
   border-radius: 6px;
   color: var(--auth-text-primary);
@@ -147,7 +147,7 @@
 
 .profile-msg {
   font-size: 0.82rem;
-  color: #00d4aa;
+  color: var(--price-free);
   margin: 0;
 }
 
@@ -205,7 +205,7 @@
 }
 
 .btn-store {
-  background: linear-gradient(135deg, var(--auth-accent), #c73652);
+  background: linear-gradient(135deg, var(--auth-accent), var(--auth-accent));
   border: none;
   border-radius: 6px;
   color: var(--auth-text-primary);
@@ -275,7 +275,7 @@
   font-size: 0.82rem;
   font-weight: 700;
   color: var(--auth-text-primary);
-  &.free { color: #00d4aa; }
+  &.free { color: var(--price-free); }
 }
 
 .btn-remove {

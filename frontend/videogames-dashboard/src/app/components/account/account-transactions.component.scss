@@ -1,20 +1,20 @@
 @use './account-shared';
 
 .state {
-  color: #8f98a0;
+  color: var(--auth-text-secondary);
   font-size: 0.9rem;
 }
 
 .empty {
   text-align: center;
   padding: 32px 16px;
-  color: #8f98a0;
+  color: var(--auth-text-secondary);
 
   mat-icon {
     font-size: 2rem;
     width: 2rem;
     height: 2rem;
-    color: #6366f1;
+    color: var(--accent);
     margin-bottom: 8px;
   }
 
@@ -54,8 +54,8 @@
   flex-direction: column;
   gap: 2px;
 
-  strong { color: #fff; font-size: 0.92rem; }
-  .tx-date { color: #8f98a0; font-size: 0.78rem; }
+  strong { color: var(--auth-text-primary); font-size: 0.92rem; }
+  .tx-date { color: var(--auth-text-secondary); font-size: 0.78rem; }
 }
 
 .tx-right {
@@ -69,12 +69,12 @@
   font-size: 0.95rem;
   white-space: nowrap;
 
-  &.credit { color: #34d399; }
-  &.debit { color: #f87171; }
+  &.credit { color: var(--positive); }
+  &.debit { color: var(--negative); }
 }
 
 .chevron {
-  color: #8f98a0;
+  color: var(--auth-text-secondary);
   font-size: 1.2rem;
   width: 1.2rem;
   height: 1.2rem;
@@ -82,7 +82,7 @@
 }
 
 .tx-row.expanded .chevron {
-  color: #67e8f9;
+  color: var(--brand-data);
 }
 
 .tx-detail {
@@ -115,17 +115,17 @@
     font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #8f98a0;
+    color: var(--auth-text-secondary);
   }
 
   dd {
     margin: 0;
-    color: #e5e7eb;
+    color: var(--text-primary);
     font-size: 0.85rem;
     word-break: break-all;
 
-    &.credit { color: #34d399; font-weight: 600; }
-    &.debit { color: #f87171; font-weight: 600; }
+    &.credit { color: var(--positive); font-weight: 600; }
+    &.debit { color: var(--negative); font-weight: 600; }
   }
 }
 

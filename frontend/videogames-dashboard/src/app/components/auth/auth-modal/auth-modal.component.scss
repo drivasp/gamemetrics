@@ -1,6 +1,6 @@
 :host {
-  --auth-accent: var(--accent, #6366f1);
-  --auth-cyan: #06b6d4;
+  --auth-accent: var(--accent, var(--accent));
+  --auth-cyan: var(--brand-data);
 }
 
 .modal-overlay {
@@ -50,7 +50,7 @@
   right: 12px;
   background: rgba(0, 0, 0, 0.25);
   border: none;
-  color: #fff;
+  color: var(--auth-text-primary);
   cursor: pointer;
   padding: 5px;
   border-radius: 50%;
@@ -69,7 +69,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  color: #fff;
+  color: var(--auth-text-primary);
 
   @media (max-width: 720px) {
     padding: 24px 24px 20px;
@@ -209,14 +209,14 @@
 }
 
 .btn-google {
-  background: #131314;
-  color: #e3e3e3;
-  border-color: #3c3c3c;
+  background: var(--auth-bg-primary);
+  color: var(--auth-text-primary);
+  border-color: var(--auth-border-color);
 }
 
 .btn-discord {
-  background: #5865f2;
-  color: #fff;
+  background: var(--discord-brand);
+  color: var(--auth-text-primary);
 }
 
 .divider {
@@ -328,8 +328,8 @@
   }
 
   &[data-strength='weak'] .seg.on { background: var(--auth-accent); }
-  &[data-strength='medium'] .seg.on { background: #f5a623; }
-  &[data-strength='strong'] .seg.on { background: #22c55e; }
+  &[data-strength='medium'] .seg.on { background: var(--warning); }
+  &[data-strength='strong'] .seg.on { background: var(--positive); }
 }
 
 .strength-rules {
@@ -350,8 +350,8 @@
     mat-icon { font-size: 15px !important; width: 15px !important; height: 15px !important; }
 
     &.met {
-      color: #22c55e;
-      mat-icon { color: #22c55e; }
+      color: var(--positive);
+      mat-icon { color: var(--positive); }
     }
   }
 }
@@ -487,7 +487,7 @@
   background: linear-gradient(135deg, var(--auth-accent), var(--auth-cyan));
   border: none;
   border-radius: 8px;
-  color: #fff;
+  color: var(--auth-text-primary);
   font-size: 0.95rem;
   font-weight: 700;
   padding: 13px;
@@ -506,7 +506,7 @@
   width: 20px;
   height: 20px;
   border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #fff;
+  border-top-color: var(--auth-text-primary);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
@@ -559,7 +559,7 @@
   text-align: center;
   padding: 12px 0;
 
-  .success-icon { color: #22c55e; margin-bottom: 6px; }
+  .success-icon { color: var(--positive); margin-bottom: 6px; }
   .field-hint { margin: 4px 0 8px; }
   .btn-primary { width: 100%; margin-top: 8px; }
 }

@@ -14,7 +14,7 @@
   position: relative;
   width: min(420px, 94vw);
   background: linear-gradient(180deg, var(--steam-bg-secondary) 0%, var(--steam-bg-primary) 100%);
-  border: 1px solid #3d5a73;
+  border: 1px solid var(--steam-border-color);
   border-radius: 6px;
   padding: 28px 24px 22px;
   text-align: center;
@@ -65,7 +65,7 @@ ul {
 
 li {
   background: rgba(76, 107, 34, 0.25);
-  border: 1px solid #4c6b22;
+  border: 1px solid var(--steam-sale-green);
   color: var(--steam-price);
   padding: 10px 12px;
   border-radius: 3px;
@@ -78,7 +78,7 @@ li {
   border: none;
   border-radius: 2px;
   padding: 11px 22px;
-  background: linear-gradient(90deg, #06bfff, #2d73ff);
+  background: linear-gradient(90deg, var(--steam-cta-blue), var(--steam-cta-blue-dark));
   color: var(--steam-text-primary);
   font-weight: 800;
   cursor: pointer;

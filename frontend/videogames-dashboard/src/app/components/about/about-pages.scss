@@ -1,6 +1,6 @@
 :host {
-  --auth-accent: var(--accent, #6366f1);
-  --auth-cyan: #06b6d4;
+  --auth-accent: var(--accent, var(--accent));
+  --auth-cyan: var(--brand-data);
   display: block;
 }
 
@@ -25,21 +25,21 @@
   height: 64px;
   border-radius: 16px;
   background: linear-gradient(135deg, var(--auth-accent), var(--auth-cyan));
-  color: #fff;
+  color: var(--auth-text-primary);
   margin-bottom: 18px;
 }
 
 .page-hero h1 {
   font-size: 2rem;
   font-weight: 800;
-  color: var(--text-primary, #fff);
+  color: var(--text-primary, var(--auth-text-primary));
   margin: 0 0 10px;
   letter-spacing: -0.01em;
 }
 
 .hero-subtitle {
   font-size: 1rem;
-  color: var(--text-muted, #8f98a0);
+  color: var(--text-muted, var(--auth-text-secondary));
   margin: 0;
   line-height: 1.5;
 }
@@ -58,8 +58,8 @@
 }
 
 .page-card {
-  background: var(--bg-secondary, #1a1a2e);
-  border: 1px solid var(--border-color, #2a2a3e);
+  background: var(--bg-secondary, var(--auth-bg-secondary));
+  border: 1px solid var(--border-color, var(--auth-border-color));
   border-radius: 14px;
   padding: 28px;
 }
@@ -75,13 +75,13 @@
 .page-card h2 {
   font-size: 1.1rem;
   font-weight: 700;
-  color: var(--text-primary, #fff);
+  color: var(--text-primary, var(--auth-text-primary));
   margin: 0 0 10px;
 }
 
 .page-card p {
   font-size: 0.9rem;
-  color: var(--text-secondary, #ccc);
+  color: var(--text-secondary);
   line-height: 1.6;
   margin: 0;
 }
@@ -97,8 +97,8 @@
   gap: 18px;
 
   li {
-    background: var(--bg-secondary, #1a1a2e);
-    border: 1px solid var(--border-color, #2a2a3e);
+    background: var(--bg-secondary, var(--auth-bg-secondary));
+    border: 1px solid var(--border-color, var(--auth-border-color));
     border-left: 3px solid var(--auth-accent);
     border-radius: 10px;
     padding: 20px 24px;
@@ -107,13 +107,13 @@
   h2 {
     font-size: 1.02rem;
     font-weight: 700;
-    color: var(--text-primary, #fff);
+    color: var(--text-primary, var(--auth-text-primary));
     margin: 0 0 8px;
   }
 
   p {
     font-size: 0.88rem;
-    color: var(--text-secondary, #ccc);
+    color: var(--text-secondary);
     line-height: 1.6;
     margin: 0;
   }
@@ -123,7 +123,7 @@
 .values-section h2 {
   font-size: 1.1rem;
   font-weight: 700;
-  color: var(--text-primary, #fff);
+  color: var(--text-primary, var(--auth-text-primary));
   margin: 0 0 16px;
   text-align: center;
 }
@@ -143,9 +143,9 @@
     align-items: center;
     gap: 10px;
     font-size: 0.9rem;
-    color: var(--text-secondary, #ccc);
+    color: var(--text-secondary);
 
-    mat-icon { color: #22c55e; flex-shrink: 0; }
+    mat-icon { color: var(--positive); flex-shrink: 0; }
   }
 }
 
@@ -165,16 +165,16 @@
     position: absolute;
     left: 12px;
     top: 22px;
-    color: var(--text-muted, #888);
+    color: var(--text-muted, var(--auth-text-secondary));
     pointer-events: none;
   }
 
   input, textarea {
     width: 100%;
-    background: var(--bg-primary, #0f0f0f);
-    border: 1.5px solid var(--border-color, #333);
+    background: var(--bg-primary, var(--auth-bg-primary));
+    border: 1.5px solid var(--border-color);
     border-radius: 8px;
-    color: var(--text-primary, #fff);
+    color: var(--text-primary, var(--auth-text-primary));
     font-size: 0.92rem;
     font-family: inherit;
     outline: none;
@@ -213,7 +213,7 @@
     left: 40px;
     top: 18px;
     font-size: 0.88rem;
-    color: var(--text-muted, #888);
+    color: var(--text-muted, var(--auth-text-secondary));
     pointer-events: none;
     transition: top 0.15s, font-size 0.15s, color 0.15s;
 
@@ -228,7 +228,7 @@
   background: rgba(233, 69, 96, 0.12);
   border: 1px solid rgba(233, 69, 96, 0.35);
   border-radius: 6px;
-  color: #e94560;
+  color: var(--auth-accent);
   font-size: 0.82rem;
   padding: 9px 12px;
 }
@@ -237,7 +237,7 @@
   background: linear-gradient(135deg, var(--auth-accent), var(--auth-cyan));
   border: none;
   border-radius: 8px;
-  color: #fff;
+  color: var(--auth-text-primary);
   font-size: 0.95rem;
   font-weight: 700;
   padding: 13px;
@@ -254,9 +254,9 @@
 
 .btn-secondary {
   background: transparent;
-  border: 1.5px solid var(--border-color, #333);
+  border: 1.5px solid var(--border-color);
   border-radius: 8px;
-  color: var(--text-primary, #fff);
+  color: var(--text-primary, var(--auth-text-primary));
   font-size: 0.9rem;
   font-weight: 600;
   padding: 11px 20px;
@@ -270,7 +270,7 @@
   width: 20px;
   height: 20px;
   border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #fff;
+  border-top-color: var(--auth-text-primary);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
@@ -281,18 +281,18 @@
   text-align: center;
   padding: 12px 0;
 
-  .success-icon { color: #22c55e; margin-bottom: 8px; }
+  .success-icon { color: var(--positive); margin-bottom: 8px; }
 
   h2 {
     font-size: 1.1rem;
     font-weight: 700;
-    color: var(--text-primary, #fff);
+    color: var(--text-primary, var(--auth-text-primary));
     margin: 0 0 8px;
   }
 
   p {
     font-size: 0.9rem;
-    color: var(--text-muted, #8f98a0);
+    color: var(--text-muted, var(--auth-text-secondary));
     margin: 0 0 20px;
     line-height: 1.5;
   }

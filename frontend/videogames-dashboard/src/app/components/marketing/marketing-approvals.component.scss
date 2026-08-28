@@ -6,26 +6,26 @@
   background:
     radial-gradient(ellipse at top left, rgba(99, 102, 241, 0.14), transparent 55%),
     radial-gradient(ellipse at bottom right, rgba(6, 182, 212, 0.1), transparent 50%),
-    #121218;
-  color: #e8e8ef;
+    var(--bg-primary);
+  color: var(--text-primary);
 }
 
 .gov-header {
   margin-bottom: 28px;
-  a { color: #06b6d4; text-decoration: none; font-size: 0.9rem; }
+  a { color: var(--brand-data); text-decoration: none; font-size: 0.9rem; }
   h1 {
     display: flex;
     align-items: center;
     gap: 10px;
     margin: 12px 0 6px;
     font-size: 1.6rem;
-    color: #fff;
+    color: var(--text-primary);
   }
-  .sub { color: #9ca3af; margin: 0; }
+  .sub { color: var(--text-muted); margin: 0; }
 }
 
-.state { color: #9ca3af; padding: 16px 0; }
-.msg.err { color: #fca5a5; padding: 10px 0; }
+.state { color: var(--text-muted); padding: 16px 0; }
+.msg.err { color: var(--negative); padding: 10px 0; }
 
 .card {
   background: rgba(255, 255, 255, 0.03);
@@ -39,7 +39,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  h2 { margin: 0; color: #fff; font-size: 1.15rem; }
+  h2 { margin: 0; color: var(--text-primary); font-size: 1.15rem; }
 }
 
 .tag {
@@ -47,17 +47,17 @@
   padding: 4px 10px;
   border-radius: 999px;
   background: rgba(251, 191, 36, 0.2);
-  color: #fcd34d;
+  color: var(--warning);
 }
 
-.meta { color: #9ca3af; font-size: 0.85rem; }
+.meta { color: var(--text-muted); font-size: 0.85rem; }
 
 .impact {
   margin-top: 12px;
   padding: 12px;
   background: rgba(0, 0, 0, 0.25);
   border-radius: 8px;
-  h3 { margin: 0 0 8px; font-size: 0.9rem; color: #c7d2fe; }
+  h3 { margin: 0 0 8px; font-size: 0.9rem; color: var(--accent-secondary); }
 }
 
 .impact-row {
@@ -66,7 +66,7 @@
   gap: 12px;
   font-size: 0.85rem;
   padding: 4px 0;
-  .margin { color: #fca5a5; }
+  .margin { color: var(--negative); }
 }
 
 .actions {
@@ -84,25 +84,25 @@
 }
 
 .btn-approve {
-  background: linear-gradient(135deg, #6366f1, #06b6d4);
-  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--brand-data));
+  color: var(--text-primary);
 }
 
 .btn-reject {
   background: rgba(239, 68, 68, 0.2);
-  color: #fca5a5;
+  color: var(--negative);
   border: 1px solid rgba(239, 68, 68, 0.4);
 }
 
 .btn-cancel {
   background: transparent;
-  color: #9ca3af;
+  color: var(--text-muted);
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .blocked {
   margin-top: 12px;
-  color: #fcd34d;
+  color: var(--warning);
   font-size: 0.88rem;
 }
 
@@ -118,20 +118,20 @@
 }
 
 .modal-box {
-  background: #1a1a24;
+  background: var(--bg-tertiary);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
   padding: 24px;
   width: min(440px, 100%);
 
-  h3 { margin: 0 0 12px; color: #fff; }
+  h3 { margin: 0 0 12px; color: var(--text-primary); }
   textarea {
     width: 100%;
     background: rgba(0, 0, 0, 0.35);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 8px;
     padding: 10px;
-    color: #fff;
+    color: var(--text-primary);
     resize: vertical;
   }
 }
