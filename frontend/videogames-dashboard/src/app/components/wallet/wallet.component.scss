@@ -1,15 +1,16 @@
+:host { display: block; background: var(--steam-bg-secondary); min-height: 100vh; width: 100%; }
 .wallet-page {
-  min-height: 80vh;
-  background: #1b2838;
-  color: #c7d5e0;
+  min-height: 100vh;
+  background: var(--steam-bg-secondary);
+  color: var(--steam-text-secondary);
   padding: 28px 40px 60px;
 }
 
 header {
   margin-bottom: 24px;
-  h1 { margin: 8px 0 4px; color: #fff; }
-  .sub { margin: 0; color: #8f98a0; font-size: 0.9rem; }
-  .back { color: #66c0f4; text-decoration: none; font-size: 0.9rem; }
+  h1 { margin: 8px 0 4px; color: var(--steam-text-primary); }
+  .sub { margin: 0; color: var(--steam-text-muted); font-size: 0.9rem; }
+  .back { color: var(--steam-accent); text-decoration: none; font-size: 0.9rem; }
 }
 
 .layout {
@@ -21,53 +22,53 @@ header {
 }
 
 .balance-card, .history {
-  background: rgba(0,0,0,0.22);
-  border: 1px solid #2a475e;
+  background: var(--steam-bg-tertiary);
+  border: 1px solid var(--steam-border-color);
   border-radius: 4px;
   padding: 20px;
 }
 
-.label { color: #8f98a0; font-size: 0.8rem; text-transform: uppercase; }
-.amount { font-size: 2.4rem; font-weight: 800; color: #beee11; margin: 8px 0 20px; }
+.label { color: var(--steam-text-muted); font-size: 0.8rem; text-transform: uppercase; }
+.amount { font-size: 2.4rem; font-weight: 800; color: var(--steam-price); margin: 8px 0 20px; }
 
 .presets {
   display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
   button {
-    background: #16202d; border: 1px solid #2a475e; color: #c7d5e0;
+    background: var(--steam-bg-primary); border: 1px solid var(--steam-border-color); color: var(--steam-text-secondary);
     padding: 6px 12px; cursor: pointer; border-radius: 2px;
-    &.active { border-color: #66c0f4; color: #fff; }
+    &.active { border-color: var(--steam-accent); color: var(--steam-text-primary); }
   }
 }
 
 .topup-row {
   display: flex; gap: 8px;
   input {
-    flex: 1; background: #16202d; border: 1px solid #2a475e;
-    color: #fff; padding: 10px; border-radius: 2px;
+    flex: 1; background: var(--steam-bg-primary); border: 1px solid var(--steam-border-color);
+    color: var(--steam-text-primary); padding: 10px; border-radius: 2px;
   }
 }
 
 .btn-topup {
   background: linear-gradient(90deg, #75b022, #588a1b);
-  border: none; color: #fff; font-weight: 700;
+  border: none; color: var(--steam-text-primary); font-weight: 700;
   padding: 10px 16px; cursor: pointer; border-radius: 2px;
   &:disabled { opacity: 0.6; }
 }
 
-.ok { color: #beee11; font-size: 0.85rem; }
-.err { color: #ff6b6b; font-size: 0.85rem; }
+.ok { color: var(--steam-price); font-size: 0.85rem; }
+.err { color: var(--steam-negative); font-size: 0.85rem; }
 
 .history h2 {
-  margin: 0 0 14px; font-size: 0.9rem; color: #8f98a0; text-transform: uppercase;
+  margin: 0 0 14px; font-size: 0.9rem; color: var(--steam-text-muted); text-transform: uppercase;
 }
 
 .tx {
   display: flex; justify-content: space-between; align-items: center;
   padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
-  strong { display: block; color: #fff; }
-  .date { font-size: 0.75rem; color: #8f98a0; }
-  .val.credit { color: #beee11; font-weight: 700; }
+  strong { display: block; color: var(--steam-text-primary); }
+  .date { font-size: 0.75rem; color: var(--steam-text-muted); }
+  .val.credit { color: var(--steam-price); font-weight: 700; }
   .val.debit { color: #ff9b9b; font-weight: 700; }
 }
 
-.empty, .state { color: #8f98a0; padding: 20px 0; }
+.empty, .state { color: var(--steam-text-muted); padding: 20px 0; }

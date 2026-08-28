@@ -15,7 +15,7 @@
 }
 
 .modal-card {
-  background: #1a1a2e;
+  background: var(--auth-border-color);
   border-radius: 12px;
   width: 100%;
   max-width: 420px;
@@ -44,18 +44,18 @@
 
 .modal-logo {
   font-size: 1rem;
-  color: #e0e0e0;
+  color: var(--auth-text-primary);
   display: inline-flex;
   align-items: center;
   gap: 6px;
 
-  strong { color: #e94560; }
+  strong { color: var(--auth-accent); }
 }
 
 .btn-close {
   background: none;
   border: none;
-  color: #666;
+  color: var(--auth-text-secondary);
   cursor: pointer;
   padding: 4px 8px;
   border-radius: 4px;
@@ -63,21 +63,21 @@
   display: inline-flex;
   align-items: center;
 
-  &:hover { color: #fff; background: #2a2a3e; }
+  &:hover { color: var(--auth-text-primary); background: var(--auth-border-color); }
 }
 
 .modal-tabs {
   display: flex;
   gap: 0;
   margin-bottom: 28px;
-  border-bottom: 1px solid #2a2a3e;
+  border-bottom: 1px solid var(--auth-border-color);
 }
 
 .tab-btn {
   flex: 1;
   background: none;
   border: none;
-  color: #666;
+  color: var(--auth-text-secondary);
   font-size: 0.9rem;
   font-weight: 600;
   padding: 10px 0;
@@ -86,11 +86,11 @@
   margin-bottom: -1px;
   transition: color 0.15s, border-color 0.15s;
 
-  &:hover { color: #ccc; }
+  &:hover { color: var(--auth-text-secondary); }
 
   &.active {
-    color: #e94560;
-    border-bottom-color: #e94560;
+    color: var(--auth-accent);
+    border-bottom-color: var(--auth-accent);
   }
 }
 
@@ -108,24 +108,24 @@
   label {
     font-size: 0.78rem;
     font-weight: 600;
-    color: #a0a0b0;
+    color: var(--auth-text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
 
   input {
-    background: #0f0f0f;
-    border: 1.5px solid #333;
+    background: var(--auth-bg-primary);
+    border: 1.5px solid var(--auth-border-color);
     border-radius: 6px;
-    color: #fff;
+    color: var(--auth-text-primary);
     font-size: 0.92rem;
     padding: 10px 14px;
     outline: none;
     transition: border-color 0.15s;
 
-    &::placeholder { color: #555; }
+    &::placeholder { color: var(--auth-text-secondary); }
 
-    &:focus { border-color: #e94560; }
+    &:focus { border-color: var(--auth-accent); }
   }
 }
 
@@ -146,7 +146,7 @@
     transform: translateY(-50%);
     background: none;
     border: none;
-    color: #888;
+    color: var(--auth-text-secondary);
     cursor: pointer;
     padding: 6px;
     border-radius: 4px;
@@ -156,7 +156,7 @@
     transition: color 0.15s, background 0.15s;
 
     &:hover {
-      color: #e0e0e0;
+      color: var(--auth-text-primary);
       background: rgba(255, 255, 255, 0.06);
     }
   }
@@ -166,16 +166,16 @@
   background: rgba(233, 69, 96, 0.12);
   border: 1px solid rgba(233, 69, 96, 0.35);
   border-radius: 6px;
-  color: #e94560;
+  color: var(--auth-accent);
   font-size: 0.82rem;
   padding: 9px 12px;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #e94560, #c73652);
+  background: linear-gradient(135deg, var(--auth-accent), #c73652);
   border: none;
   border-radius: 6px;
-  color: #fff;
+  color: var(--auth-text-primary);
   font-size: 0.95rem;
   font-weight: 700;
   padding: 13px;
@@ -194,7 +194,7 @@
   width: 20px;
   height: 20px;
   border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #fff;
+  border-top-color: var(--auth-text-primary);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
@@ -203,7 +203,7 @@
 
 .forgot-link {
   font-size: 0.78rem;
-  color: #555;
+  color: var(--auth-text-secondary);
   text-align: center;
   margin: 0;
   cursor: default;
@@ -211,9 +211,9 @@
 
 .country-select {
   width: 100%;
-  background: #12121c;
-  border: 1px solid #2a2a3e;
-  color: #e0e0e0;
+  background: var(--auth-bg-secondary);
+  border: 1px solid var(--auth-border-color);
+  color: var(--auth-text-primary);
   border-radius: 6px;
   padding: 10px 12px;
   font-size: 0.9rem;
@@ -225,15 +225,15 @@
 .field-hint {
   margin: 6px 0 0;
   font-size: 0.72rem;
-  color: #8f98a0;
+  color: var(--auth-text-secondary);
   line-height: 1.35;
 }
 
 .country-select {
   width: 100%;
-  background: #12121c;
-  border: 1px solid #2a2a3e;
-  color: #e0e0e0;
+  background: var(--auth-bg-secondary);
+  border: 1px solid var(--auth-border-color);
+  color: var(--auth-text-primary);
   border-radius: 6px;
   padding: 10px 12px;
   font-size: 0.9rem;
@@ -245,6 +245,6 @@
 .field-hint {
   margin: 6px 0 0;
   font-size: 0.72rem;
-  color: #8f98a0;
+  color: var(--auth-text-secondary);
   line-height: 1.35;
 }

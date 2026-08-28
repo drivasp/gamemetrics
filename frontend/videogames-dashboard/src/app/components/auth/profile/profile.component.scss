@@ -1,4 +1,4 @@
-:host { display: block; background: #0f0f0f; min-height: 100vh; color: #fff; }
+:host { display: block; background: var(--auth-bg-primary); min-height: 100vh; color: var(--auth-text-primary); }
 
 .profile-page {
   max-width: 900px;
@@ -30,7 +30,7 @@
 }
 
 .avatar-placeholder {
-  background: linear-gradient(135deg, #e94560, #0f3460);
+  background: linear-gradient(135deg, var(--auth-accent), var(--auth-border-color));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -42,8 +42,8 @@
   position: absolute;
   bottom: 0;
   right: 0;
-  background: #1a1a2e;
-  border: 2px solid #0f0f0f;
+  background: var(--auth-border-color);
+  border: 2px solid var(--auth-bg-primary);
   border-radius: 50%;
   width: 30px;
   height: 30px;
@@ -54,7 +54,7 @@
   font-size: 0.75rem;
   transition: background 0.15s;
 
-  &:hover { background: #2a2a3e; }
+  &:hover { background: var(--auth-border-color); }
 }
 
 .profile-info {
@@ -71,42 +71,42 @@
 
 .profile-email {
   font-size: 0.85rem;
-  color: #a0a0b0;
+  color: var(--auth-text-secondary);
   margin: 0;
 }
 
 .profile-bio {
   font-size: 0.9rem;
-  color: #ccc;
+  color: var(--auth-text-secondary);
   margin: 0;
   max-width: 480px;
 }
 
 .btn-edit {
   background: none;
-  border: 1.5px solid #333;
+  border: 1.5px solid var(--auth-border-color);
   border-radius: 6px;
-  color: #a0a0b0;
+  color: var(--auth-text-secondary);
   font-size: 0.82rem;
   padding: 6px 14px;
   cursor: pointer;
   align-self: flex-start;
   transition: border-color 0.15s, color 0.15s;
 
-  &:hover { border-color: #e94560; color: #e94560; }
+  &:hover { border-color: var(--auth-accent); color: var(--auth-accent); }
 }
 
 .edit-input, .edit-textarea {
-  background: #1a1a2e;
-  border: 1.5px solid #333;
+  background: var(--auth-border-color);
+  border: 1.5px solid var(--auth-border-color);
   border-radius: 6px;
-  color: #fff;
+  color: var(--auth-text-primary);
   font-size: 0.92rem;
   padding: 9px 12px;
   outline: none;
   font-family: inherit;
 
-  &:focus { border-color: #e94560; }
+  &:focus { border-color: var(--auth-accent); }
 }
 
 .edit-textarea { resize: vertical; min-height: 60px; }
@@ -117,10 +117,10 @@
 }
 
 .btn-save {
-  background: linear-gradient(135deg, #e94560, #c73652);
+  background: linear-gradient(135deg, var(--auth-accent), #c73652);
   border: none;
   border-radius: 6px;
-  color: #fff;
+  color: var(--auth-text-primary);
   font-weight: 700;
   padding: 8px 20px;
   cursor: pointer;
@@ -131,14 +131,14 @@
 
 .btn-cancel {
   background: none;
-  border: 1.5px solid #333;
+  border: 1.5px solid var(--auth-border-color);
   border-radius: 6px;
-  color: #a0a0b0;
+  color: var(--auth-text-secondary);
   padding: 8px 16px;
   cursor: pointer;
   font-size: 0.88rem;
 
-  &:hover { border-color: #555; }
+  &:hover { border-color: var(--auth-text-secondary); }
 }
 
 .profile-msg {
@@ -156,25 +156,25 @@
 }
 
 .stat-card {
-  background: #16213e;
+  background: var(--auth-bg-secondary);
   border-radius: 8px;
   padding: 20px 32px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  border: 1px solid #1a2a4a;
+  border: 1px solid var(--auth-border-color);
 }
 
 .stat-num {
   font-size: 2rem;
   font-weight: 900;
-  color: #e94560;
+  color: var(--auth-accent);
 }
 
 .stat-label {
   font-size: 0.78rem;
-  color: #a0a0b0;
+  color: var(--auth-text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -192,7 +192,7 @@
 }
 
 .empty-state {
-  color: #a0a0b0;
+  color: var(--auth-text-secondary);
   font-size: 0.9rem;
   display: flex;
   flex-direction: column;
@@ -201,10 +201,10 @@
 }
 
 .btn-store {
-  background: linear-gradient(135deg, #e94560, #c73652);
+  background: linear-gradient(135deg, var(--auth-accent), #c73652);
   border: none;
   border-radius: 6px;
-  color: #fff;
+  color: var(--auth-text-primary);
   font-weight: 700;
   padding: 9px 20px;
   cursor: pointer;
@@ -223,13 +223,13 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  background: #16213e;
+  background: var(--auth-bg-secondary);
   border-radius: 8px;
   padding: 12px 16px;
-  border: 1px solid #1a2a4a;
+  border: 1px solid var(--auth-border-color);
   transition: border-color 0.15s;
 
-  &:hover { border-color: #e94560; }
+  &:hover { border-color: var(--auth-accent); }
 }
 
 .wl-img {
@@ -261,44 +261,44 @@
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  color: #e0e0e0;
+  color: var(--auth-text-primary);
   transition: color 0.15s;
 
-  &:hover { color: #e94560; }
+  &:hover { color: var(--auth-accent); }
 }
 
 .wl-price {
   font-size: 0.82rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--auth-text-primary);
   &.free { color: #00d4aa; }
 }
 
 .btn-remove {
   background: none;
   border: none;
-  color: #555;
+  color: var(--auth-text-secondary);
   font-size: 0.9rem;
   cursor: pointer;
   padding: 4px 8px;
   border-radius: 4px;
   transition: color 0.15s, background 0.15s;
 
-  &:hover { color: #e94560; background: rgba(233, 69, 96, 0.1); }
+  &:hover { color: var(--auth-accent); background: rgba(233, 69, 96, 0.1); }
 }
 
 // ── Logout ─────────────────────────────────────────────────────────────────────
 
 .logout-section {
   padding-top: 24px;
-  border-top: 1px solid #1a1a2e;
+  border-top: 1px solid var(--auth-border-color);
 }
 
 .btn-logout {
   background: none;
-  border: 1.5px solid #e94560;
+  border: 1.5px solid var(--auth-accent);
   border-radius: 6px;
-  color: #e94560;
+  color: var(--auth-accent);
   font-size: 0.9rem;
   font-weight: 600;
   padding: 9px 24px;

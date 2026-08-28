@@ -13,22 +13,22 @@
 .ach-popup {
   position: relative;
   width: min(420px, 94vw);
-  background: linear-gradient(180deg, #1b2838 0%, #101822 100%);
+  background: linear-gradient(180deg, var(--steam-bg-secondary) 0%, var(--steam-bg-primary) 100%);
   border: 1px solid #3d5a73;
   border-radius: 6px;
   padding: 28px 24px 22px;
   text-align: center;
-  color: #c7d5e0;
+  color: var(--steam-text-secondary);
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
   overflow: hidden;
 
   &.unlock {
-    border-color: #beee11;
+    border-color: var(--steam-price);
     box-shadow: 0 0 0 1px rgba(190, 238, 17, 0.25), 0 24px 80px rgba(0, 0, 0, 0.65);
   }
 
   &.success {
-    border-color: #66c0f4;
+    border-color: var(--steam-accent);
   }
 }
 
@@ -47,13 +47,13 @@
 
 h2 {
   margin: 0 0 6px;
-  color: #fff;
+  color: var(--steam-text-primary);
   font-size: 1.25rem;
 }
 
 .game {
   margin: 0 0 12px;
-  color: #66c0f4;
+  color: var(--steam-accent);
   font-size: 0.9rem;
 }
 
@@ -66,7 +66,7 @@ ul {
 li {
   background: rgba(76, 107, 34, 0.25);
   border: 1px solid #4c6b22;
-  color: #beee11;
+  color: var(--steam-price);
   padding: 10px 12px;
   border-radius: 3px;
   margin-bottom: 8px;
@@ -79,7 +79,7 @@ li {
   border-radius: 2px;
   padding: 11px 22px;
   background: linear-gradient(90deg, #06bfff, #2d73ff);
-  color: #fff;
+  color: var(--steam-text-primary);
   font-weight: 800;
   cursor: pointer;
   &:hover { filter: brightness(1.08); }

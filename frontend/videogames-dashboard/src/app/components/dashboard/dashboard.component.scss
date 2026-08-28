@@ -1,4 +1,9 @@
-:host { display: block; }
+// Fondo explícito propio (no depender de <body>, que se fija a oscuro para
+// las pantallas aún no migradas): sin esto, el texto ya migrado a los tokens
+// se vuelve oscuro en tema claro mientras el fondo (heredado de body) se
+// queda fijo en oscuro -- exactamente el mismo bug que en el piloto de
+// Reportes, en sentido inverso.
+:host { display: block; min-height: 100vh; background: var(--bg-primary); }
 
 .dash-wrapper {
   padding: 1.5rem 2rem;
@@ -22,19 +27,19 @@
   align-items: center;
   gap: 1rem;
 
-  h1 { font-size: 1.5rem; font-weight: 700; color: #e0e0e0; line-height: 1.2; }
+  h1 { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
 }
 
 .page-icon { font-size: 2.2rem; }
-.page-subtitle { color: #888; font-size: 0.82rem; margin-top: 0.15rem; }
+.page-subtitle { color: var(--text-muted); font-size: 0.82rem; margin-top: 0.15rem; }
 
 // ─── Tabs ─────────────────────────────────────────────────────────────────────
 
 .tab-nav {
   display: flex;
   gap: 0.35rem;
-  background: #12122a;
-  border: 1px solid #2a2a3e;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   padding: 0.35rem;
 }
@@ -47,7 +52,7 @@
   border-radius: 7px;
   border: none;
   background: transparent;
-  color: #888;
+  color: var(--text-muted);
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
@@ -55,14 +60,14 @@
 
   .tab-icon { font-size: 0.9rem; }
 
-  &.active { background: linear-gradient(135deg, #6366f1, #a78bfa); color: #fff; }
-  &:not(.active):hover { background: #1a1a2e; color: #ccc; }
+  &.active { background: linear-gradient(135deg, var(--accent), var(--accent-secondary)); color: var(--text-primary); }
+  &:not(.active):hover { background: var(--bg-secondary); color: var(--text-secondary); }
 }
 
 // ─── Shared ───────────────────────────────────────────────────────────────────
 
 .col-label {
-  color: #a78bfa;
+  color: var(--accent-secondary);
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -86,15 +91,15 @@
 .step-connector {
   width: 2px;
   height: 24px;
-  background: linear-gradient(180deg, #3a3a5e, #2a2a3e);
+  background: linear-gradient(180deg, var(--bg-tertiary), var(--border-color));
   margin: 0 0 0 28px;
 }
 
 .step-card {
   display: flex;
   gap: 1rem;
-  background: #1a1a2e;
-  border: 1px solid #2a2a3e;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 1.25rem;
   transition: border-color 0.3s;
@@ -104,12 +109,12 @@
   &.error   { border-color: #dc2626; background: #1a0a0a; }
 
   code {
-    background: #0f0f1a;
-    border: 1px solid #2a2a3e;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
     border-radius: 4px;
     padding: 0.05rem 0.4rem;
     font-size: 0.78rem;
-    color: #a78bfa;
+    color: var(--accent-secondary);
     font-family: 'Consolas', monospace;
   }
 }
@@ -125,7 +130,7 @@
   justify-content: center;
   font-size: 0.8rem;
   font-weight: 800;
-  color: #fff;
+  color: var(--text-primary);
 
   .running & { background: linear-gradient(135deg, #1d4ed8, #3b82f6); }
   .ok &      { background: linear-gradient(135deg, #15803d, #22c55e); }
@@ -141,7 +146,7 @@
   gap: 0.5rem;
 }
 
-.step-name { color: #e0e0e0; font-weight: 700; font-size: 0.95rem; }
+.step-name { color: var(--text-primary); font-weight: 700; font-size: 0.95rem; }
 
 .step-badge {
   font-size: 0.7rem;
@@ -152,14 +157,14 @@
   letter-spacing: 0.07em;
   white-space: nowrap;
 
-  &.idle    { background: #22223a; color: #888; }
+  &.idle    { background: var(--bg-tertiary); color: var(--text-muted); }
   &.running { background: #1e3a5f; color: #60a5fa; }
   &.ok      { background: #14532d; color: #4ade80; }
   &.error   { background: #450a0a; color: #f87171; }
 }
 
-.step-desc { color: #888; font-size: 0.82rem; line-height: 1.5; }
-.step-msg  { color: #a78bfa; font-size: 0.78rem; font-style: italic; }
+.step-desc { color: var(--text-muted); font-size: 0.82rem; line-height: 1.5; }
+.step-msg  { color: var(--accent-secondary); font-size: 0.78rem; font-style: italic; }
 
 .step-meta {
   display: flex;
@@ -170,14 +175,14 @@
   margin-top: 0.25rem;
 }
 
-.step-target { color: #555; font-size: 0.75rem; font-family: 'Consolas', monospace; }
+.step-target { color: var(--text-muted); font-size: 0.75rem; font-family: 'Consolas', monospace; }
 
 .step-btn {
   padding: 0.45rem 1.1rem;
   border-radius: 7px;
   border: none;
-  background: linear-gradient(135deg, #6366f1, #a78bfa);
-  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+  color: var(--text-primary);
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
@@ -195,14 +200,14 @@
   align-items: center;
   gap: 0.75rem;
   flex-wrap: wrap;
-  background: #0f0f1a;
-  border: 1px solid #2a2a3e;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 0.6rem 0.85rem;
 }
 
 .etl-semanas-label {
-  color: #888;
+  color: var(--text-muted);
   font-size: 0.78rem;
   white-space: nowrap;
 }
@@ -217,17 +222,17 @@
   width: 28px;
   height: 24px;
   border-radius: 5px;
-  border: 1px solid #2a2a3e;
-  background: #1a1a2e;
-  color: #666;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-muted);
   font-size: 0.72rem;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
 
-  &.active { background: linear-gradient(135deg, #6366f1, #a78bfa); color: #fff; border-color: transparent; }
+  &.active { background: linear-gradient(135deg, var(--accent), var(--accent-secondary)); color: var(--text-primary); border-color: transparent; }
   &.loaded:not(.active) { border-color: #22c55e; color: #22c55e; background: rgba(34,197,94,0.1); }
-  &:not(.active):not(.loaded):hover:not(:disabled) { border-color: #6366f1; color: #a78bfa; }
+  &:not(.active):not(.loaded):hover:not(:disabled) { border-color: var(--accent); color: var(--accent-secondary); }
   &:disabled { opacity: 0.4; cursor: not-allowed; }
 }
 
@@ -258,13 +263,13 @@
 }
 
 .step-btn--cancel {
-  background: #2a2a3e !important;
-  color: #aaa !important;
-  &:hover { background: #3a3a5e !important; }
+  background: var(--border-color) !important;
+  color: var(--text-secondary) !important;
+  &:hover { background: var(--bg-tertiary) !important; }
 }
 
 .etl-semanas-info {
-  color: #a78bfa;
+  color: var(--accent-secondary);
   font-size: 0.75rem;
   font-weight: 600;
   margin-left: auto;
@@ -279,19 +284,19 @@
 
 .log-clear-btn {
   background: none;
-  border: 1px solid #3a3a5e;
+  border: 1px solid var(--bg-tertiary);
   border-radius: 6px;
-  color: #666;
+  color: var(--text-muted);
   font-size: 0.75rem;
   padding: 0.2rem 0.65rem;
   cursor: pointer;
   transition: color 0.2s, border-color 0.2s;
-  &:hover { color: #aaa; border-color: #6366f1; }
+  &:hover { color: var(--text-secondary); border-color: var(--accent); }
 }
 
 .log-terminal {
-  background: #08080f;
-  border: 1px solid #1e1e30;
+  background: var(--bg-primary);
+  border: 1px solid var(--bg-tertiary);
   border-radius: 10px;
   padding: 1rem;
   height: 220px;
@@ -302,7 +307,7 @@
   font-family: 'Consolas', 'Courier New', monospace;
 
   &::-webkit-scrollbar { width: 4px; }
-  &::-webkit-scrollbar-thumb { background: #2a2a3e; border-radius: 4px; }
+  &::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
 }
 
 .log-line {
@@ -313,12 +318,12 @@
   &.log-ok  { color: #4ade80; }
   &.log-err { color: #f87171; }
   &.log-run { color: #93c5fd; }
-  &:first-child { color: #888; }
+  &:first-child { color: var(--text-muted); }
 }
 
 .status-summary {
-  background: #12122a;
-  border: 1px solid #2a2a3e;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   padding: 1rem 1.25rem;
   display: flex;
@@ -334,18 +339,18 @@
   min-width: 8px;
   border-radius: 50%;
 
-  &.idle    { background: #3a3a5e; }
+  &.idle    { background: var(--bg-tertiary); }
   &.running { background: #60a5fa; box-shadow: 0 0 6px #3b82f6; }
   &.ok      { background: #4ade80; box-shadow: 0 0 6px #22c55e; }
   &.error   { background: #f87171; box-shadow: 0 0 6px #ef4444; }
 }
 
-.status-item-label { flex: 1; color: #888; font-size: 0.82rem; }
+.status-item-label { flex: 1; color: var(--text-muted); font-size: 0.82rem; }
 
 .status-item-val {
   font-size: 0.75rem;
   font-weight: 700;
-  &.idle    { color: #555; }
+  &.idle    { color: var(--text-muted); }
   &.running { color: #60a5fa; }
   &.ok      { color: #4ade80; }
   &.error   { color: #f87171; }
@@ -358,8 +363,8 @@
 // ─── Semana Selector ─────────────────────────────────────────────────────────
 
 .semana-bar {
-  background: #1a1a2e;
-  border: 1px solid #2a2a3e;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   border-radius: 14px;
   padding: 1.1rem 1.5rem;
   display: flex;
@@ -375,13 +380,13 @@
 }
 
 .semana-title {
-  color: #e0e0e0;
+  color: var(--text-primary);
   font-size: 0.88rem;
   font-weight: 700;
 }
 
 .semana-subtitle {
-  color: #6366f1;
+  color: var(--accent);
   font-size: 0.78rem;
   font-weight: 600;
 }
@@ -395,7 +400,7 @@
 }
 
 .semana-num {
-  color: #666;
+  color: var(--text-muted);
   font-size: 0.75rem;
   white-space: nowrap;
 }
@@ -405,7 +410,7 @@
   -webkit-appearance: none;
   height: 4px;
   border-radius: 4px;
-  background: linear-gradient(90deg, #6366f1, #2a2a3e);
+  background: linear-gradient(90deg, var(--accent), var(--border-color));
   outline: none;
   cursor: pointer;
 
@@ -414,7 +419,7 @@
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #6366f1, #a78bfa);
+    background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
     box-shadow: 0 0 8px rgba(99,102,241,0.6);
     cursor: pointer;
     transition: transform 0.15s;
@@ -433,21 +438,21 @@
   width: 32px;
   height: 28px;
   border-radius: 6px;
-  border: 1px solid #2a2a3e;
-  background: #12122a;
-  color: #666;
+  border: 1px solid var(--border-color);
+  background: var(--bg-tertiary);
+  color: var(--text-muted);
   font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 
   &.active {
-    background: linear-gradient(135deg, #6366f1, #a78bfa);
-    color: #fff;
+    background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+    color: var(--text-primary);
     border-color: transparent;
   }
 
-  &:not(.active):hover { border-color: #6366f1; color: #a78bfa; }
+  &:not(.active):hover { border-color: var(--accent); color: var(--accent-secondary); }
 }
 
 .semana-count {
@@ -458,14 +463,14 @@
 }
 
 .semana-count-val {
-  color: #a78bfa;
+  color: var(--accent-secondary);
   font-size: 1.2rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .semana-count-lbl {
-  color: #666;
+  color: var(--text-muted);
   font-size: 0.72rem;
 }
 
@@ -481,8 +486,8 @@
 }
 
 .kpi-card {
-  background: #1a1a2e;
-  border: 1px solid #2a2a3e;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   border-radius: 14px;
   padding: 1.25rem;
   display: flex;
@@ -496,10 +501,10 @@
 
 .kpi-info { display: flex; flex-direction: column; gap: 0.2rem; overflow: hidden; }
 
-.kpi-label { color: #888; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.07em; }
+.kpi-label { color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.07em; }
 
 .kpi-value {
-  color: #e0e0e0;
+  color: var(--text-primary);
   font-size: 1.55rem;
   font-weight: 700;
   line-height: 1.2;
@@ -510,7 +515,7 @@
   &--sm { font-size: 1rem; font-weight: 600; white-space: normal; line-height: 1.3; }
 }
 
-.kpi-sub { color: #555; font-size: 0.72rem; }
+.kpi-sub { color: var(--text-muted); font-size: 0.72rem; }
 
 // ─── Charts ───────────────────────────────────────────────────────────────────
 
@@ -522,8 +527,8 @@
 }
 
 .chart-card {
-  background: #1a1a2e;
-  border: 1px solid #2a2a3e;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   border-radius: 14px;
   padding: 1.25rem;
   height: 320px;
@@ -538,13 +543,13 @@
 
 .treemap-card { height: auto; min-height: 340px; }
 
-.chart-title { color: #e0e0e0; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.85rem; }
+.chart-title { color: var(--text-primary); font-size: 0.88rem; font-weight: 600; margin-bottom: 0.85rem; }
 
 .treemap-container { width: 100%; min-height: 280px; }
 
 .top10-card {
-  background: #1a1a2e;
-  border: 1px solid #2a2a3e;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   border-radius: 14px;
   padding: 1.25rem;
   overflow: hidden;
@@ -554,20 +559,20 @@
   width: 100%;
   border-collapse: collapse;
 
-  th, td { padding: 0.6rem 0.75rem; text-align: left; border-bottom: 1px solid #1e1e30; }
+  th, td { padding: 0.6rem 0.75rem; text-align: left; border-bottom: 1px solid var(--bg-tertiary); }
 
-  th { color: #555; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  th { color: var(--text-muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
 
-  .rank      { color: #6366f1; font-weight: 700; font-size: 0.85rem; width: 32px; }
-  .game-name { color: #ccc; font-size: 0.83rem; }
-  .rating    { color: #a78bfa; font-weight: 600; font-size: 0.85rem; width: 55px; }
+  .rank      { color: var(--accent); font-weight: 700; font-size: 0.85rem; width: 32px; }
+  .game-name { color: var(--text-secondary); font-size: 0.83rem; }
+  .rating    { color: var(--accent-secondary); font-weight: 600; font-size: 0.85rem; width: 55px; }
 }
 
-.progress-bar { background: #1e1e30; border-radius: 4px; height: 6px; width: 100%; overflow: hidden; }
+.progress-bar { background: var(--bg-tertiary); border-radius: 4px; height: 6px; width: 100%; overflow: hidden; }
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #6366f1, #a78bfa);
+  background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
   border-radius: 4px;
   transition: width 0.4s ease;
 }

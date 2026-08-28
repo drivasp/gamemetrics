@@ -1,4 +1,4 @@
-:host { display: block; background: #1b2838; min-height: 100vh; color: #c7d5e0; }
+:host { display: block; background: var(--steam-bg-secondary); min-height: 100vh; color: var(--steam-text-secondary); }
 
 .cart-page { max-width: 1100px; margin: 0 auto; padding: 32px 24px 60px; }
 
@@ -11,15 +11,15 @@
 }
 
 .btn-link {
-  background: none; border: none; color: #66c0f4; cursor: pointer; font-size: 0.9rem;
+  background: none; border: none; color: var(--steam-accent); cursor: pointer; font-size: 0.9rem;
   display: inline-flex; align-items: center; gap: 4px;
   &:hover { text-decoration: underline; }
 }
 
-.state { text-align: center; color: #a0a0b0; padding: 60px 0; }
+.state { text-align: center; color: var(--steam-text-muted); padding: 60px 0; }
 .empty .btn-primary {
-  margin-top: 16px; background: linear-gradient(135deg, #66c0f4, #1b8fd6);
-  border: none; color: #fff; padding: 12px 24px; border-radius: 4px; cursor: pointer; font-weight: 700;
+  margin-top: 16px; background: linear-gradient(135deg, var(--steam-accent), #1b8fd6);
+  border: none; color: var(--steam-text-primary); padding: 12px 24px; border-radius: 4px; cursor: pointer; font-weight: 700;
 }
 
 .cart-layout { display: grid; grid-template-columns: 1fr 300px; gap: 24px;
@@ -30,7 +30,7 @@
 
 .cart-row {
   display: grid; grid-template-columns: 120px 1fr auto auto; gap: 16px; align-items: center;
-  background: #1b2838; border: 1px solid #2a475e; border-radius: 4px; padding: 12px;
+  background: var(--steam-bg-secondary); border: 1px solid var(--steam-border-color); border-radius: 4px; padding: 12px;
   @media (max-width: 600px) { grid-template-columns: 80px 1fr; }
 }
 
@@ -41,31 +41,31 @@
 }
 
 .info h3 { margin: 0 0 4px; font-size: 1rem; }
-.slug { margin: 0; font-size: 0.75rem; color: #8f98a0; }
+.slug { margin: 0; font-size: 0.75rem; color: var(--steam-text-muted); }
 
-.price { font-weight: 700; color: #beee11; font-size: 1.1rem; }
+.price { font-weight: 700; color: var(--steam-price); font-size: 1.1rem; }
 
 .btn-remove {
-  background: transparent; border: 1px solid #2a475e; color: #8f98a0;
+  background: transparent; border: 1px solid var(--steam-border-color); color: var(--steam-text-muted);
   width: 32px; height: 32px; border-radius: 4px; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
-  &:hover { color: #ff6b6b; border-color: #ff6b6b; }
+  &:hover { color: var(--steam-negative); border-color: var(--steam-negative); }
 }
 
 .summary {
-  background: #1b2838; border: 1px solid #2a475e; border-radius: 4px; padding: 20px;
+  background: var(--steam-bg-secondary); border: 1px solid var(--steam-border-color); border-radius: 4px; padding: 20px;
   h2 { margin: 0 0 16px; font-size: 1.1rem; }
-  .row { display: flex; justify-content: space-between; margin-bottom: 10px; color: #c7d5e0; }
-  .total { font-size: 1.15rem; font-weight: 800; color: #fff; border-top: 1px solid #2a475e; padding-top: 12px; }
-  .note { font-size: 0.75rem; color: #8f98a0; margin: 12px 0; }
-  .region-note { font-size: 0.72rem; color: #8f98a0; margin: 0 0 12px; }
+  .row { display: flex; justify-content: space-between; margin-bottom: 10px; color: var(--steam-text-secondary); }
+  .total { font-size: 1.15rem; font-weight: 800; color: var(--steam-text-primary); border-top: 1px solid var(--steam-border-color); padding-top: 12px; }
+  .note { font-size: 0.75rem; color: var(--steam-text-muted); margin: 12px 0; }
+  .region-note { font-size: 0.72rem; color: var(--steam-text-muted); margin: 0 0 12px; }
 }
 
 .btn-checkout {
   width: 100%; padding: 14px; border: none; border-radius: 3px; cursor: pointer;
-  background: linear-gradient(135deg, #75b022, #588a1b); color: #fff; font-weight: 800; font-size: 1rem;
+  background: linear-gradient(135deg, #75b022, #588a1b); color: var(--steam-text-primary); font-weight: 800; font-size: 1rem;
   &:disabled { opacity: 0.6; cursor: not-allowed; }
   &:hover:not(:disabled) { filter: brightness(1.08); }
 }
 
-.msg { margin-top: 12px; font-size: 0.85rem; color: #66c0f4; }
+.msg { margin-top: 12px; font-size: 0.85rem; color: var(--steam-accent); }

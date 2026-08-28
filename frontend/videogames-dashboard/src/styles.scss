@@ -1,4 +1,5 @@
 @use '@angular/material' as mat;
+@use 'primeicons/primeicons.css';
 
 html {
   @include mat.theme((
@@ -11,7 +12,19 @@ html {
   ));
 }
 
+// ── Tokens de marca GameMetrics — PILOTO theming (reportes + toggle global) ──
+//
+// Estos NO cambian entre temas: identidad de marca fija.
 :root {
+  --accent: #6366f1;      // índigo — marca principal (ya existía, se mantiene)
+  --accent-secondary: #a78bfa; // lila claro — segundo stop de los gradientes de marca (Dashboard/Empresa/Dimensiones)
+  --brand-data: #06b6d4;  // cian — marca para gráficos/datos
+  --positive: #10b981;
+  --negative: #ef4444;
+  --warning: #f59e0b;
+
+  // Fallback dark (igual a .theme-dark) para el instante antes de que
+  // ThemeService aplique la clase real en <html>. Default oscuro.
   --bg-primary: #0f0f1a;
   --bg-secondary: #1a1a2e;
   --bg-tertiary: #22223a;
@@ -19,7 +32,83 @@ html {
   --text-primary: #e0e0e0;
   --text-secondary: #aaa;
   --text-muted: #888;
-  --accent: #6366f1;
+}
+
+html.theme-dark {
+  --bg-primary: #0f0f1a;
+  --bg-secondary: #1a1a2e;
+  --bg-tertiary: #22223a;
+  --border-color: #2a2a3e;
+  --text-primary: #e0e0e0;
+  --text-secondary: #aaa;
+  --text-muted: #888;
+}
+
+html.theme-light {
+  --bg-primary: #f7f8fc;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #eef0f7;
+  --border-color: #dde1ea;
+  --text-primary: #1a1a2e;
+  --text-secondary: #555;
+  --text-muted: #777;
+}
+
+// ── Familia "Steam" — tienda, carrito, checkout, biblioteca, wallet, gifts,
+// social (amigos/familia), partner, soporte, logros. Acentos de marca fijos
+// (azul/verde Steam), fondos/texto por tema con la misma convención que la
+// familia base de arriba.
+:root {
+  --steam-accent: #66c0f4;
+  --steam-price: #beee11;
+  --steam-negative: #ff6b6b;
+}
+
+html.theme-dark {
+  --steam-bg-primary: #171a21;
+  --steam-bg-secondary: #1b2838;
+  --steam-bg-tertiary: #2a475e;
+  --steam-border-color: #2a475e;
+  --steam-text-primary: #ffffff;
+  --steam-text-secondary: #c7d5e0;
+  --steam-text-muted: #8f98a0;
+}
+
+html.theme-light {
+  --steam-bg-primary: #f7f8fc;
+  --steam-bg-secondary: #ffffff;
+  --steam-bg-tertiary: #eef0f7;
+  --steam-border-color: #d7dee7;
+  --steam-text-primary: #16202b;
+  --steam-text-secondary: #3d4f5f;
+  --steam-text-muted: #6b7684;
+}
+
+// ── Familia "Auth/Carmesí" — modal de login/registro, perfil, catálogo de
+// tienda. Acento carmesí fijo; fondo marino propio (distinto del gris admin
+// y del azul Steam).
+:root {
+  --auth-accent: #e94560;
+}
+
+html.theme-dark {
+  // Ajustado tras revisar los archivos reales (auth-modal/profile/store-catalog):
+  // #0f0f0f es el fondo de página real, #16213e la superficie elevada
+  // (inputs/botones), #0f3460 el borde/hover -- no #2a2a3e como se supuso
+  // en la Fase 0 inicial (ese token todavía no se usaba en ningún archivo).
+  --auth-bg-primary: #0f0f0f;
+  --auth-bg-secondary: #16213e;
+  --auth-border-color: #0f3460;
+  --auth-text-primary: #e0e0e0;
+  --auth-text-secondary: #aaa;
+}
+
+html.theme-light {
+  --auth-bg-primary: #f7f8fc;
+  --auth-bg-secondary: #ffffff;
+  --auth-border-color: #dde1ea;
+  --auth-text-primary: #1a1a2e;
+  --auth-text-secondary: #555;
 }
 
 * {
@@ -28,25 +117,32 @@ html {
   box-sizing: border-box;
 }
 
+// Fijo (NO usa los tokens de tema): el resto de la app (Dashboard, Empresa,
+// Dimensiones, Tienda...) está diseñado a mano para un fondo oscuro fijo y
+// no fue rediseñado en este piloto. Si body leyera --bg-primary, cambiaría
+// de blanco/oscuro con el toggle y esas páginas quedarían con su propio
+// texto/tarjetas oscuros ilegibles sobre un fondo claro que no esperan.
+// Los componentes de reportes SÍ leen var(--bg-primary) directamente en su
+// propio contenedor raíz (.reports-page / .viewer-page) y por eso sí cambian.
 body {
-  background: var(--bg-primary);
-  color: var(--text-primary);
+  background: #0f0f1a;
+  color: #e0e0e0;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   min-height: 100vh;
 }
 
 .navbar {
-  background: #08080f;
-  border-bottom: 1px solid #1a1a2e;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
   position: sticky;
   top: 0;
   z-index: 100;
 
   &.store-mode {
-    background: linear-gradient(90deg, #171a21 0%, #1b2838 50%, #171a21 100%);
+    background: linear-gradient(90deg, var(--steam-bg-primary) 0%, var(--steam-bg-secondary) 50%, var(--steam-bg-primary) 100%);
     border-bottom-color: #000;
 
-    .navbar-brand { color: #c7d5e0; }
+    .navbar-brand { color: var(--steam-text-secondary); }
     .brand-accent {
       background: linear-gradient(90deg, #66c0f4, #1a9fff);
       -webkit-background-clip: text;
@@ -71,7 +167,7 @@ body {
   align-items: center;
 
   .dashboard-back-link {
-    color: #66c0f4;
+    color: var(--steam-accent);
     text-decoration: none;
     font-size: 0.78rem;
     font-weight: 700;
@@ -87,13 +183,13 @@ body {
     gap: 4px;
 
     &:hover {
-      color: #fff;
+      color: var(--steam-text-primary);
       background: rgba(102, 192, 244, 0.15);
     }
   }
 
   a {
-    color: #8f98a0;
+    color: var(--steam-text-muted);
     text-decoration: none;
     font-size: 0.78rem;
     font-weight: 700;
@@ -102,8 +198,44 @@ body {
     border-radius: 2px;
     transition: color 0.15s, background 0.15s;
 
-    &:hover { color: #fff; background: rgba(255,255,255,0.06); }
-    &.active { color: #fff; background: rgba(103,193,245,0.15); }
+    &:hover { color: var(--steam-text-primary); background: rgba(255,255,255,0.06); }
+    &.active { color: var(--steam-text-primary); background: rgba(103,193,245,0.15); }
+  }
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+
+  .pi { font-size: 1rem; }
+
+  &:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(99, 102, 241, 0.1);
+  }
+}
+
+// El navbar en modo tienda usa la familia de tokens --steam-* en vez de la
+// admin/índigo -- el toggle (y el resto de .navbar-auth) deben seguirla ahí.
+.navbar.store-mode .theme-toggle {
+  border-color: var(--steam-border-color);
+  color: var(--steam-text-muted);
+
+  &:hover {
+    color: var(--steam-accent);
+    border-color: var(--steam-accent);
+    background: rgba(102, 192, 244, 0.1);
   }
 }
 
@@ -114,7 +246,7 @@ body {
   gap: 0.75rem;
 
   .steam-cart, .wallet-link, .gifts-link {
-    color: #c7d5e0 !important;
+    color: var(--steam-text-secondary) !important;
     text-decoration: none;
     font-size: 0.85rem;
     font-weight: 600;
@@ -126,11 +258,11 @@ body {
     gap: 4px;
 
     &:hover { background: rgba(255,255,255,0.08); }
-    &.active { color: #66c0f4 !important; }
+    &.active { color: var(--steam-accent) !important; }
   }
 
   .wallet-link {
-    color: #beee11 !important;
+    color: var(--steam-price) !important;
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -146,7 +278,7 @@ body {
     gap: 6px;
     background: transparent;
     border: none;
-    color: #c7d5e0;
+    color: var(--steam-text-secondary);
     font-size: 0.82rem;
     font-weight: 500;
     padding: 0.35rem 0.55rem;
@@ -156,7 +288,7 @@ body {
 
     &:hover, &[aria-expanded="true"] {
       background: rgba(255, 255, 255, 0.08);
-      color: #fff;
+      color: var(--steam-text-primary);
     }
 
     &.locked .lock-icon {
@@ -164,7 +296,7 @@ body {
       width: 14px !important;
       height: 14px !important;
       opacity: 0.55;
-      color: #8f98a0;
+      color: var(--steam-text-muted);
     }
 
     .region-flag {
@@ -196,8 +328,8 @@ body {
     width: min(300px, 92vw);
     max-height: min(420px, 70vh);
     overflow-y: auto;
-    background: #1b2838;
-    border: 1px solid #3d4450;
+    background: var(--steam-bg-secondary);
+    border: 1px solid var(--steam-border-color);
     border-radius: 3px;
     z-index: 320;
     box-shadow: 0 0 12px rgba(0, 0, 0, 0.55);
@@ -208,18 +340,18 @@ body {
       flex-direction: column;
       gap: 2px;
       padding: 10px 14px 8px;
-      border-bottom: 1px solid #2a475e;
+      border-bottom: 1px solid var(--steam-border-color);
       margin-bottom: 4px;
 
       strong {
-        color: #fff;
+        color: var(--steam-text-primary);
         font-size: 0.8rem;
         font-weight: 600;
         letter-spacing: 0.02em;
       }
 
       span {
-        color: #8f98a0;
+        color: var(--steam-text-muted);
         font-size: 0.7rem;
       }
     }
@@ -238,20 +370,20 @@ body {
       align-items: center;
       gap: 8px;
       margin: 0 0 10px;
-      color: #fff;
+      color: var(--steam-text-primary);
       font-size: 0.95rem;
     }
 
     .region-locked-msg {
       margin: 0 0 8px;
-      color: #c7d5e0;
+      color: var(--steam-text-secondary);
       font-size: 0.78rem;
       line-height: 1.45;
     }
 
     .region-locked-hint {
       margin: 0;
-      color: #8f98a0;
+      color: var(--steam-text-muted);
       font-size: 0.72rem;
     }
   }
@@ -264,7 +396,7 @@ body {
     gap: 8px;
     background: transparent;
     border: none;
-    color: #c7d5e0;
+    color: var(--steam-text-secondary);
     text-align: left;
     padding: 8px 14px;
     cursor: pointer;
@@ -272,12 +404,12 @@ body {
 
     &:hover {
       background: #67c1f533;
-      color: #fff;
+      color: var(--steam-text-primary);
     }
 
     &.active {
       background: rgba(103, 193, 245, 0.12);
-      color: #fff;
+      color: var(--steam-text-primary);
     }
 
     .opt-flag { font-size: 1.1rem; line-height: 1; }
@@ -296,12 +428,12 @@ body {
 
     .opt-meta {
       font-size: 0.68rem;
-      color: #8f98a0;
+      color: var(--steam-text-muted);
       margin-top: 2px;
     }
 
     .opt-check {
-      color: #66c0f4;
+      color: var(--steam-accent);
       font-size: 16px !important;
       width: 16px !important;
       height: 16px !important;
@@ -312,7 +444,7 @@ body {
     position: relative;
 
     &.has-pending {
-      color: #66c0f4 !important;
+      color: var(--steam-accent) !important;
     }
 
     .gift-badge {
@@ -333,7 +465,7 @@ body {
 
   .steam-cart .cart-badge {
     background: #4c6b22;
-    color: #beee11;
+    color: var(--steam-price);
     font-size: 0.7rem;
     padding: 1px 6px;
     border-radius: 10px;
@@ -344,7 +476,7 @@ body {
 
   .notif-btn {
     position: relative;
-    background: none; border: none; color: #c7d5e0;
+    background: none; border: none; color: var(--steam-text-secondary);
     cursor: pointer; padding: 0.3rem 0.55rem;
     border-radius: 4px;
     display: inline-flex;
@@ -361,31 +493,31 @@ body {
   .notif-dropdown {
     position: absolute; top: calc(100% + 6px); right: 0;
     width: min(340px, 90vw);
-    background: #1a1a2e; border: 1px solid #2a2a3e;
+    background: var(--steam-bg-secondary); border: 1px solid var(--steam-border-color);
     border-radius: 8px; z-index: 300;
     box-shadow: 0 12px 32px rgba(0,0,0,0.5);
     overflow: hidden;
 
     header {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 12px; border-bottom: 1px solid #2a2a3e;
-      strong { color: #fff; font-size: 0.85rem; }
+      padding: 10px 12px; border-bottom: 1px solid var(--steam-border-color);
+      strong { color: var(--steam-text-primary); font-size: 0.85rem; }
       button {
-        background: none; border: none; color: #66c0f4; font-size: 0.75rem; cursor: pointer;
+        background: none; border: none; color: var(--steam-accent); font-size: 0.75rem; cursor: pointer;
       }
     }
   }
 
   .notif-item {
-    padding: 10px 12px; border-bottom: 1px solid #2a2a3e; cursor: pointer;
+    padding: 10px 12px; border-bottom: 1px solid var(--steam-border-color); cursor: pointer;
     &.unread { background: rgba(102,192,244,0.08); }
-    h4 { margin: 0 0 3px; color: #fff; font-size: 0.82rem; }
-    p { margin: 0; color: #8f98a0; font-size: 0.75rem; line-height: 1.35; }
+    h4 { margin: 0 0 3px; color: var(--steam-text-primary); font-size: 0.82rem; }
+    p { margin: 0; color: var(--steam-text-muted); font-size: 0.75rem; line-height: 1.35; }
     &:hover { background: #0f3460; }
   }
 
   .notif-dropdown .empty {
-    padding: 16px; color: #666; font-size: 0.82rem; text-align: center;
+    padding: 16px; color: var(--steam-text-muted); font-size: 0.82rem; text-align: center;
   }
 }
 
@@ -397,6 +529,9 @@ body {
 .navbar-brand {
   font-size: 1.05rem;
   font-weight: 700;
+  // Ya no está fijo: desde la Fase 3, .navbar (modo admin) también lee los
+  // tokens de tema (ver arriba), así que el texto debe seguirlos. El modo
+  // .store-mode tiene su propio override más abajo con --steam-text-secondary.
   color: var(--text-primary);
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -416,7 +551,7 @@ body {
   gap: 0.25rem;
 
   a {
-    color: #666;
+    color: var(--text-muted);
     text-decoration: none;
     font-size: 0.875rem;
     font-weight: 500;
@@ -424,34 +559,34 @@ body {
     border-radius: 7px;
     transition: background 0.18s, color 0.18s;
 
-    &:hover { background: #1a1a2e; color: #ccc; }
+    &:hover { background: var(--bg-secondary); color: var(--text-secondary); }
 
     &.active {
-      background: #1e1a3e;
-      color: #a78bfa;
+      background: var(--bg-tertiary);
+      color: var(--accent-secondary);
     }
 
     &.store-link {
       color: #0078f2;
       font-weight: 600;
 
-      &:hover { background: #0f1923; color: #66b3ff; }
+      &:hover { background: var(--bg-tertiary); color: #66b3ff; }
 
       &.active {
-        background: #0f1923;
+        background: var(--bg-tertiary);
         color: #0078f2;
       }
     }
 
     &.cart-link {
-      color: #beee11;
+      color: var(--steam-price);
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 4px;
       .cart-badge {
         background: #4c6b22;
-        color: #beee11;
+        color: var(--steam-price);
         font-size: 0.7rem;
         padding: 1px 6px;
         border-radius: 10px;
@@ -475,10 +610,10 @@ body {
 
 .user-trigger {
   display: flex; align-items: center; gap: 8px;
-  background: none; border: 1.5px solid #2a2a3e; border-radius: 8px;
-  color: #ccc; font-size: 0.85rem; padding: 5px 12px 5px 6px;
+  background: none; border: 1.5px solid var(--border-color); border-radius: 8px;
+  color: var(--text-secondary); font-size: 0.85rem; padding: 5px 12px 5px 6px;
   cursor: pointer; transition: border-color 0.15s;
-  &:hover { border-color: #e94560; }
+  &:hover { border-color: var(--auth-accent); }
 }
 
 .nav-avatar {
@@ -487,9 +622,9 @@ body {
 
 .nav-avatar-placeholder {
   width: 28px; height: 28px; border-radius: 50%;
-  background: linear-gradient(135deg, #e94560, #0f3460);
+  background: linear-gradient(135deg, var(--auth-accent), #0f3460);
   display: flex; align-items: center; justify-content: center;
-  font-size: 0.78rem; font-weight: 700; color: #fff;
+  font-size: 0.78rem; font-weight: 700; color: var(--text-primary);
 }
 
 .user-name {
@@ -513,7 +648,7 @@ body {
 
 .dropdown {
   position: absolute; top: calc(100% + 6px); right: 0;
-  background: #1a1a2e; border: 1px solid #2a2a3e;
+  background: var(--bg-secondary); border: 1px solid var(--border-color);
   border-radius: 8px; min-width: 180px; z-index: 200;
   overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
 }
@@ -523,35 +658,37 @@ body {
   align-items: center;
   gap: 10px;
   width: 100%; text-align: left;
-  background: none; border: none; color: #ccc;
+  background: none; border: none; color: var(--text-secondary);
   font-size: 0.85rem; padding: 11px 16px; cursor: pointer;
   transition: background 0.12s;
-  &:hover:not(:disabled) { background: #0f3460; color: #fff; }
+  &:hover:not(:disabled) { background: var(--bg-tertiary); color: var(--text-primary); }
   &:disabled { opacity: 0.4; cursor: not-allowed; }
-  &.danger { color: #e94560; &:hover { background: rgba(233,69,96,0.12); } }
+  &.danger { color: var(--auth-accent); &:hover { background: rgba(233,69,96,0.12); } }
 
   .mat-icon {
     font-size: 1.1rem;
     width: 1.1rem;
     height: 1.1rem;
-    color: #888;
+    color: var(--text-muted);
     flex-shrink: 0;
   }
 }
 
-.dropdown-divider { border: none; border-top: 1px solid #2a2a3e; margin: 4px 0; }
+.dropdown-divider { border: none; border-top: 1px solid var(--border-color); margin: 4px 0; }
 
-// Angular Material dark overrides
+// Angular Material dark overrides -- fijos a propósito (no leen los tokens
+// de tema): Empresa/Dimensiones y otras pantallas siguen usando Material
+// sobre fondo oscuro fijo, fuera del alcance de este piloto.
 .mat-mdc-form-field {
-  --mdc-outlined-text-field-outline-color: var(--border-color);
-  --mdc-outlined-text-field-focus-outline-color: var(--accent);
-  --mdc-outlined-text-field-label-text-color: var(--text-muted);
-  --mdc-outlined-text-field-input-text-color: var(--text-primary);
+  --mdc-outlined-text-field-outline-color: #2a2a3e;
+  --mdc-outlined-text-field-focus-outline-color: #6366f1;
+  --mdc-outlined-text-field-label-text-color: #888;
+  --mdc-outlined-text-field-input-text-color: #e0e0e0;
 }
 
 .mat-mdc-paginator {
   background: transparent !important;
-  color: var(--text-secondary) !important;
+  color: #aaa !important;
 }
 
 .back, .btn-link.back-style {
