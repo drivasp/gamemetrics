@@ -90,6 +90,10 @@
     "SEARCH_PLACEHOLDER": "Search games by name...",
     "SEARCH_BTN": "Search",
     "FILTERS_BTN": "Filters & catalog",
+    "QUICK_FILTERS": "Quick filters",
+    "FREE_CHIP": "Free",
+    "GUEST_TITLE": "Cart, checkout, library & wallet",
+    "GUEST_HINT": "Sign in to buy games, apply coupons, send gifts, and access your library.",
     "FREE": "FREE",
     "GAME_FALLBACK": "Video game"
   },

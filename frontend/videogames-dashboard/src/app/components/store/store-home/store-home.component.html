@@ -56,24 +56,44 @@
       </div>
     </section>
 
-    <section class="store-toolbar">
-      <div class="search-wrap">
-        <mat-icon class="gm-icon-sm search-icon">search</mat-icon>
-        <input
-          type="text"
-          class="search-input"
-          [placeholder]="'STORE.SEARCH_PLACEHOLDER' | translate"
-          [(ngModel)]="homeSearch"
-          (keyup.enter)="goSearch()"
-          aria-label="Buscar juego">
-        <button type="button" class="btn-search" (click)="goSearch()">
-          {{ 'STORE.SEARCH_BTN' | translate }}
+    <section class="section store-toolbar-section">
+      <div class="store-toolbar">
+        <div class="search-wrap">
+          <mat-icon class="gm-icon-sm search-icon">search</mat-icon>
+          <input
+            type="text"
+            class="search-input"
+            [placeholder]="'STORE.SEARCH_PLACEHOLDER' | translate"
+            [(ngModel)]="homeSearch"
+            (keyup.enter)="goSearch()"
+            aria-label="Buscar juego">
+          <button type="button" class="btn-search" (click)="goSearch()">
+            {{ 'STORE.SEARCH_BTN' | translate }}
+          </button>
+        </div>
+        <button type="button" class="btn-filters" (click)="goToCatalog(undefined, true)">
+          <mat-icon class="gm-icon-sm">tune</mat-icon>
+          {{ 'STORE.FILTERS_BTN' | translate }}
         </button>
       </div>
-      <button type="button" class="btn-filters" (click)="goToCatalog()">
-        <mat-icon class="gm-icon-sm">tune</mat-icon>
-        {{ 'STORE.FILTERS_BTN' | translate }}
-      </button>
+
+      <div class="filter-chips" *ngIf="quickGenres.length > 0">
+        <span class="chips-label">{{ 'STORE.QUICK_FILTERS' | translate }}</span>
+        <button type="button" class="chip" *ngFor="let g of quickGenres" (click)="goGenre(g)">{{ g }}</button>
+        <button type="button" class="chip chip-accent" (click)="goToCatalog('free', true)">{{ 'STORE.FREE_CHIP' | translate }}</button>
+      </div>
+    </section>
+
+    <section class="guest-cta section" *ngIf="!isLoggedIn">
+      <div class="guest-cta-inner">
+        <div>
+          <h3>{{ 'STORE.GUEST_TITLE' | translate }}</h3>
+          <p>{{ 'STORE.GUEST_HINT' | translate }}</p>
+        </div>
+        <button type="button" class="btn-guest-login" (click)="openLogin()">
+          {{ 'NAVBAR.LOGIN_BTN' | translate }}
+        </button>
+      </div>
     </section>
 
     <section class="section" id="new-releases" *ngIf="newReleases.length > 0">

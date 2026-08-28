@@ -21,10 +21,11 @@ async def store_popular(
     sql = (
         f"SELECT {GAME_COLUMNS} FROM {TABLE} "
         f"WHERE semana <= {semana} AND rating > 0 "
-        f"ORDER BY rating DESC LIMIT 20"
+        f"ORDER BY rating DESC LIMIT 60"
     )
+    rows = dedupe_game_rows(await pinot_query(sql))[:20]
     return await enrich(
-        [map_game(r) for r in dedupe_game_rows(await pinot_query(sql))],
+        [map_game(r) for r in rows],
         region=loc["pricing_region"],
         currency=loc["currency"],
     )

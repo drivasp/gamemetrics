@@ -253,6 +253,14 @@
 
       </a>
 
+      <button *ngIf="!user && isStoreArea" type="button" class="cart-link steam-cart guest-cart" (click)="openLogin()">
+
+        <mat-icon class="gm-icon-sm">shopping_cart</mat-icon>
+
+        {{ 'NAVBAR.CART' | translate }}
+
+      </button>
+
 
 
       <button *ngIf="!user" class="btn-login" (click)="openLogin()">{{ 'NAVBAR.LOGIN_BTN' | translate }}</button>

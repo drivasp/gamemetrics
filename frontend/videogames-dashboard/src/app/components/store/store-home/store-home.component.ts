@@ -1,9 +1,11 @@
-import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { timeout, catchError, of } from 'rxjs';
+import { Subscription, timeout, catchError, of } from 'rxjs';
 import { StoreService, StoreGame } from '../../../services/store.service';
+import { AuthService } from '../../../services/auth.service';
+import { ModalService } from '../../../services/modal.service';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 import { StoreGameCardComponent } from '../store-game-card/store-game-card.component';
@@ -16,16 +18,21 @@ import { GameCoverComponent } from '../../../shared/game-cover/game-cover.compon
   templateUrl: './store-home.component.html',
   styleUrl: './store-home.component.scss',
 })
-export class StoreHomeComponent implements OnInit {
+export class StoreHomeComponent implements OnInit, OnDestroy {
   private svc = inject(StoreService);
+  private auth = inject(AuthService);
+  private modal = inject(ModalService);
   private cdr = inject(ChangeDetectorRef);
   private router = inject(Router);
+  private authSub?: Subscription;
 
   loading = true;
   featured: StoreGame[] = [];
   newReleases: StoreGame[] = [];
   popular: StoreGame[] = [];
   freeGames: StoreGame[] = [];
+  quickGenres: string[] = [];
+  isLoggedIn = false;
   spotIndex = 0;
   spotHoverSlug: string | null = null;
   homeSearch = '';
@@ -39,6 +46,19 @@ export class StoreHomeComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.authSub = this.auth.currentUser$.subscribe(u => {
+      this.isLoggedIn = !!u;
+      this.cdr.detectChanges();
+    });
+
+    this.svc.getFilters().subscribe({
+      next: (f) => {
+        this.quickGenres = f.genres.slice(0, 8);
+        this.cdr.detectChanges();
+      },
+      error: () => {},
+    });
+
     // Carga por sección: un endpoint lento no bloquea toda la tienda.
     const load = <T>(obs: ReturnType<StoreService['getFeatured']>, assign: (v: StoreGame[]) => void) => {
       obs.pipe(
@@ -57,6 +77,10 @@ export class StoreHomeComponent implements OnInit {
     load(this.svc.getNewReleases(), (g) => { this.newReleases = g; });
     load(this.svc.getPopular(), (g) => { this.popular = g; });
     load(this.svc.getFreeGames(), (g) => { this.freeGames = g; });
+  }
+
+  ngOnDestroy(): void {
+    this.authSub?.unsubscribe();
   }
 
   setSpot(i: number): void {
@@ -90,12 +114,21 @@ export class StoreHomeComponent implements OnInit {
     this.router.navigate(['/store/game', slug]);
   }
 
-  goToCatalog(filter?: string): void {
-    if (filter === 'free') {
-      this.router.navigate(['/store/catalog'], { queryParams: { price_filter: 'free' } });
-    } else {
-      this.router.navigate(['/store/catalog']);
-    }
+  goToCatalog(filter?: string, openFilters = false): void {
+    const queryParams: Record<string, string> = {};
+    if (filter === 'free') queryParams['price_filter'] = 'free';
+    if (openFilters) queryParams['filters'] = 'open';
+    this.router.navigate(['/store/catalog'], { queryParams });
+  }
+
+  goGenre(genre: string): void {
+    this.router.navigate(['/store/catalog'], {
+      queryParams: { genre, filters: 'open' },
+    });
+  }
+
+  openLogin(): void {
+    this.modal.openAuthModal();
   }
 
   goSearch(): void {
@@ -104,6 +137,6 @@ export class StoreHomeComponent implements OnInit {
       this.router.navigate(['/store/catalog'], { queryParams: { search: q } });
       return;
     }
-    this.goToCatalog();
+    this.goToCatalog(undefined, true);
   }
 }

@@ -292,13 +292,17 @@
 
 // ── Toolbar búsqueda + filtros ────────────────────────────────────────────────
 
+.store-toolbar-section {
+  padding-top: 8px;
+  padding-bottom: 0;
+}
+
 .store-toolbar {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   align-items: center;
-  margin: 24px 0 8px;
-  padding: 0 4px;
+  margin-bottom: 14px;
 
   .search-wrap {
     flex: 1;
@@ -356,6 +360,82 @@
       border-color: var(--brand-data, #06b6d4);
       color: var(--brand-data, #06b6d4);
     }
+  }
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+
+  .chips-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--steam-text-muted);
+    margin-right: 4px;
+  }
+
+  .chip {
+    border: 1px solid var(--steam-border-color, rgba(255, 255, 255, 0.12));
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--steam-text-secondary);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--brand-data, #06b6d4);
+      color: var(--brand-data, #06b6d4);
+    }
+
+    &.chip-accent {
+      border-color: rgba(0, 212, 170, 0.35);
+      color: #00d4aa;
+    }
+  }
+}
+
+.guest-cta {
+  padding-top: 8px;
+  padding-bottom: 8px;
+
+  .guest-cta-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(99, 102, 241, 0.35);
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(6, 182, 212, 0.08));
+  }
+
+  h3 {
+    margin: 0 0 4px;
+    color: var(--steam-text-primary);
+    font-size: 1rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--steam-text-muted);
+    font-size: 0.88rem;
+  }
+
+  .btn-guest-login {
+    background: linear-gradient(135deg, var(--auth-accent), #c72d47);
+    border: none;
+    color: #fff;
+    font-weight: 700;
+    padding: 10px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
   }
 }
 

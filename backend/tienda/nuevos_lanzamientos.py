@@ -21,10 +21,11 @@ async def store_new_releases(
     sql = (
         f"SELECT {GAME_COLUMNS} FROM {TABLE} "
         f"WHERE semana <= {semana} AND released_ts > 0 "
-        f"ORDER BY released_ts DESC LIMIT 12"
+        f"ORDER BY released_ts DESC LIMIT 80"
     )
+    rows = dedupe_game_rows(await pinot_query(sql))[:12]
     return await enrich(
-        [map_game(r) for r in dedupe_game_rows(await pinot_query(sql))],
+        [map_game(r) for r in rows],
         region=loc["pricing_region"],
         currency=loc["currency"],
     )

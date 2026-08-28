@@ -130,6 +130,10 @@ export class StoreCatalogComponent implements OnInit, OnDestroy {
         if (p['genre']) this.selectedGenre = p['genre'];
         if (p['price_filter']) this.selectedPrice = p['price_filter'];
         if (p['search']) this.search = p['search'];
+        if (p['filters'] === 'open') {
+          this.sidebarPinned = true;
+          this.sidebarOpen = true;
+        }
         this.page = 0;
         this.fetchGames();
       })

@@ -90,6 +90,10 @@
     "SEARCH_PLACEHOLDER": "Buscar juego por nombre...",
     "SEARCH_BTN": "Buscar",
     "FILTERS_BTN": "Filtros y catálogo",
+    "QUICK_FILTERS": "Filtros rápidos",
+    "FREE_CHIP": "Gratis",
+    "GUEST_TITLE": "Carrito, pagos, biblioteca y wallet",
+    "GUEST_HINT": "Inicia sesión para comprar juegos, usar cupones, regalar títulos y ver tu biblioteca.",
     "FREE": "GRATIS",
     "GAME_FALLBACK": "Videojuego"
   },
