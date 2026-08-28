@@ -1,33 +1,64 @@
-import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { WalletService, WalletTx } from '../../services/wallet.service';
+import { SimulatedCardFormComponent } from '../../shared/simulated-card/simulated-card-form.component';
+import {
+  PaymentProcessingComponent,
+  ProcessPhase,
+} from '../../shared/payment-processing/payment-processing.component';
+import {
+  CardSimulationResult,
+  amountError,
+  parseAmount,
+  sanitizeAmountInput,
+} from '../../shared/simulated-card/card-validators';
+
+type WalletStep = 'amount' | 'card' | 'processing' | 'success' | 'error';
 
 @Component({
   selector: 'app-wallet',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, MatIconModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterLink,
+    MatIconModule,
+    SimulatedCardFormComponent,
+    PaymentProcessingComponent,
+  ],
   templateUrl: './wallet.component.html',
   styleUrl: './wallet.component.scss',
 })
-export class WalletComponent implements OnInit {
+export class WalletComponent implements OnInit, OnDestroy {
   private walletSvc = inject(WalletService);
   private cdr = inject(ChangeDetectorRef);
 
   balance = 0;
   txs: WalletTx[] = [];
   loading = true;
-  amount = 20;
-  topping = false;
+
+  step: WalletStep = 'amount';
+  presets = [5, 10, 20, 50, 100];
+  amountInput = '20';
+  amountErrorMsg = '';
+  selectedAmount = 20;
+
+  processPhase: ProcessPhase = 'validating';
   message = '';
   error = '';
+  addedAmount = 0;
 
-  presets = [5, 10, 20, 50, 100];
+  private timers: ReturnType<typeof setTimeout>[] = [];
 
   ngOnInit(): void {
     this.reload();
+  }
+
+  ngOnDestroy(): void {
+    this.clearTimers();
   }
 
   reload(): void {
@@ -38,40 +69,151 @@ export class WalletComponent implements OnInit {
         this.loading = false;
         this.cdr.detectChanges();
       },
-      error: () => { this.loading = false; this.cdr.detectChanges(); },
+      error: () => {
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
     });
     this.loadHistory();
   }
 
   loadHistory(): void {
     this.walletSvc.getTransactions().subscribe({
-      next: t => { this.txs = t; this.cdr.detectChanges(); },
-      error: () => { this.txs = []; this.cdr.detectChanges(); },
+      next: t => {
+        this.txs = t;
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.txs = [];
+        this.cdr.detectChanges();
+      },
     });
   }
 
-  topUp(): void {
-    if (this.amount < 1) return;
-    this.topping = true;
+  pickPreset(p: number): void {
+    this.amountInput = String(p);
+    this.amountErrorMsg = '';
+    this.selectedAmount = p;
+  }
+
+  onAmountKeydown(ev: KeyboardEvent): void {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    const allow = [
+      'Backspace',
+      'Delete',
+      'Tab',
+      'ArrowLeft',
+      'ArrowRight',
+      'Home',
+      'End',
+    ];
+    if (allow.includes(ev.key)) return;
+    if (ev.key === '.' || ev.key === ',') {
+      const cur = this.amountInput || '';
+      if (cur.includes('.')) {
+        ev.preventDefault();
+      }
+      return;
+    }
+    if (!/^\d$/.test(ev.key)) {
+      ev.preventDefault();
+    }
+  }
+
+  onAmountInput(ev: Event): void {
+    const el = ev.target as HTMLInputElement;
+    const cleaned = sanitizeAmountInput(el.value.replace(',', '.'));
+    this.amountInput = cleaned;
+    el.value = cleaned;
+    this.amountErrorMsg = amountError(cleaned) || '';
+    const n = parseAmount(cleaned);
+    if (n != null) this.selectedAmount = n;
+  }
+
+  get amountContinueDisabled(): boolean {
+    return !!amountError(this.amountInput);
+  }
+
+  continueToCard(): void {
+    const err = amountError(this.amountInput);
+    if (err) {
+      this.amountErrorMsg = err;
+      return;
+    }
+    const n = parseAmount(this.amountInput);
+    if (n == null) return;
+    this.selectedAmount = n;
+    this.step = 'card';
     this.error = '';
     this.message = '';
-    this.walletSvc.topUp(this.amount).subscribe({
-      next: res => {
-        // Usar el saldo que devolvió el backend (no releer Pinot al instante:
-        // Kafka→Pinot puede tardar unos segundos y sobrescribiría con $0).
-        this.balance = res.balance;
-        this.message = res.message;
-        this.topping = false;
+  }
+
+  backToAmount(): void {
+    this.clearTimers();
+    this.step = 'amount';
+    this.error = '';
+  }
+
+  onCardPay(result: CardSimulationResult): void {
+    if (result === 'invalid') {
+      this.error = 'Número de tarjeta inválido. Revisa los datos.';
+      return;
+    }
+    if (result === 'decline') {
+      this.step = 'error';
+      this.error = 'Pago rechazado: la pasarela simulada declinó esta tarjeta (4000…0002).';
+      return;
+    }
+    this.startProcessingAndTopUp();
+  }
+
+  private startProcessingAndTopUp(): void {
+    this.step = 'processing';
+    this.processPhase = 'validating';
+    this.error = '';
+    this.clearTimers();
+
+    this.timers.push(
+      setTimeout(() => {
+        this.processPhase = 'gateway';
         this.cdr.detectChanges();
-        // Historial con reintentos suaves
+      }, 800),
+    );
+    this.timers.push(
+      setTimeout(() => {
+        this.processPhase = 'confirming';
+        this.cdr.detectChanges();
+      }, 1600),
+    );
+    this.timers.push(
+      setTimeout(() => this.callRealTopUp(), 2400),
+    );
+  }
+
+  private callRealTopUp(): void {
+    this.walletSvc.topUp(this.selectedAmount).subscribe({
+      next: res => {
+        this.balance = res.balance;
+        this.addedAmount = this.selectedAmount;
+        this.message = res.message || `Se añadieron $${this.selectedAmount.toFixed(2)} a tu cartera`;
+        this.step = 'success';
+        this.cdr.detectChanges();
         this.pollHistory(0);
       },
       error: err => {
-        this.topping = false;
-        this.error = err?.error?.detail || 'No se pudo recargar';
+        this.step = 'error';
+        this.error = err?.error?.detail || 'No se pudo acreditar el saldo';
         this.cdr.detectChanges();
       },
     });
+  }
+
+  resetFlow(): void {
+    this.clearTimers();
+    this.step = 'amount';
+    this.error = '';
+    this.message = '';
+    this.processPhase = 'validating';
   }
 
   private pollHistory(attempt: number): void {
@@ -80,22 +222,23 @@ export class WalletComponent implements OnInit {
         this.txs = t;
         this.cdr.detectChanges();
         if (t.length === 0 && attempt < 5) {
-          setTimeout(() => this.pollHistory(attempt + 1), 1500);
+          this.timers.push(setTimeout(() => this.pollHistory(attempt + 1), 1500));
         }
       },
     });
-    // También reintentar saldo desde Pinot sin bajar el valor mostrado
     this.walletSvc.getWallet().subscribe({
       next: w => {
         if (w.balance > this.balance) {
           this.balance = w.balance;
           this.cdr.detectChanges();
-        } else if (w.balance === this.balance) {
-          // ok, Pinot ya alcanzó
         }
-        // si Pinot aún tiene menos, mantener el saldo optimista de la recarga
       },
     });
+  }
+
+  private clearTimers(): void {
+    for (const t of this.timers) clearTimeout(t);
+    this.timers = [];
   }
 
   txLabel(t: WalletTx): string {

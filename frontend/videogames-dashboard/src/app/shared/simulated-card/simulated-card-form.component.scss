@@ -1,0 +1,145 @@
+.sim-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hint-box {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(6, 182, 212, 0.08));
+  color: #c7d5e0;
+  font-size: 0.82rem;
+
+  strong {
+    display: block;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  p {
+    margin: 2px 0;
+    color: #a8b8c8;
+  }
+
+  .tiny {
+    margin-top: 6px;
+    color: #8f98a0;
+    font-size: 0.75rem;
+  }
+
+  mat-icon {
+    color: #06b6d4;
+    margin-top: 2px;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  span {
+    font-size: 0.78rem;
+    color: #8f98a0;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  input {
+    background: #16202d;
+    border: 1px solid #2a475e;
+    color: #fff;
+    padding: 10px 12px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    width: 100%;
+    box-sizing: border-box;
+
+    &:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
+    }
+
+    &.upper {
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+  }
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  input { flex: 1; }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 88px;
+  justify-content: flex-end;
+  color: #8f98a0;
+  font-size: 0.78rem;
+  font-weight: 600;
+
+  &[data-brand='visa'] { color: #06b6d4; }
+  &[data-brand='mastercard'] { color: #f59e0b; }
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+
+  @media (max-width: 520px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ghost {
+  background: transparent;
+  border: 1px solid #2a475e;
+  color: #c7d5e0;
+  border-radius: 4px;
+  padding: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+
+  &:hover {
+    border-color: #6366f1;
+    color: #fff;
+  }
+}
+
+.err {
+  color: #ff6b6b;
+  font-size: 0.78rem;
+  font-style: normal;
+}
+
+.btn-pay {
+  margin-top: 4px;
+  width: 100%;
+  border: none;
+  border-radius: 4px;
+  padding: 12px;
+  background: linear-gradient(90deg, #6366f1 0%, #06b6d4 100%);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.95rem;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
