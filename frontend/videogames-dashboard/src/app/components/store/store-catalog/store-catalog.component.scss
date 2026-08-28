@@ -69,6 +69,12 @@
   pointer-events: none;
 }
 
+// Con el panel abierto ya existe la "X" en la cabecera; ocultamos el botón
+// flotante para que no tape la última sección del acordeón (Ordenar por).
+.catalog-layout.sidebar-open .sidebar-toggle {
+  display: none;
+}
+
 .sidebar {
   pointer-events: none;
   position: absolute;
@@ -79,7 +85,7 @@
   z-index: 1;
   background: var(--steam-bg-secondary);
   border-right: 1px solid var(--steam-border-color);
-  padding: 16px 18px 28px;
+  padding: 16px 18px 84px;
   overflow-y: auto;
   box-shadow: 8px 0 28px rgba(0, 0, 0, 0.45);
   transform: translateX(-105%);

@@ -71,16 +71,6 @@
             {{ 'STORE.SEARCH_BTN' | translate }}
           </button>
         </div>
-        <button type="button" class="btn-filters" (click)="goToCatalog(undefined, true)">
-          <mat-icon class="gm-icon-sm">tune</mat-icon>
-          {{ 'STORE.FILTERS_BTN' | translate }}
-        </button>
-      </div>
-
-      <div class="filter-chips" *ngIf="quickGenres.length > 0">
-        <span class="chips-label">{{ 'STORE.QUICK_FILTERS' | translate }}</span>
-        <button type="button" class="chip" *ngFor="let g of quickGenres" (click)="goGenre(g)">{{ g }}</button>
-        <button type="button" class="chip chip-accent" (click)="goToCatalog('free', true)">{{ 'STORE.FREE_CHIP' | translate }}</button>
       </div>
     </section>
 
