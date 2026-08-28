@@ -8,6 +8,8 @@ import time
 
 import requests
 
+import pinot_heal
+
 PINOT_CONTROLLER = os.getenv("PINOT_CONTROLLER", "http://pinot-controller:9000")
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -39,7 +41,8 @@ def wait_pinot() -> None:
 def recreate(name: str) -> bool:
     print(f"\n--- {name} ---")
     requests.delete(f"{PINOT_CONTROLLER}/tables/{name}?type=realtime", timeout=60)
-    time.sleep(1)
+    # Espera a que el server suelte el TableDataManager antes de recrear (anti-race).
+    pinot_heal.wait_table_gone(name, controller=PINOT_CONTROLLER)
     requests.delete(f"{PINOT_CONTROLLER}/schemas/{name}", timeout=30)
     time.sleep(1)
     r1 = requests.post(
@@ -75,6 +78,15 @@ if __name__ == "__main__":
     for t in TABLES:
         if not recreate(t):
             ok = False
+
+    # Red de seguridad: resetea segmentos que Pinot haya dejado en ERROR tras recrear.
+    print("\nVerificando segmentos de auth (auto-reset de ERROR)...")
+    unhealthy = pinot_heal.heal_tables(TABLES, controller=PINOT_CONTROLLER)
+    if unhealthy:
+        print(f"ERROR: segmentos en ERROR tras heal: {unhealthy} "
+              "(ejecuta 'docker restart pinot-server')")
+        ok = False
+
     if not ok:
         sys.exit(1)
     print("\nOK: fact_users y tablas de auth recreadas")

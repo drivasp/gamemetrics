@@ -133,15 +133,72 @@ def create_table(table: dict) -> bool:
     return ok
 
 
+def _external_view(name: str) -> dict | None:
+    try:
+        r = requests.get(f"{PINOT_CONTROLLER_URL}/tables/{name}/externalview", timeout=15)
+        if r.status_code != 200:
+            return None
+        return r.json() or {}
+    except Exception:
+        return None
+
+
+def wait_table_gone(name: str, timeout_s: float = 30.0) -> bool:
+    """Espera a que la tabla REALTIME desaparezca del external view tras el DELETE.
+
+    Evita el race delete+recreate de Pinot 1.0 que deja el segmento nuevo en ERROR
+    ("Table data manager is already shut down") y tumba las queries (errorCode 305)."""
+    deadline = time.time() + timeout_s
+    while time.time() < deadline:
+        ev = _external_view(name)
+        if ev is None or not (ev.get("REALTIME") or {}):
+            return True
+        time.sleep(1)
+    return False
+
+
+def heal_table(name: str, settle_s: float = 3.0, wait_s: float = 45.0) -> bool:
+    """Red de seguridad: resetea segmentos REALTIME en ERROR. True si queda sano."""
+    time.sleep(settle_s)
+
+    def _errored() -> list[str]:
+        realtime = (_external_view(name) or {}).get("REALTIME") or {}
+        return [seg for seg, servers in realtime.items()
+                if any(v == "ERROR" for v in (servers or {}).values())]
+
+    errored = _errored()
+    if not errored:
+        return True
+    print(f"[pinot_client] [heal] {name}: {len(errored)} segmento(s) en ERROR -> reset")
+    for seg in errored:
+        try:
+            r = requests.post(f"{PINOT_CONTROLLER_URL}/segments/{name}_REALTIME/{seg}/reset", timeout=30)
+            print(f"[pinot_client]   reset {seg}: {r.status_code}")
+        except Exception as exc:
+            print(f"[pinot_client]   reset {seg} FALLO: {exc}")
+    deadline = time.time() + wait_s
+    while time.time() < deadline:
+        time.sleep(3)
+        if not _errored():
+            return True
+    print(f"[pinot_client] [heal] {name}: SIGUE en ERROR; requiere "
+          "'docker restart pinot-server' (data manager zombie en el server).")
+    return False
+
+
 def setup_table_idempotent(name: str) -> bool:
     """Borra (si existe) y recrea schema+table para `name`. Seguro de re-correr
     (drop-if-exists), igual que los scripts numerados de etl/."""
     print(f"[pinot_client] --- {name} ---")
     delete_table(name)
-    time.sleep(1)
+    # Espera a que el server suelte el TableDataManager antes de recrear (anti-race).
+    wait_table_gone(name)
     delete_schema(name)
     time.sleep(1)
     if not create_schema(_load_json(f"schema_{name}.json")):
         return False
     time.sleep(1)
-    return create_table(_load_json(f"table_{name}.json"))
+    if not create_table(_load_json(f"table_{name}.json")):
+        return False
+    # Red de seguridad: resetea segmentos que Pinot haya dejado en ERROR.
+    return heal_table(name)

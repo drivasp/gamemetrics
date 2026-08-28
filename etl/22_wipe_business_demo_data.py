@@ -18,6 +18,8 @@ import requests
 from kafka.admin import KafkaAdminClient, NewTopic
 from kafka.errors import TopicAlreadyExistsError, UnknownTopicOrPartitionError
 
+import pinot_heal
+
 PINOT_CONTROLLER = os.getenv("PINOT_CONTROLLER", "http://pinot-controller:9000")
 KAFKA_BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP", "kafka:9092")
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -53,7 +55,8 @@ def wait_pinot() -> None:
 def drop_pinot_table(name: str) -> None:
     print(f"  drop Pinot {name}")
     requests.delete(f"{PINOT_CONTROLLER}/tables/{name}?type=realtime", timeout=30)
-    time.sleep(0.5)
+    # Espera a que el server suelte el TableDataManager antes de recrear (anti-race).
+    pinot_heal.wait_table_gone(name, controller=PINOT_CONTROLLER)
     requests.delete(f"{PINOT_CONTROLLER}/schemas/{name}", timeout=30)
     time.sleep(0.5)
 
@@ -134,6 +137,14 @@ if __name__ == "__main__":
         if not create_pinot_table(t):
             ok = False
         time.sleep(0.5)
+
+    # Red de seguridad: resetea segmentos que Pinot haya dejado en ERROR tras recrear.
+    print("\n4) Verificar segmentos (auto-reset de ERROR)")
+    unhealthy = pinot_heal.heal_tables(TABLES, controller=PINOT_CONTROLLER)
+    if unhealthy:
+        print(f"  ERROR: segmentos en ERROR tras heal: {unhealthy} "
+              "(ejecuta 'docker restart pinot-server')")
+        ok = False
 
     if not ok:
         sys.exit(1)

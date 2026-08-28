@@ -8,6 +8,8 @@ import time
 
 import requests
 
+import pinot_heal
+
 PINOT_CONTROLLER = os.getenv("PINOT_CONTROLLER", "http://pinot-controller:9000")
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -110,7 +112,9 @@ def create_table(table: dict) -> bool:
 def setup_table(name: str) -> bool:
     print(f"\n--- {name} ---")
     delete_table(name)
-    time.sleep(1)
+    # Espera a que el server suelte el TableDataManager antes de recrear. Evita el
+    # race que deja el segmento nuevo en ERROR ("data manager already shut down").
+    pinot_heal.wait_table_gone(name, controller=PINOT_CONTROLLER)
     delete_schema(name)
     time.sleep(1)
     schema = load_json(f"schema_{name}.json")
@@ -145,8 +149,19 @@ if __name__ == "__main__":
         if not setup_table(name):
             failed.append(name)
 
-    if failed:
-        print(f"\nERROR: tablas fallidas: {failed}")
+    # Red de seguridad: resetea segmentos que Pinot haya dejado en ERROR tras recrear.
+    print("\nVerificando segmentos realtime (auto-reset de ERROR)...")
+    unhealthy = pinot_heal.heal_tables(
+        [t for t in REALTIME_TABLES if t not in failed],
+        controller=PINOT_CONTROLLER,
+    )
+
+    if failed or unhealthy:
+        if failed:
+            print(f"\nERROR: tablas fallidas (create): {failed}")
+        if unhealthy:
+            print(f"ERROR: segmentos en ERROR tras heal: {unhealthy} "
+                  "(ejecuta 'docker restart pinot-server')")
         sys.exit(1)
 
     print("\n" + "=" * 55)
