@@ -644,6 +644,22 @@ body {
   }
 }
 
+.epic-soon {
+  opacity: 0.72;
+
+  > mat-icon:first-child {
+    color: #6b7280 !important;
+  }
+
+  .epic-item-text em {
+    color: #6b7280 !important;
+  }
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
 .navbar-brand {
   display: inline-flex;
   align-items: center;

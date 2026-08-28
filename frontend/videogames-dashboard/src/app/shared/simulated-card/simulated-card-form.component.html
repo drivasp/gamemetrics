@@ -1,4 +1,27 @@
 <form class="sim-card" (ngSubmit)="onSubmit()" autocomplete="off" novalidate>
+  <div class="card-preview" [attr.data-brand]="brand">
+    <div class="card-top">
+      <div class="chip" aria-hidden="true"></div>
+      <span class="brand-mark">{{ brandLabel }}</span>
+    </div>
+    <div class="card-number">{{ numberDisplay || '•••• •••• •••• ••••' }}</div>
+    <div class="card-bottom">
+      <div class="card-holder">
+        <span class="lbl">Titular</span>
+        <span class="val">{{ name || 'NOMBRE APELLIDO' }}</span>
+      </div>
+      <div class="card-exp">
+        <span class="lbl">Vence</span>
+        <span class="val">{{ expiry || 'MM/AA' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="secure-note">
+    <mat-icon class="gm-icon-sm">lock</mat-icon>
+    Tus datos están protegidos con cifrado de extremo a extremo
+  </div>
+
   <label class="field">
     <span>Número de tarjeta</span>
     <div class="input-row">
@@ -11,11 +34,8 @@
         placeholder="0000 0000 0000 0000"
         maxlength="23"
         name="card_number"
-        autocomplete="off">
-      <span class="brand" [attr.data-brand]="brand">
-        <mat-icon class="gm-icon-sm">{{ brandIcon }}</mat-icon>
-        {{ brandLabel }}
-      </span>
+        autocomplete="cc-number">
+      <span class="brand-badge" [attr.data-brand]="brand">{{ brandLabel }}</span>
     </div>
     <em class="err" *ngIf="errors.number">{{ errors.number }}</em>
   </label>
@@ -28,16 +48,16 @@
       [value]="name"
       (keydown)="onNameKeydown($event)"
       (input)="onNameInput($event)"
-      placeholder="NOMBRE APELLIDO"
+      placeholder="Como aparece en la tarjeta"
       maxlength="48"
       name="card_name"
-      autocomplete="off">
+      autocomplete="cc-name">
     <em class="err" *ngIf="errors.name">{{ errors.name }}</em>
   </label>
 
   <div class="row-2">
     <label class="field">
-      <span>Expiración (MM/AA)</span>
+      <span>Fecha de vencimiento</span>
       <input
         type="text"
         inputmode="numeric"
@@ -47,12 +67,12 @@
         placeholder="MM/AA"
         maxlength="5"
         name="card_exp"
-        autocomplete="off">
+        autocomplete="cc-exp">
       <em class="err" *ngIf="errors.expiry">{{ errors.expiry }}</em>
     </label>
 
     <label class="field">
-      <span>CVV</span>
+      <span>Código de seguridad</span>
       <div class="input-row">
         <input
           [type]="showCvv ? 'text' : 'password'"
@@ -60,16 +80,22 @@
           [value]="cvv"
           (keydown)="onCvvKeydown($event)"
           (input)="onCvvInput($event)"
-          placeholder="123"
+          placeholder="CVV"
           maxlength="3"
           name="card_cvv"
-          autocomplete="off">
+          autocomplete="cc-csc">
         <button type="button" class="ghost" (click)="toggleCvv()" [attr.aria-label]="showCvv ? 'Ocultar CVV' : 'Mostrar CVV'">
           <mat-icon class="gm-icon-sm">{{ showCvv ? 'visibility_off' : 'visibility' }}</mat-icon>
         </button>
       </div>
       <em class="err" *ngIf="errors.cvv">{{ errors.cvv }}</em>
     </label>
+  </div>
+
+  <div class="accepted-brands">
+    <span>Visa</span>
+    <span>Mastercard</span>
+    <span>Amex</span>
   </div>
 
   <button type="submit" class="btn-pay" [disabled]="payDisabled">

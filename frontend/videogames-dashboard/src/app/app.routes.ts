@@ -20,6 +20,15 @@ import { AdminComponent } from './components/admin/admin.component';
 import { ReportsCatalogComponent } from './components/reports/reports-catalog.component';
 import { ReportViewerComponent } from './components/reports/report-viewer.component';
 import { MarketplaceComponent } from './components/marketplace/marketplace.component';
+import { AccountShellComponent } from './components/account/account-shell.component';
+import { AccountSettingsComponent } from './components/account/account-settings.component';
+import { AccountSecurityComponent } from './components/account/account-security.component';
+import { AccountPreferencesComponent } from './components/account/account-preferences.component';
+import { AccountPaymentsComponent } from './components/account/account-payments.component';
+import { AccountTransactionsComponent } from './components/account/account-transactions.component';
+import { AccountWalletComponent } from './components/account/account-wallet.component';
+import { AccountRedeemComponent } from './components/account/account-redeem.component';
+import { AccountRewardsComponent } from './components/account/account-rewards.component';
 import { authGuard } from './guards/auth.guard';
 import { adminGuard } from './guards/admin.guard';
 import { opsGuard } from './guards/ops.guard';
@@ -47,4 +56,19 @@ export const routes: Routes = [
   { path: 'my-family', component: FamilyComponent, canActivate: [authGuard] },
   { path: 'admin', component: AdminComponent, canActivate: [authGuard, adminGuard] },
   { path: 'profile', component: ProfileComponent, canActivate: [authGuard] },
+  {
+    path: 'account',
+    component: AccountShellComponent,
+    canActivate: [authGuard],
+    children: [
+      { path: '', component: AccountSettingsComponent },
+      { path: 'security', component: AccountSecurityComponent },
+      { path: 'preferences', component: AccountPreferencesComponent },
+      { path: 'payments', component: AccountPaymentsComponent },
+      { path: 'transactions', component: AccountTransactionsComponent },
+      { path: 'wallet', component: AccountWalletComponent },
+      { path: 'redeem', component: AccountRedeemComponent },
+      { path: 'rewards', component: AccountRewardsComponent },
+    ],
+  },
 ];

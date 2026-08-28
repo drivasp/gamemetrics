@@ -1,7 +1,119 @@
 .sim-card {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
+}
+
+.card-preview {
+  position: relative;
+  border-radius: 14px;
+  padding: 22px 24px;
+  min-height: 168px;
+  background: linear-gradient(135deg, #312e81 0%, #1e1b4b 45%, #0f172a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -20%;
+    width: 60%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.25), transparent 70%);
+    pointer-events: none;
+  }
+
+  &[data-brand='visa'] {
+    background: linear-gradient(135deg, #1e3a5f 0%, #0c1929 100%);
+  }
+
+  &[data-brand='mastercard'] {
+    background: linear-gradient(135deg, #3d1f1f 0%, #1a0f0f 50%, #0f172a 100%);
+  }
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.chip {
+  width: 38px;
+  height: 28px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #d4af37, #f5e6a3, #c9a227);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.brand-mark {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+}
+
+.card-number {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  color: #fff;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+  word-spacing: 0.2em;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.card-holder,
+.card-exp {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  .lbl {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .val {
+    font-size: 0.82rem;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.secure-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: #34d399;
+  padding: 8px 12px;
+  background: rgba(52, 211, 153, 0.08);
+  border-radius: 8px;
+
+  mat-icon { flex-shrink: 0; }
 }
 
 .field {
@@ -10,26 +122,27 @@
   gap: 6px;
 
   span {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     color: #8f98a0;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-weight: 600;
+    letter-spacing: 0.02em;
   }
 
   input {
-    background: #16202d;
-    border: 1px solid #2a475e;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     color: #fff;
-    padding: 10px 12px;
-    border-radius: 4px;
+    padding: 11px 12px;
+    border-radius: 8px;
     font-size: 0.95rem;
     width: 100%;
     box-sizing: border-box;
+    transition: border-color 0.15s, box-shadow 0.15s;
 
     &:focus {
       outline: none;
       border-color: #6366f1;
-      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
     }
 
     &.upper {
@@ -47,18 +160,19 @@
   input { flex: 1; }
 }
 
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-width: 88px;
-  justify-content: flex-end;
+.brand-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
   color: #8f98a0;
-  font-size: 0.78rem;
-  font-weight: 600;
+  flex-shrink: 0;
 
-  &[data-brand='visa'] { color: #06b6d4; }
-  &[data-brand='mastercard'] { color: #f59e0b; }
+  &[data-brand='visa'] { color: #67e8f9; background: rgba(6, 182, 212, 0.12); }
+  &[data-brand='mastercard'] { color: #fbbf24; background: rgba(251, 191, 36, 0.12); }
 }
 
 .row-2 {
@@ -73,9 +187,9 @@
 
 .ghost {
   background: transparent;
-  border: 1px solid #2a475e;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   color: #c7d5e0;
-  border-radius: 4px;
+  border-radius: 8px;
   padding: 8px;
   cursor: pointer;
   display: inline-flex;
@@ -88,25 +202,49 @@
 }
 
 .err {
-  color: #ff6b6b;
+  color: #f87171;
   font-size: 0.78rem;
   font-style: normal;
+}
+
+.accepted-brands {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+
+  span {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #6b7280;
+    padding: 4px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+  }
 }
 
 .btn-pay {
   margin-top: 4px;
   width: 100%;
   border: none;
-  border-radius: 4px;
-  padding: 12px;
-  background: linear-gradient(90deg, #6366f1 0%, #06b6d4 100%);
+  border-radius: 8px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 50%, #06b6d4 100%);
   color: #fff;
   font-weight: 700;
   cursor: pointer;
   font-size: 0.95rem;
+  transition: opacity 0.15s, transform 0.1s;
+
+  &:hover:not(:disabled) {
+    opacity: 0.95;
+    transform: translateY(-1px);
+  }
 
   &:disabled {
     opacity: 0.45;
     cursor: not-allowed;
+    transform: none;
   }
 }

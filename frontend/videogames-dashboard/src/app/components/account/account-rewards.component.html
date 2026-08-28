@@ -1,0 +1,24 @@
+<div class="account-page">
+  <h1>Logros y recompensas</h1>
+  <p class="page-sub">Desafíos, insignias y bonificaciones al estilo Epic Games.</p>
+
+  <div class="account-card coming-soon">
+    <mat-icon>emoji_events</mat-icon>
+    <h2>Próximamente</h2>
+    <p>
+      Estamos preparando logros por compras, tiempo en biblioteca y eventos de la tienda.
+      Mientras tanto, revisa tus transacciones y recarga saldo desde el menú lateral.
+    </p>
+  </div>
+
+  <div class="reward-preview">
+    <article class="reward-card disabled" *ngFor="let r of previews">
+      <mat-icon>{{ r.icon }}</mat-icon>
+      <div>
+        <strong>{{ r.title }}</strong>
+        <span>{{ r.desc }}</span>
+      </div>
+      <span class="soon-tag">Próximamente</span>
+    </article>
+  </div>
+</div>

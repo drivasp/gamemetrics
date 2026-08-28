@@ -249,7 +249,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
       || url.startsWith('/my-marketplace')
       || url.startsWith('/my-friends') || url.startsWith('/my-support')
       || url.startsWith('/my-partner') || url.startsWith('/my-family')
-      || url.startsWith('/profile') || url.startsWith('/admin');
+      || url.startsWith('/profile') || url.startsWith('/account') || url.startsWith('/admin');
   }
 
   private startPresenceHeartbeat(): void {

@@ -1,31 +1,55 @@
-<div class="wallet-page">
-  <header>
+<div class="wallet-page" [class.embedded]="embedded">
+  <header *ngIf="!embedded">
     <a routerLink="/store" class="back"><mat-icon class="gm-icon-sm">arrow_back</mat-icon> Tienda</a>
     <h1>Cartera GameMetrics</h1>
-    <p class="sub">Añadir fondos con proceso simulado · estilo Steam Wallet</p>
+    <p class="sub">Añade fondos para comprar juegos al instante</p>
   </header>
+
+  <div *ngIf="embedded" class="embedded-header">
+    <h1>Saldo / Recargar</h1>
+    <p class="sub">Añade fondos con tarjeta de crédito o débito</p>
+  </div>
 
   <div *ngIf="loading" class="state">Cargando cartera...</div>
 
   <div *ngIf="!loading" class="layout">
     <section class="balance-card">
-      <span class="label">Saldo disponible</span>
-      <div class="amount">{{ balance | currency:'USD':'symbol':'1.2-2' }}</div>
+      <div class="balance-header">
+        <span class="label">Saldo disponible</span>
+        <div class="amount">{{ balance | currency:'USD':'symbol':'1.2-2' }}</div>
+      </div>
+
+      <nav class="stepper" *ngIf="step !== 'success' && step !== 'error'" aria-label="Progreso de recarga">
+        <div class="step" [class.active]="stepIndex >= 0" [class.current]="stepIndex === 0">
+          <span class="dot">1</span>
+          <span class="lbl">Monto</span>
+        </div>
+        <div class="step-line" [class.done]="stepIndex > 0"></div>
+        <div class="step" [class.active]="stepIndex >= 1" [class.current]="stepIndex === 1">
+          <span class="dot">2</span>
+          <span class="lbl">Pago</span>
+        </div>
+        <div class="step-line" [class.done]="stepIndex > 1"></div>
+        <div class="step" [class.active]="stepIndex >= 2" [class.current]="stepIndex === 2">
+          <span class="dot">3</span>
+          <span class="lbl">Confirmar</span>
+        </div>
+      </nav>
 
       <!-- Paso 1: monto -->
       <ng-container *ngIf="step === 'amount'">
-        <h3>Paso 1 · Elegir monto</h3>
+        <h3>¿Cuánto quieres añadir?</h3>
         <div class="presets">
           <button
             type="button"
             *ngFor="let p of presets"
             [class.active]="selectedAmount === p"
             (click)="pickPreset(p)">
-            ${{ p }}
+            {{ money(p) }}
           </button>
         </div>
         <label class="custom-amount">
-          <span>Monto personalizado (mín. $1.00)</span>
+          <span>Otro monto (mín. $1.00)</span>
           <input
             type="text"
             inputmode="decimal"
@@ -40,7 +64,7 @@
           class="btn-topup"
           [disabled]="amountContinueDisabled"
           (click)="continueToCard()">
-          Continuar
+          Continuar · {{ money(selectedAmount) }}
         </button>
       </ng-container>
 
@@ -49,10 +73,10 @@
         <button type="button" class="linkish" (click)="backToAmount()">
           <mat-icon class="gm-icon-sm">arrow_back</mat-icon> Cambiar monto
         </button>
-        <h3>Paso 2 · Tarjeta simulada</h3>
-        <p class="step-sub">Vas a añadir {{ selectedAmount | currency:'USD':'symbol':'1.2-2' }}</p>
+        <h3>Método de pago</h3>
+        <p class="step-sub">Vas a añadir <strong>{{ money(selectedAmount) }}</strong> a tu cartera</p>
         <app-simulated-card-form
-          [amountLabel]="'Pagar ' + (selectedAmount | currency:'USD':'symbol':'1.2-2')"
+          [amountLabel]="'Pagar ' + money(selectedAmount)"
           (pay)="onCardPay($event)">
         </app-simulated-card-form>
         <p class="err" *ngIf="error">{{ error }}</p>
@@ -61,9 +85,9 @@
       <!-- Paso 3: procesando -->
       <ng-container *ngIf="step === 'processing'">
         <app-payment-processing
-          title="Procesando pago..."
-          subtitle="Simulando pasarela · sin cobro real"
-          confirmLabel="Confirmando saldo"
+          title="Procesando tu pago..."
+          subtitle="Verificando con el emisor de la tarjeta"
+          confirmLabel="Acreditando saldo"
           [phase]="processPhase">
         </app-payment-processing>
       </ng-container>
@@ -72,10 +96,11 @@
       <ng-container *ngIf="step === 'success'">
         <div class="result ok-box">
           <mat-icon>check_circle</mat-icon>
-          <h3>Fondos añadidos</h3>
-          <p>Se añadieron {{ addedAmount | currency:'USD':'symbol':'1.2-2' }} a tu cartera.</p>
+          <h3>¡Listo!</h3>
+          <p>Se añadieron <strong>{{ money(addedAmount) }}</strong> a tu cartera.</p>
           <p class="new-bal">Nuevo saldo: <strong>{{ balance | currency:'USD':'symbol':'1.2-2' }}</strong></p>
           <button type="button" class="btn-topup" (click)="resetFlow()">Añadir más fondos</button>
+          <a routerLink="/store" class="store-link" *ngIf="!embedded">Ir a la tienda</a>
         </div>
       </ng-container>
 
@@ -91,7 +116,7 @@
     </section>
 
     <section class="history">
-      <h2>Historial</h2>
+      <h2>Actividad reciente</h2>
       <article class="tx" *ngFor="let t of txs">
         <div>
           <strong>{{ txLabel(t) }}</strong>
@@ -101,7 +126,7 @@
           {{ isCredit(t) ? '+' : '-' }}{{ t.amount | currency:'USD':'symbol':'1.2-2' }}
         </span>
       </article>
-      <p *ngIf="txs.length === 0" class="empty">Aún no hay movimientos.</p>
+      <p *ngIf="txs.length === 0" class="empty">Aún no hay movimientos en tu cartera.</p>
     </section>
   </div>
 </div>

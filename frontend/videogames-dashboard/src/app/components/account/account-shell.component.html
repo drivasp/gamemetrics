@@ -1,0 +1,55 @@
+<div class="account-portal">
+  <div
+    class="sidebar-backdrop"
+    *ngIf="isMobile && sidebarOpen"
+    (click)="closeSidebar()"
+    aria-hidden="true">
+  </div>
+
+  <aside class="account-sidebar" [class.open]="sidebarOpen" [class.mobile]="isMobile">
+    <header class="sidebar-header">
+      <a routerLink="/store" class="back-link" (click)="closeSidebar()">
+        <mat-icon class="gm-icon-sm">arrow_back</mat-icon>
+        Volver a la tienda
+      </a>
+      <div class="user-chip">
+        <div class="chip-avatar" *ngIf="user?.avatar">
+          <img [src]="user!.avatar!" [alt]="user!.display_name || user!.email">
+        </div>
+        <div class="chip-avatar placeholder" *ngIf="user && !user.avatar">{{ avatarLabel }}</div>
+        <div class="chip-text">
+          <strong>{{ user?.display_name || 'Cuenta' }}</strong>
+          <span>{{ user?.email }}</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="sidebar-nav">
+      <section *ngFor="let section of sections" class="nav-section">
+        <h3>{{ section.title }}</h3>
+        <a
+          *ngFor="let item of section.items"
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+          class="nav-item"
+          [class.soon]="item.soon"
+          (click)="closeSidebar()">
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <span>{{ item.label }}</span>
+          <em class="nav-soon" *ngIf="item.soon">Próximamente</em>
+        </a>
+      </section>
+    </nav>
+  </aside>
+
+  <main class="account-main">
+    <header class="mobile-toolbar" *ngIf="isMobile">
+      <button type="button" class="menu-btn" (click)="toggleSidebar()" aria-label="Abrir menú de cuenta">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span>Mi cuenta</span>
+    </header>
+    <router-outlet />
+  </main>
+</div>

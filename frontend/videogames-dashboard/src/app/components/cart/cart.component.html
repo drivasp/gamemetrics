@@ -1,9 +1,12 @@
 <div class="cart-page">
   <header class="cart-header">
-    <h1>
-      <mat-icon class="gm-icon-md">shopping_cart</mat-icon>
-      Tu carrito
-    </h1>
+    <div>
+      <h1>
+        <mat-icon class="gm-icon-md">shopping_cart</mat-icon>
+        Tu carrito
+      </h1>
+      <p class="sub" *ngIf="billingCountry">Facturación: <strong>{{ billingCountry }}</strong></p>
+    </div>
     <button class="btn-link" (click)="goStore()">
       <mat-icon class="gm-icon-sm">arrow_back</mat-icon>
       Seguir comprando
@@ -13,12 +16,14 @@
   <div *ngIf="loading" class="state">Cargando carrito...</div>
 
   <div *ngIf="!loading && cart && cart.items.length === 0" class="state empty">
+    <mat-icon>shopping_bag</mat-icon>
     <p>Tu carrito está vacío.</p>
     <button class="btn-primary" (click)="goStore()">Explorar la tienda</button>
   </div>
 
   <div *ngIf="!loading && cart && cart.items.length > 0" class="cart-layout">
     <section class="cart-items">
+      <h2 class="section-label">{{ cart.items.length }} artículo{{ cart.items.length === 1 ? '' : 's' }}</h2>
       <article class="cart-row" *ngFor="let item of cart.items">
         <div class="thumb">
           <app-game-cover
@@ -31,6 +36,7 @@
         </div>
         <div class="info">
           <h3>{{ item.game_name }}</h3>
+          <p>Licencia digital · Windows</p>
         </div>
         <div class="price">{{ money(item.line_total) }}</div>
         <button class="btn-remove" (click)="remove(item.product_id)" title="Quitar" aria-label="Quitar">
@@ -41,25 +47,35 @@
 
     <aside class="summary">
       <h2>Resumen</h2>
-      <p class="region-note" *ngIf="cart.country_code">
-        Región {{ cart.country_code }} · catálogo {{ cart.pricing_region }} · {{ cart.currency || 'USD' }}
-      </p>
-      <div class="row"><span>Subtotal</span><span>{{ money(cart.subtotal) }}</span></div>
-      <div class="row" *ngIf="cart.discount_total > 0">
-        <span>Descuento</span><span>-{{ money(cart.discount_total) }}</span>
+
+      <div class="summary-lines">
+        <div class="row">
+          <span>Subtotal</span>
+          <span>{{ money(cart.subtotal) }}</span>
+        </div>
+        <div class="row" *ngIf="cart.discount_total > 0">
+          <span>Oferta de tienda</span>
+          <span class="discount">-{{ money(cart.discount_total) }}</span>
+        </div>
+        <div class="row" *ngIf="(cart.tax_amount || 0) > 0">
+          <span>{{ cart.tax_name || 'Impuestos' }} ({{ cart.tax_rate_pct }}%)</span>
+          <span>{{ money(cart.tax_amount || 0) }}</span>
+        </div>
       </div>
-      <div class="row"><span>Mercancía</span><span>{{ money(cart.total) }}</span></div>
-      <div class="row" *ngIf="(cart.tax_amount || 0) > 0">
-        <span>{{ cart.tax_name || 'Impuesto' }} ({{ cart.tax_rate_pct }}%)</span>
-        <span>{{ money(cart.tax_amount || 0) }}</span>
-      </div>
+
       <div class="row total">
         <span>Total</span>
-        <span>{{ money(cart.total_with_tax ?? cart.total) }} {{ cart.currency || 'USD' }}</span>
+        <span class="total-amount">{{ money(finalTotal) }}</span>
       </div>
-      <p class="note">Impuestos según tu país de facturación</p>
+      <p class="tax-note" *ngIf="taxesIncluded">Impuestos incluidos</p>
+
+      <div class="trust-row">
+        <mat-icon class="gm-icon-sm">lock</mat-icon>
+        <span>Compra segura · licencia digital instantánea</span>
+      </div>
+
       <button class="btn-checkout" (click)="checkout()">
-        Continuar al pago
+        Pagar {{ money(finalTotal) }}
       </button>
       <p class="msg" *ngIf="message">{{ message }}</p>
     </aside>

@@ -1,0 +1,28 @@
+<div class="account-page">
+  <h1>Configuración de pagos</h1>
+  <p class="page-sub">Métodos de pago guardados y opciones de cartera.</p>
+
+  <div class="account-card">
+    <h2>Tarjetas guardadas</h2>
+    <p class="card-hint">Simulación · no se almacenan datos reales de tarjeta.</p>
+
+    <article class="pay-card" *ngFor="let c of cards">
+      <mat-icon>credit_card</mat-icon>
+      <div class="pay-card-info">
+        <strong>{{ c.brand }} ···· {{ c.last4 }}</strong>
+        <span>Expira {{ c.exp }}</span>
+      </div>
+      <span class="primary-badge" *ngIf="c.primary">Principal</span>
+    </article>
+
+    <p class="empty-cards">Las tarjetas se añaden al recargar saldo o pagar en checkout.</p>
+  </div>
+
+  <div class="account-card">
+    <h2>Cartera GameMetrics</h2>
+    <p class="wallet-desc">
+      Puedes pagar con el saldo de tu cartera en la tienda.
+      <a routerLink="/account/wallet">Recargar saldo</a>
+    </p>
+  </div>
+</div>

@@ -159,6 +159,14 @@
           <ng-container *ngIf="isStoreArea">
             <p class="epic-section-label">Tienda</p>
 
+            <a class="epic-dropdown-item epic-soon" routerLink="/account/rewards" (click)="closeDropdown()">
+              <mat-icon>emoji_events</mat-icon>
+              <span class="epic-item-text">
+                <strong>Mis logros</strong>
+                <em>Próximamente</em>
+              </span>
+            </a>
+
             <a class="epic-dropdown-item" routerLink="/my-wallet" (click)="closeDropdown()">
               <mat-icon>account_balance_wallet</mat-icon>
               <span class="epic-item-text">
@@ -200,9 +208,9 @@
           <ng-container *ngIf="!isStoreArea">
             <p class="epic-section-label">Cuenta</p>
 
-            <a class="epic-dropdown-item" routerLink="/profile" (click)="closeDropdown()">
-              <mat-icon>person</mat-icon>
-              <span class="epic-item-text"><strong>Mi perfil</strong></span>
+            <a class="epic-dropdown-item" routerLink="/account" (click)="closeDropdown()">
+              <mat-icon>settings</mat-icon>
+              <span class="epic-item-text"><strong>Ajustes de cuenta</strong></span>
             </a>
 
             <a class="epic-dropdown-item" routerLink="/my-library" (click)="closeDropdown()">
@@ -210,6 +218,23 @@
               <span class="epic-item-text"><strong>Mi biblioteca</strong></span>
             </a>
           </ng-container>
+
+          <div class="epic-dropdown-divider"></div>
+
+          <p class="epic-section-label">Cuenta</p>
+
+          <a class="epic-dropdown-item" routerLink="/account" (click)="closeDropdown()">
+            <mat-icon>settings</mat-icon>
+            <span class="epic-item-text"><strong>Ajustes</strong></span>
+          </a>
+
+          <a class="epic-dropdown-item epic-soon" routerLink="/account/redeem" (click)="closeDropdown()">
+            <mat-icon>redeem</mat-icon>
+            <span class="epic-item-text">
+              <strong>Canjear código</strong>
+              <em>Próximamente</em>
+            </span>
+          </a>
 
           <div class="epic-dropdown-divider"></div>
 
