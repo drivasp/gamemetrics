@@ -101,7 +101,7 @@
   line-height: 1.5;
 
   strong { color: var(--accent-secondary); }
-  em     { color: #c4b5fd; font-style: normal; }
+  em     { color: var(--accent-secondary); font-style: normal; }
 }
 
 // ── Search ─────────────────────────────────────────────
@@ -177,8 +177,8 @@
 
 .esrb-code {
   font-weight: 700;
-  color: #f59e0b;
-  background: #2a1f00;
+  color: var(--warning);
+  background: var(--bg-tertiary);
   padding: 0.15rem 0.5rem;
   border-radius: 5px;
   font-size: 0.78rem;

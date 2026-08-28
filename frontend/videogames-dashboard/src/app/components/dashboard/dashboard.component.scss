@@ -1,8 +1,4 @@
-// Fondo explícito propio (no depender de <body>, que se fija a oscuro para
-// las pantallas aún no migradas): sin esto, el texto ya migrado a los tokens
-// se vuelve oscuro en tema claro mientras el fondo (heredado de body) se
-// queda fijo en oscuro -- exactamente el mismo bug que en el piloto de
-// Reportes, en sentido inverso.
+// Fondo explícito propio: responde al toggle de tema en toda la app admin.
 :host { display: block; min-height: 100vh; background: var(--bg-primary); }
 
 .dash-wrapper {
@@ -104,9 +100,9 @@
   padding: 1.25rem;
   transition: border-color 0.3s;
 
-  &.running { border-color: #2563eb; background: #0f1a2e; }
-  &.ok      { border-color: #16a34a; background: #0a1a0f; }
-  &.error   { border-color: #dc2626; background: #1a0a0a; }
+  &.running { border-color: var(--status-running-border); background: var(--status-running-bg); }
+  &.ok      { border-color: var(--status-ok-border); background: var(--status-ok-bg); }
+  &.error   { border-color: var(--status-error-border); background: var(--status-error-bg); }
 
   code {
     background: var(--bg-primary);
@@ -124,7 +120,7 @@
   height: 40px;
   min-width: 40px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #4338ca, #7c3aed);
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -132,9 +128,9 @@
   font-weight: 800;
   color: var(--text-primary);
 
-  .running & { background: linear-gradient(135deg, #1d4ed8, #3b82f6); }
-  .ok &      { background: linear-gradient(135deg, #15803d, #22c55e); }
-  .error &   { background: linear-gradient(135deg, #b91c1c, #ef4444); }
+  .running & { background: linear-gradient(135deg, var(--status-running-border), var(--status-running-text)); }
+  .ok &      { background: linear-gradient(135deg, var(--status-ok-text), var(--positive)); }
+  .error &   { background: linear-gradient(135deg, var(--status-error-text), var(--negative)); }
 }
 
 .step-body { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
@@ -158,9 +154,9 @@
   white-space: nowrap;
 
   &.idle    { background: var(--bg-tertiary); color: var(--text-muted); }
-  &.running { background: #1e3a5f; color: #60a5fa; }
-  &.ok      { background: #14532d; color: #4ade80; }
-  &.error   { background: #450a0a; color: #f87171; }
+  &.running { background: var(--status-running-badge-bg); color: var(--status-running-text); }
+  &.ok      { background: var(--status-ok-badge-bg); color: var(--status-ok-text); }
+  &.error   { background: var(--status-error-badge-bg); color: var(--status-error-text); }
 }
 
 .step-desc { color: var(--text-muted); font-size: 0.82rem; line-height: 1.5; }
@@ -231,7 +227,7 @@
   transition: background 0.15s, color 0.15s;
 
   &.active { background: linear-gradient(135deg, var(--accent), var(--accent-secondary)); color: var(--text-primary); border-color: transparent; }
-  &.loaded:not(.active) { border-color: #22c55e; color: #22c55e; background: rgba(34,197,94,0.1); }
+  &.loaded:not(.active) { border-color: var(--positive); color: var(--positive); background: rgba(34,197,94,0.1); }
   &:not(.active):not(.loaded):hover:not(:disabled) { border-color: var(--accent); color: var(--accent-secondary); }
   &:disabled { opacity: 0.4; cursor: not-allowed; }
 }
@@ -248,7 +244,7 @@
 }
 
 .etl-confirm-msg {
-  color: #fbbf24;
+  color: var(--warning);
   font-size: 0.82rem;
 }
 
@@ -258,7 +254,7 @@
 }
 
 .step-btn--danger {
-  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+  background: linear-gradient(135deg, var(--negative), var(--negative)) !important;
   &:hover { opacity: 0.85; }
 }
 
@@ -312,12 +308,12 @@
 
 .log-line {
   font-size: 0.78rem;
-  color: #5a5a7a;
+  color: var(--log-muted);
   line-height: 1.5;
 
-  &.log-ok  { color: #4ade80; }
-  &.log-err { color: #f87171; }
-  &.log-run { color: #93c5fd; }
+  &.log-ok  { color: var(--status-ok-text); }
+  &.log-err { color: var(--status-error-text); }
+  &.log-run { color: var(--log-running); }
   &:first-child { color: var(--text-muted); }
 }
 
@@ -340,9 +336,9 @@
   border-radius: 50%;
 
   &.idle    { background: var(--bg-tertiary); }
-  &.running { background: #60a5fa; box-shadow: 0 0 6px #3b82f6; }
-  &.ok      { background: #4ade80; box-shadow: 0 0 6px #22c55e; }
-  &.error   { background: #f87171; box-shadow: 0 0 6px #ef4444; }
+  &.running { background: var(--status-running-text); box-shadow: 0 0 6px var(--status-running-border); }
+  &.ok      { background: var(--status-ok-text); box-shadow: 0 0 6px var(--status-ok-border); }
+  &.error   { background: var(--status-error-text); box-shadow: 0 0 6px var(--status-error-border); }
 }
 
 .status-item-label { flex: 1; color: var(--text-muted); font-size: 0.82rem; }
@@ -351,9 +347,9 @@
   font-size: 0.75rem;
   font-weight: 700;
   &.idle    { color: var(--text-muted); }
-  &.running { color: #60a5fa; }
-  &.ok      { color: #4ade80; }
-  &.error   { color: #f87171; }
+  &.running { color: var(--status-running-text); }
+  &.ok      { color: var(--status-ok-text); }
+  &.error   { color: var(--status-error-text); }
 }
 
 // ─── Analytics Layout ─────────────────────────────────────────────────────────
@@ -494,7 +490,7 @@
   align-items: center;
   gap: 1rem;
   transition: border-color 0.2s;
-  &:hover { border-color: #4338ca; }
+  &:hover { border-color: var(--accent); }
 }
 
 .kpi-icon { font-size: 2rem; min-width: 44px; text-align: center; }
