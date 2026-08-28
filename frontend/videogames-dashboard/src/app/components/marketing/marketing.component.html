@@ -1,0 +1,79 @@
+<div class="gov-page">
+  <header class="gov-header">
+    <a routerLink="/store">← Tienda</a>
+    <h1><mat-icon>campaign</mat-icon> Marketing — Descuentos</h1>
+    <p class="sub">Propón descuentos con validación en vivo según las reglas vigentes</p>
+    <a *ngIf="auth.hasPermission('discount.approve')" routerLink="/marketing/aprobaciones" class="link-btn">
+      Bandeja de aprobaciones
+    </a>
+  </header>
+
+  <div *ngIf="loading" class="state">Cargando configuración...</div>
+
+  <section *ngIf="config" class="panel">
+    <h2>Proponer descuento</h2>
+    <p class="limits">{{ limitsHint }}</p>
+    <p class="limits">Duración: {{ config.min_duration_days }}–{{ config.max_duration_days }} días · Cooldown: {{ config.cooldown_days }} días</p>
+
+    <form class="form-grid" (ngSubmit)="submit()">
+      <label>
+        Código
+        <input [(ngModel)]="form.coupon_code" name="code" required maxlength="40" placeholder="SUMMER25" />
+      </label>
+      <label>
+        Tipo
+        <select [(ngModel)]="form.discount_type" name="type">
+          <option value="pct">Porcentaje (%)</option>
+          <option value="fixed">Fijo ($)</option>
+        </select>
+      </label>
+      <label>
+        Valor
+        <input type="number" [(ngModel)]="form.discount_value" name="value" required min="0.01" step="0.01" />
+      </label>
+      <label>
+        Máx. usos (0 = ilimitado)
+        <input type="number" [(ngModel)]="form.max_uses" name="maxUses" min="0" />
+      </label>
+      <label>
+        Producto(s) — IDs separados por coma
+        <input [(ngModel)]="form.product_scope" name="scope" required placeholder="game-id-1,game-id-2" />
+      </label>
+      <label>
+        Vigencia desde
+        <input type="datetime-local" [(ngModel)]="form.valid_from" name="from" />
+      </label>
+      <label>
+        Vigencia hasta
+        <input type="datetime-local" [(ngModel)]="form.valid_until" name="until" required />
+      </label>
+      <label class="checkbox">
+        <input type="checkbox" [(ngModel)]="form.is_launch_discount" name="launch" />
+        Descuento de lanzamiento
+      </label>
+      <button type="submit" class="btn-primary" [disabled]="saving">
+        {{ saving ? 'Enviando...' : 'Proponer descuento' }}
+      </button>
+    </form>
+
+    <p *ngIf="error" class="msg err">{{ error }}</p>
+    <p *ngIf="success" class="msg ok">{{ success }}</p>
+  </section>
+
+  <section class="panel">
+    <h2>Mis propuestas</h2>
+    <div *ngIf="!mine.length" class="state">Sin propuestas aún</div>
+    <div class="proposal" *ngFor="let p of mine">
+      <div class="proposal-head">
+        <strong>{{ p.coupon_code }}</strong>
+        <span class="badge" [attr.data-status]="p.status">{{ statusLabel(p.status) }}</span>
+      </div>
+      <p>
+        {{ p.discount_type === 'pct' ? p.discount_value + '%' : ('$' + p.discount_value) }}
+        · {{ p.product_scope }}
+        · {{ p.valid_from | date:'short' }} → {{ p.valid_until | date:'short' }}
+      </p>
+      <p *ngIf="p.rejection_reason" class="reject-reason">Motivo: {{ p.rejection_reason }}</p>
+    </div>
+  </section>
+</div>

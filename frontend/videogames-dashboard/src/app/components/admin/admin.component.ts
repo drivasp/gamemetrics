@@ -52,6 +52,7 @@ interface AdminDashboard {
     <div class="admin-page">
       <header>
         <a routerLink="/store">← Tienda</a>
+        <a routerLink="/admin/discount-config" class="config-link">Config. descuentos</a>
         <h1>
           <mat-icon>admin_panel_settings</mat-icon>
           Admin GameMetrics
@@ -195,6 +196,7 @@ interface AdminDashboard {
     :host { display: block; width: 100%; background: var(--steam-bg-primary); min-height: 100vh; }
     .admin-page { max-width: 1100px; margin: 0 auto; padding: 32px 20px 60px; color: var(--steam-text-secondary); }
     header a { color: var(--steam-accent); text-decoration: none; font-size: 0.85rem; }
+    header .config-link { margin-left: 16px; color: var(--brand-data); }
     h1 { display: flex; align-items: center; gap: 8px; color: var(--steam-text-primary); font-size: 1.5rem; margin: 12px 0 4px; }
     .sub { color: var(--steam-text-muted); margin: 0 0 24px; }
     .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }

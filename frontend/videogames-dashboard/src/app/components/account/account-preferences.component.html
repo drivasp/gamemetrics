@@ -1,0 +1,34 @@
+<div class="account-page">
+  <h1>Preferencias</h1>
+  <p class="page-sub">Idioma, moneda e impuestos según tu país de residencia.</p>
+
+  <div class="account-card">
+    <h2>Región y moneda</h2>
+
+    <div class="pref-grid" *ngIf="locale">
+      <div class="pref-item">
+        <span class="pref-label">País</span>
+        <strong>{{ locale.flag }} {{ locale.name || locale.country_name }}</strong>
+      </div>
+      <div class="pref-item">
+        <span class="pref-label">Moneda</span>
+        <strong>{{ locale.currency }}</strong>
+      </div>
+      <div class="pref-item">
+        <span class="pref-label">Región de precios</span>
+        <strong>{{ locale.pricing_region }}</strong>
+      </div>
+      <div class="pref-item">
+        <span class="pref-label">Impuesto digital</span>
+        <strong>{{ locale.tax_name }} ({{ locale.tax_rate_pct }}%)</strong>
+      </div>
+    </div>
+
+    <p class="pref-note">
+      <mat-icon class="gm-icon-sm">info</mat-icon>
+      El idioma de la interfaz y los precios se derivan de tu país de residencia,
+      fijado al crear la cuenta. Próximamente podrás ajustar preferencias de idioma
+      sin cambiar la región fiscal.
+    </p>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<div class="account-page">
+  <h1>Contraseña y seguridad</h1>
+  <p class="page-sub">Actualiza tu contraseña para mantener tu cuenta protegida.</p>
+
+  <div class="account-card">
+    <h2>Cambiar contraseña</h2>
+
+    <div class="field-row">
+      <label for="currentPwd">Contraseña actual</label>
+      <input id="currentPwd" type="password" [(ngModel)]="currentPassword" autocomplete="current-password">
+    </div>
+
+    <div class="field-row">
+      <label for="newPwd">Nueva contraseña</label>
+      <input id="newPwd" type="password" [(ngModel)]="newPassword" autocomplete="new-password">
+      <span class="field-hint">Mínimo 8 caracteres.</span>
+    </div>
+
+    <div class="field-row">
+      <label for="confirmPwd">Confirmar nueva contraseña</label>
+      <input id="confirmPwd" type="password" [(ngModel)]="confirmPassword" autocomplete="new-password">
+    </div>
+
+    <button type="button" class="btn-primary" (click)="save()" [disabled]="saving">
+      {{ saving ? 'Actualizando...' : 'Actualizar contraseña' }}
+    </button>
+    <p class="msg" [class.ok]="!msgErr" [class.err]="msgErr" *ngIf="msg">{{ msg }}</p>
+  </div>
+</div>

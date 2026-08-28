@@ -1,0 +1,56 @@
+<div class="account-page" *ngIf="user">
+  <h1>Configuración de la cuenta</h1>
+  <p class="page-sub">Administra tu perfil público y datos de identificación.</p>
+
+  <div class="account-card">
+    <h2>Foto de perfil</h2>
+    <div class="avatar-block">
+      <div class="avatar-preview" *ngIf="user.avatar">
+        <img [src]="user.avatar" [alt]="user.display_name || user.email">
+      </div>
+      <div class="avatar-preview placeholder" *ngIf="!user.avatar">{{ avatarLabel }}</div>
+      <div class="avatar-actions">
+        <label>
+          <mat-icon class="gm-icon-sm">photo_camera</mat-icon>
+          Cambiar foto
+          <input type="file" accept="image/*" (change)="onAvatarChange($event)" hidden>
+        </label>
+        <span>JPG, PNG o GIF · máx. 2 MB</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="account-card">
+    <h2>Información personal</h2>
+
+    <div class="field-row">
+      <label for="displayName">Nombre para mostrar</label>
+      <input id="displayName" [(ngModel)]="editDisplayName" placeholder="Tu nombre en la tienda">
+    </div>
+
+    <div class="field-row">
+      <label for="email">Correo electrónico</label>
+      <input id="email" [value]="user.email" readonly>
+      <span class="field-hint">El correo no se puede cambiar desde aquí.</span>
+    </div>
+
+    <div class="field-row">
+      <label for="bio">Bio</label>
+      <textarea id="bio" [(ngModel)]="editBio" placeholder="Cuéntanos algo sobre ti (opcional)" rows="3"></textarea>
+    </div>
+
+    <div class="field-row">
+      <label>País de residencia</label>
+      <input [value]="(locale?.flag || '') + ' ' + (locale?.name || locale?.country_name || '—')" readonly>
+      <span class="field-hint locked-badge">
+        <mat-icon class="gm-icon-sm">lock</mat-icon>
+        Definido al registrarte · no editable (anti-evasión fiscal)
+      </span>
+    </div>
+
+    <button type="button" class="btn-primary" (click)="save()" [disabled]="saving">
+      {{ saving ? 'Guardando...' : 'Guardar cambios' }}
+    </button>
+    <p class="msg" [class.ok]="!msgErr" [class.err]="msgErr" *ngIf="msg">{{ msg }}</p>
+  </div>
+</div>

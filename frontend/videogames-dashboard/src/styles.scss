@@ -609,32 +609,206 @@ body {
 .user-menu { position: relative; }
 
 .user-trigger {
-  display: flex; align-items: center; gap: 8px;
-  background: none; border: 1.5px solid var(--border-color); border-radius: 8px;
-  color: var(--text-secondary); font-size: 0.85rem; padding: 5px 12px 5px 6px;
-  cursor: pointer; transition: border-color 0.15s;
-  &:hover { border-color: var(--auth-accent); }
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  padding: 4px 12px 4px 4px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(99, 102, 241, 0.45);
+  }
+}
+
+.nav-avatar-wrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
 .nav-avatar {
-  width: 28px; height: 28px; border-radius: 50%; object-fit: cover;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
 }
 
 .nav-avatar-placeholder {
-  width: 28px; height: 28px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--auth-accent), #0f3460);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.78rem; font-weight: 700; color: var(--text-primary);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--brand-data));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
 }
 
 .user-name {
-  max-width: 120px; overflow: hidden;
-  text-overflow: ellipsis; white-space: nowrap;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
 }
 
 .chevron-icon {
   transition: transform 0.15s;
+  opacity: 0.75;
   &.open { transform: rotate(180deg); }
+}
+
+.epic-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 300px;
+  max-width: min(320px, 92vw);
+  max-height: calc(100vh - 72px);
+  background: #1c1c22;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  z-index: 250;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+}
+
+.epic-dropdown-scroll {
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  padding: 8px 0 4px;
+}
+
+.epic-dropdown-footer {
+  flex-shrink: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 4px 0 8px;
+  background: #1c1c22;
+}
+
+.epic-section-label {
+  margin: 0;
+  padding: 10px 18px 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8f98a0;
+}
+
+.epic-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: #fff;
+  text-decoration: none;
+  padding: 11px 18px;
+  cursor: pointer;
+  transition: background 0.12s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  > mat-icon:first-child {
+    font-size: 1.25rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: #a5b4fc;
+    flex-shrink: 0;
+  }
+}
+
+.epic-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+
+  strong {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  em {
+    font-style: normal;
+    font-size: 0.78rem;
+    color: #67e8f9;
+    font-weight: 500;
+  }
+}
+
+.epic-item-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #6366f1;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.epic-external {
+  font-size: 0.95rem !important;
+  width: 0.95rem !important;
+  height: 0.95rem !important;
+  color: #8f98a0 !important;
+  flex-shrink: 0;
+}
+
+.epic-dropdown-divider {
+  height: 1px;
+  margin: 6px 0;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.epic-signout {
+  > mat-icon:first-child {
+    color: #f87171 !important;
+  }
+}
+
+.epic-soon {
+  opacity: 0.72;
+
+  > mat-icon:first-child {
+    color: #6b7280 !important;
+  }
+
+  .epic-item-text em {
+    color: #6b7280 !important;
+  }
+
+  &:hover {
+    opacity: 0.9;
+  }
 }
 
 .navbar-brand {

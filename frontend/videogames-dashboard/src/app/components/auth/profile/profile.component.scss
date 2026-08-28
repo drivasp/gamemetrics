@@ -83,6 +83,10 @@
 }
 
 .btn-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
   background: none;
   border: 1.5px solid var(--auth-border-color);
   border-radius: 6px;

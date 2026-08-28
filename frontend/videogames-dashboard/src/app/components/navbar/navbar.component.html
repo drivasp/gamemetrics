@@ -98,20 +98,6 @@
         </div>
       </div>
 
-      <a *ngIf="user && isStoreArea" routerLink="/my-marketplace" routerLinkActive="active" class="wallet-link" title="Marketplace">
-        <mat-icon class="gm-icon-sm">storefront</mat-icon>
-      </a>
-
-      <a *ngIf="user && isStoreArea" routerLink="/my-wallet" routerLinkActive="active" class="wallet-link">
-
-        <mat-icon class="gm-icon-sm">account_balance_wallet</mat-icon>
-
-        {{ walletBalance | currency:'USD':'symbol':'1.2-2' }}
-
-      </a>
-
-
-
       <div *ngIf="user && isStoreArea" class="notif-menu">
 
         <button class="notif-btn" (click)="toggleNotif($event)" [class.has-unread]="notifUnread > 0" aria-label="Notificaciones">
@@ -146,19 +132,7 @@
 
       </div>
 
-
-
-      <a *ngIf="user && isStoreArea" routerLink="/my-gifts" routerLinkActive="active" class="gifts-link"
-
-         [class.has-pending]="giftPending > 0">
-
-        Regalos
-
-        <span class="gift-badge" *ngIf="giftPending > 0">{{ giftPending }}</span>
-
-      </a>
-
-      <a *ngIf="user" routerLink="/my-cart" routerLinkActive="active" class="cart-link steam-cart">
+      <a *ngIf="user && isStoreArea" routerLink="/my-cart" routerLinkActive="active" class="cart-link steam-cart">
 
         <mat-icon class="gm-icon-sm">shopping_cart</mat-icon>
 
@@ -174,10 +148,11 @@
 
       <div *ngIf="user" class="user-menu">
 
-        <button class="user-trigger" (click)="toggleDropdown()">
+        <button class="user-trigger" (click)="toggleDropdown()" [attr.aria-expanded]="dropdownOpen">
 
-          <img *ngIf="user.avatar" [src]="user.avatar" [alt]="user.display_name || user.email" class="nav-avatar">
-
+          <div *ngIf="user.avatar" class="nav-avatar-wrap">
+            <img [src]="user.avatar" [alt]="user.display_name || user.email" class="nav-avatar">
+          </div>
           <div *ngIf="!user.avatar" class="nav-avatar-placeholder">{{ avatarLabel }}</div>
 
           <span class="user-name">{{ user.display_name || user.email }}</span>
@@ -188,53 +163,124 @@
 
 
 
-        <div class="dropdown" *ngIf="dropdownOpen">
+        <div class="epic-dropdown" *ngIf="dropdownOpen" (click)="$event.stopPropagation()">
 
-          <button class="dropdown-item" (click)="goToProfile()">
+          <div class="epic-dropdown-scroll">
+          <ng-container *ngIf="isStoreArea">
+            <p class="epic-section-label">Tienda</p>
 
-            <mat-icon>person</mat-icon> Mi perfil
+            <a class="epic-dropdown-item epic-soon" routerLink="/account/rewards" (click)="closeDropdown()">
+              <mat-icon>emoji_events</mat-icon>
+              <span class="epic-item-text">
+                <strong>Mis logros</strong>
+                <em>Próximamente</em>
+              </span>
+            </a>
 
+            <a class="epic-dropdown-item" routerLink="/my-wallet" (click)="closeDropdown()">
+              <mat-icon>account_balance_wallet</mat-icon>
+              <span class="epic-item-text">
+                <strong>Saldo de la cuenta</strong>
+                <em>{{ walletBalance | currency:'USD':'symbol':'1.2-2' }}</em>
+              </span>
+            </a>
+
+            <a class="epic-dropdown-item" routerLink="/my-gifts" (click)="closeDropdown()">
+              <mat-icon>card_giftcard</mat-icon>
+              <span class="epic-item-text">
+                <strong>Regalos</strong>
+                <em *ngIf="giftPending > 0">{{ giftPending }} pendiente(s)</em>
+              </span>
+              <span class="epic-item-badge" *ngIf="giftPending > 0">{{ giftPending }}</span>
+            </a>
+
+            <a class="epic-dropdown-item" routerLink="/my-marketplace" (click)="closeDropdown()">
+              <mat-icon>storefront</mat-icon>
+              <span class="epic-item-text"><strong>Marketplace</strong></span>
+            </a>
+
+            <a class="epic-dropdown-item" routerLink="/my-library" (click)="closeDropdown()">
+              <mat-icon>menu_book</mat-icon>
+              <span class="epic-item-text"><strong>Mi biblioteca</strong></span>
+            </a>
+
+            <a class="epic-dropdown-item" routerLink="/profile" (click)="closeDropdown()">
+              <mat-icon>bookmark</mat-icon>
+              <span class="epic-item-text"><strong>Lista de deseos</strong></span>
+            </a>
+
+            <a class="epic-dropdown-item" routerLink="/my-friends" (click)="closeDropdown()">
+              <mat-icon>group</mat-icon>
+              <span class="epic-item-text"><strong>Amigos</strong></span>
+            </a>
+          </ng-container>
+
+          <ng-container *ngIf="!isStoreArea">
+            <p class="epic-section-label">Cuenta</p>
+
+            <a class="epic-dropdown-item" routerLink="/account" (click)="closeDropdown()">
+              <mat-icon>settings</mat-icon>
+              <span class="epic-item-text"><strong>Ajustes de cuenta</strong></span>
+            </a>
+
+            <a class="epic-dropdown-item" routerLink="/my-library" (click)="closeDropdown()">
+              <mat-icon>menu_book</mat-icon>
+              <span class="epic-item-text"><strong>Mi biblioteca</strong></span>
+            </a>
+          </ng-container>
+
+          <div class="epic-dropdown-divider"></div>
+
+          <p class="epic-section-label">Cuenta</p>
+
+          <a class="epic-dropdown-item" routerLink="/account" (click)="closeDropdown()">
+            <mat-icon>settings</mat-icon>
+            <span class="epic-item-text"><strong>Ajustes</strong></span>
+          </a>
+
+          <a class="epic-dropdown-item epic-soon" routerLink="/account/redeem" (click)="closeDropdown()">
+            <mat-icon>redeem</mat-icon>
+            <span class="epic-item-text">
+              <strong>Canjear código</strong>
+              <em>Próximamente</em>
+            </span>
+          </a>
+
+          <div class="epic-dropdown-divider"></div>
+
+          <a class="epic-dropdown-item" routerLink="/my-support" (click)="closeDropdown()">
+            <mat-icon>help_outline</mat-icon>
+            <span class="epic-item-text"><strong>Asistencia</strong></span>
+            <mat-icon class="epic-external">open_in_new</mat-icon>
+          </a>
+
+          <button class="epic-dropdown-item" type="button" (click)="goFamily()">
+            <mat-icon>family_restroom</mat-icon>
+            <span class="epic-item-text"><strong>Familia</strong></span>
           </button>
 
-          <button class="dropdown-item" (click)="goToLibrary()">
-
-            <mat-icon>menu_book</mat-icon> Mi biblioteca
-
+          <button class="epic-dropdown-item" type="button" (click)="goPartner()">
+            <mat-icon>business</mat-icon>
+            <span class="epic-item-text"><strong>Publisher</strong></span>
           </button>
 
-          <button class="dropdown-item" (click)="goFriends()">
-
-            <mat-icon>group</mat-icon> Amigos
-
+          <button *ngIf="canMarketing" class="epic-dropdown-item" type="button" (click)="goMarketing()">
+            <mat-icon>campaign</mat-icon>
+            <span class="epic-item-text"><strong>Marketing</strong></span>
           </button>
 
-          <button class="dropdown-item" (click)="goSupport()">
-
-            <mat-icon>support_agent</mat-icon> Soporte
-
+          <button *ngIf="isAdmin" class="epic-dropdown-item" type="button" (click)="goAdmin()">
+            <mat-icon>admin_panel_settings</mat-icon>
+            <span class="epic-item-text"><strong>Admin</strong></span>
           </button>
+          </div>
 
-          <button class="dropdown-item" (click)="goFamily()">
-
-            <mat-icon>family_restroom</mat-icon> Familia
-
+          <div class="epic-dropdown-footer">
+          <button class="epic-dropdown-item epic-signout" type="button" (click)="logout()">
+            <mat-icon>logout</mat-icon>
+            <span class="epic-item-text"><strong>Cerrar sesión</strong></span>
           </button>
-
-          <button class="dropdown-item" (click)="goPartner()">
-
-            <mat-icon>business</mat-icon> Publisher
-
-          </button>
-
-          <button *ngIf="isAdmin" class="dropdown-item" (click)="goAdmin()">
-
-            <mat-icon>admin_panel_settings</mat-icon> Admin
-
-          </button>
-
-          <div class="dropdown-divider"></div>
-
-          <button class="dropdown-item danger" (click)="logout()">Cerrar sesión</button>
+          </div>
 
         </div>
 

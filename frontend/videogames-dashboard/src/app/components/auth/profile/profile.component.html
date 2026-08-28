@@ -1,38 +1,17 @@
 <div class="profile-page" *ngIf="user">
 
-  <!-- Header -->
   <div class="profile-header">
     <div class="avatar-wrapper">
       <img *ngIf="user.avatar" [src]="user.avatar" [alt]="user.display_name || user.email" class="avatar-img">
       <div *ngIf="!user.avatar" class="avatar-placeholder">{{ avatarLabel }}</div>
-      <label class="avatar-edit-btn" title="Cambiar foto">
-        <mat-icon class="gm-icon-sm">photo_camera</mat-icon>
-        <input type="file" accept="image/*" (change)="onAvatarChange($event)" hidden>
-      </label>
     </div>
 
     <div class="profile-info">
-      <ng-container *ngIf="!editing">
-        <h1 class="profile-name">{{ user.display_name || 'Sin nombre' }}</h1>
-        <p class="profile-email">{{ user.email }}</p>
-        <p class="profile-bio" *ngIf="user.bio">{{ user.bio }}</p>
-        <button class="btn-edit" (click)="startEdit()">
-          <mat-icon class="gm-icon-sm">edit</mat-icon> Editar perfil
-        </button>
-      </ng-container>
-
-      <ng-container *ngIf="editing">
-        <input class="edit-input" [(ngModel)]="editDisplayName" placeholder="Nombre de usuario">
-        <textarea class="edit-textarea" [(ngModel)]="editBio" placeholder="Bio (opcional)" rows="2"></textarea>
-        <div class="edit-actions">
-          <button class="btn-save" (click)="saveProfile()" [disabled]="savingProfile">
-            {{ savingProfile ? 'Guardando...' : 'Guardar' }}
-          </button>
-          <button class="btn-cancel" (click)="cancelEdit()">Cancelar</button>
-        </div>
-      </ng-container>
-
-      <p class="profile-msg" *ngIf="profileMsg">{{ profileMsg }}</p>
+      <h1 class="profile-name">{{ user.display_name || 'Sin nombre' }}</h1>
+      <p class="profile-email">{{ user.email }}</p>
+      <a routerLink="/account" class="btn-edit">
+        <mat-icon class="gm-icon-sm">settings</mat-icon> Ajustes de cuenta
+      </a>
     </div>
   </div>
 

@@ -17,7 +17,7 @@ from auth.permissions import (  # noqa: E402
 def test_roles_include_requested():
     for r in (
         "player", "developer", "publisher", "partner",
-        "moderator", "support", "finance", "admin", "super_admin",
+        "moderator", "support", "finance", "marketing", "admin", "super_admin",
     ):
         assert r in ROLES
 

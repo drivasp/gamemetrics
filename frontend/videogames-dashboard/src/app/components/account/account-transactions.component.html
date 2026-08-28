@@ -1,0 +1,67 @@
+<div class="account-page">
+  <h1>Transacciones</h1>
+  <p class="page-sub">Historial de movimientos de tu cartera GameMetrics. Pulsa una fila para ver detalles.</p>
+
+  <div class="account-card tx-list">
+    <div *ngIf="loading" class="state">Cargando transacciones...</div>
+
+    <div *ngIf="!loading && txs.length === 0" class="empty">
+      <mat-icon>receipt_long</mat-icon>
+      <p>Aún no hay transacciones en tu cartera.</p>
+    </div>
+
+    <article
+      class="tx-row"
+      *ngFor="let t of txs"
+      [class.expanded]="expandedId === t.tx_id"
+      (click)="toggle(t.tx_id)"
+      role="button"
+      tabindex="0"
+      (keydown.enter)="toggle(t.tx_id)"
+      (keydown.space)="$event.preventDefault(); toggle(t.tx_id)">
+      <div class="tx-main">
+        <div class="tx-info">
+          <strong>{{ txLabel(t) }}</strong>
+          <span class="tx-date">{{ t.created_at }}</span>
+        </div>
+        <div class="tx-right">
+          <span class="tx-amount" [class.credit]="isCredit(t)" [class.debit]="!isCredit(t)">
+            {{ isCredit(t) ? '+' : '-' }}{{ t.amount | currency:'USD':'symbol':'1.2-2' }}
+          </span>
+          <mat-icon class="chevron">{{ expandedId === t.tx_id ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </div>
+      </div>
+
+      <div class="tx-detail" *ngIf="expandedId === t.tx_id" (click)="$event.stopPropagation()">
+        <dl>
+          <div>
+            <dt>ID de transacción</dt>
+            <dd>{{ t.tx_id }}</dd>
+          </div>
+          <div>
+            <dt>Tipo</dt>
+            <dd>{{ txLabel(t) }} ({{ t.tx_type }})</dd>
+          </div>
+          <div>
+            <dt>Descripción</dt>
+            <dd>{{ txSummary(t) }}</dd>
+          </div>
+          <div *ngIf="t.reference_id">
+            <dt>Referencia</dt>
+            <dd>{{ t.reference_id }}</dd>
+          </div>
+          <div>
+            <dt>Fecha</dt>
+            <dd>{{ t.created_at }}</dd>
+          </div>
+          <div>
+            <dt>Importe</dt>
+            <dd [class.credit]="isCredit(t)" [class.debit]="!isCredit(t)">
+              {{ isCredit(t) ? '+' : '-' }}{{ t.amount | currency:'USD':'symbol':'1.2-2' }}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </article>
+  </div>
+</div>

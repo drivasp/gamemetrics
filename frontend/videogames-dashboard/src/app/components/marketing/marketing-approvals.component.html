@@ -1,0 +1,55 @@
+<div class="gov-page">
+  <header class="gov-header">
+    <a routerLink="/marketing">← Marketing</a>
+    <h1><mat-icon>fact_check</mat-icon> Aprobaciones de descuentos</h1>
+    <p class="sub">Finance / Admin — maker-checker activo</p>
+  </header>
+
+  <div *ngIf="loading" class="state">Cargando pendientes...</div>
+  <p *ngIf="error" class="msg err">{{ error }}</p>
+
+  <div *ngIf="!loading && !items.length" class="state">No hay descuentos pendientes</div>
+
+  <article class="card" *ngFor="let item of items">
+    <div class="card-head">
+      <h2>{{ item.coupon_code }}</h2>
+      <span class="tag">Pendiente</span>
+    </div>
+    <p>
+      {{ item.discount_type === 'pct' ? item.discount_value + '%' : ('$' + item.discount_value) }}
+      · {{ item.is_launch_discount ? 'Lanzamiento' : 'Regular' }}
+      · Máx usos: {{ item.max_uses || '∞' }}
+    </p>
+    <p>Productos: {{ item.product_scope }}</p>
+    <p>{{ item.valid_from | date:'short' }} → {{ item.valid_until | date:'short' }}</p>
+    <p class="meta">Propuesto por: {{ item.created_by }}</p>
+
+    <div *ngIf="item.impact?.products?.length" class="impact">
+      <h3>Impacto estimado</h3>
+      <div class="impact-row" *ngFor="let p of item.impact!.products">
+        <span>{{ p.product_id }}</span>
+        <span>{{ p.base_price | currency:'USD' }} → {{ p.final_price | currency:'USD' }}</span>
+        <span class="margin">Margen: -{{ p.margin_impact | currency:'USD' }}</span>
+      </div>
+    </div>
+
+    <div class="actions" *ngIf="canApprove(item); else ownProposal">
+      <button class="btn-approve" (click)="approve(item.coupon_code)">Aprobar</button>
+      <button class="btn-reject" (click)="openReject(item.coupon_code)">Rechazar</button>
+    </div>
+    <ng-template #ownProposal>
+      <p class="blocked">No puedes aprobar tu propia propuesta (maker-checker)</p>
+    </ng-template>
+  </article>
+
+  <div class="modal" *ngIf="rejectCode">
+    <div class="modal-box">
+      <h3>Rechazar {{ rejectCode }}</h3>
+      <textarea [(ngModel)]="rejectReason" rows="4" placeholder="Motivo del rechazo (obligatorio)"></textarea>
+      <div class="modal-actions">
+        <button class="btn-reject" (click)="confirmReject()" [disabled]="rejectReason.trim().length < 3">Confirmar rechazo</button>
+        <button class="btn-cancel" (click)="rejectCode = ''">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>

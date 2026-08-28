@@ -1,0 +1,224 @@
+.account-portal {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: calc(100vh - 56px);
+  background:
+    radial-gradient(ellipse at top left, rgba(99, 102, 241, 0.12), transparent 55%),
+    radial-gradient(ellipse at bottom right, rgba(6, 182, 212, 0.08), transparent 50%),
+    #121218;
+  position: relative;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 56px 0 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 300;
+}
+
+.account-sidebar {
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.22);
+  padding: 24px 0 40px;
+
+  &.mobile {
+    position: fixed;
+    top: 56px;
+    left: 0;
+    bottom: 0;
+    width: min(300px, 88vw);
+    z-index: 310;
+    transform: translateX(-105%);
+    transition: transform 0.22s ease;
+    overflow-y: auto;
+    box-shadow: 8px 0 32px rgba(0, 0, 0, 0.45);
+
+    &.open {
+      transform: translateX(0);
+    }
+  }
+
+  @media (max-width: 900px) {
+    border-right: none;
+  }
+}
+
+.sidebar-header {
+  padding: 0 20px 20px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #06b6d4;
+  text-decoration: none;
+  font-size: 0.85rem;
+  margin-bottom: 18px;
+
+  &:hover { color: #67e8f9; }
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chip-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid rgba(99, 102, 241, 0.45);
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+
+  &.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #6366f1, #06b6d4);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+}
+
+.chip-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+
+  strong {
+    color: #fff;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  span {
+    color: #8f98a0;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.sidebar-nav {
+  padding: 0 12px;
+}
+
+.nav-section {
+  margin-bottom: 20px;
+
+  h3 {
+    margin: 0 0 8px 8px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8f98a0;
+  }
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #c7d5e0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: background 0.12s, color 0.12s;
+
+  mat-icon {
+    font-size: 1.15rem;
+    width: 1.15rem;
+    height: 1.15rem;
+    color: #a5b4fc;
+    flex-shrink: 0;
+  }
+
+  span {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .nav-soon {
+    font-style: normal;
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6b7280;
+    flex-shrink: 0;
+  }
+
+  &.soon mat-icon {
+    color: #6b7280;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+  }
+
+  &.active {
+    background: rgba(99, 102, 241, 0.18);
+    color: #fff;
+
+    mat-icon { color: #67e8f9; }
+  }
+}
+
+.account-main {
+  padding: 32px 40px 60px;
+  color: #c7d5e0;
+  min-width: 0;
+
+  @media (max-width: 700px) {
+    padding: 16px 20px 48px;
+  }
+}
+
+.mobile-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+  span {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+}
+
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}

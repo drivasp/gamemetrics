@@ -9,7 +9,8 @@ export interface User {
   avatar: string | null;
   bio: string | null;
   country_code?: string | null;
-  role?: 'player' | 'publisher' | 'admin' | string;
+  role?: 'player' | 'publisher' | 'admin' | 'marketing' | 'finance' | string;
+  permissions?: string[];
 }
 
 export interface AuthResponse {
@@ -118,6 +119,25 @@ export class AuthService {
   isAdmin(): boolean {
     const r = this.getRole();
     return r === 'admin' || r === 'super_admin';
+  }
+
+  hasPermission(permission: string): boolean {
+    const user = this._currentUser$.value;
+    if (user?.permissions?.length) {
+      return user.permissions.includes(permission);
+    }
+    const r = this.getRole();
+    if (r === 'super_admin') return true;
+    if (permission === 'discount.propose') {
+      return ['marketing', 'publisher', 'admin', 'super_admin'].includes(r);
+    }
+    if (permission === 'discount.approve') {
+      return ['finance', 'admin', 'super_admin'].includes(r);
+    }
+    if (permission === 'discount.config') {
+      return ['admin', 'super_admin'].includes(r);
+    }
+    return false;
   }
 
   isPublisher(): boolean {

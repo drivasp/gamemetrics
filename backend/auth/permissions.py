@@ -2,7 +2,7 @@
 RBAC profesional GameMetrics.
 
 Roles canónicos (compatibles con player/publisher/admin legacy):
-  player, developer, publisher, partner, moderator, support, finance, admin, super_admin
+  player, developer, publisher, partner, moderator, support, finance, marketing, admin, super_admin
 
 Permisos (scopes) granulares — la autorización REAL está en backend.
 """
@@ -22,6 +22,7 @@ ROLES = frozenset({
     "moderator",
     "support",
     "finance",
+    "marketing",
     "admin",
     "super_admin",
 })
@@ -47,6 +48,9 @@ PERMISSIONS: dict[str, frozenset[str]] = {
     "empresa.write": frozenset({"admin", "super_admin"}),
     "empresa.read": frozenset({"admin", "super_admin", "finance"}),
     "ops.dashboard": frozenset({"admin", "super_admin"}),
+    "discount.propose": frozenset({"marketing", "publisher", "admin", "super_admin"}),
+    "discount.approve": frozenset({"finance", "admin", "super_admin"}),
+    "discount.config": frozenset({"admin", "super_admin"}),
 }
 
 

@@ -178,34 +178,47 @@ export class NavbarComponent implements OnInit, OnDestroy {
     this.dropdownOpen = !this.dropdownOpen;
   }
 
-  goToProfile(): void {
+  closeDropdown(): void {
     this.dropdownOpen = false;
+  }
+
+  goToProfile(): void {
+    this.closeDropdown();
     this.router.navigate(['/profile']);
   }
 
   goToLibrary(): void {
-    this.dropdownOpen = false;
+    this.closeDropdown();
     this.router.navigate(['/my-library']);
   }
 
   goFriends(): void {
-    this.dropdownOpen = false;
+    this.closeDropdown();
     this.router.navigate(['/my-friends']);
   }
 
   goSupport(): void {
-    this.dropdownOpen = false;
+    this.closeDropdown();
     this.router.navigate(['/my-support']);
   }
 
   goPartner(): void {
-    this.dropdownOpen = false;
+    this.closeDropdown();
     this.router.navigate(['/my-partner']);
   }
 
   goAdmin(): void {
-    this.dropdownOpen = false;
+    this.closeDropdown();
     this.router.navigate(['/admin']);
+  }
+
+  goMarketing(): void {
+    this.closeDropdown();
+    this.router.navigate(['/marketing']);
+  }
+
+  get canMarketing(): boolean {
+    return this.auth.hasPermission('discount.propose') || this.auth.hasPermission('discount.approve');
   }
 
   get isAdmin(): boolean {
@@ -217,12 +230,12 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   goFamily(): void {
-    this.dropdownOpen = false;
+    this.closeDropdown();
     this.router.navigate(['/my-family']);
   }
 
   logout(): void {
-    this.dropdownOpen = false;
+    this.closeDropdown();
     this.auth.logout();
     this.router.navigate(['/store']);
   }
@@ -247,7 +260,8 @@ export class NavbarComponent implements OnInit, OnDestroy {
       || url.startsWith('/my-marketplace')
       || url.startsWith('/my-friends') || url.startsWith('/my-support')
       || url.startsWith('/my-partner') || url.startsWith('/my-family')
-      || url.startsWith('/profile') || url.startsWith('/admin');
+      || url.startsWith('/profile') || url.startsWith('/account') || url.startsWith('/admin')
+      || url.startsWith('/marketing');
   }
 
   private startPresenceHeartbeat(): void {

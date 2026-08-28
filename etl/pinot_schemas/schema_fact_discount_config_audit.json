@@ -1,0 +1,17 @@
+{
+  "schemaName": "fact_discount_config_audit",
+  "dimensionFieldSpecs": [
+    {"name": "audit_id", "dataType": "STRING"},
+    {"name": "config_key", "dataType": "STRING"},
+    {"name": "parameter_name", "dataType": "STRING"},
+    {"name": "old_value", "dataType": "STRING"},
+    {"name": "new_value", "dataType": "STRING"},
+    {"name": "changed_by", "dataType": "STRING"},
+    {"name": "deleted", "dataType": "BOOLEAN"}
+  ],
+  "metricFieldSpecs": [],
+  "dateTimeFieldSpecs": [
+    {"name": "changed_at", "dataType": "LONG", "format": "1:MILLISECONDS:EPOCH", "granularity": "1:MILLISECONDS"}
+  ],
+  "primaryKeyColumns": ["audit_id"]
+}

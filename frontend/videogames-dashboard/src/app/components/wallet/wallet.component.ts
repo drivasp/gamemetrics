@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject, ChangeDetectorRef } from '@angular/core';
+import { Component, OnDestroy, OnInit, Input, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
@@ -33,6 +33,8 @@ type WalletStep = 'amount' | 'card' | 'processing' | 'success' | 'error';
   styleUrl: './wallet.component.scss',
 })
 export class WalletComponent implements OnInit, OnDestroy {
+  @Input() embedded = false;
+
   private walletSvc = inject(WalletService);
   private cdr = inject(ChangeDetectorRef);
 
@@ -134,6 +136,21 @@ export class WalletComponent implements OnInit, OnDestroy {
     return !!amountError(this.amountInput);
   }
 
+  get stepIndex(): number {
+    if (this.step === 'amount') return 0;
+    if (this.step === 'card') return 1;
+    if (this.step === 'processing') return 2;
+    return 3;
+  }
+
+  money(n: number): string {
+    try {
+      return new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'USD' }).format(n);
+    } catch {
+      return `$${n.toFixed(2)}`;
+    }
+  }
+
   continueToCard(): void {
     const err = amountError(this.amountInput);
     if (err) {
@@ -161,7 +178,7 @@ export class WalletComponent implements OnInit, OnDestroy {
     }
     if (result === 'decline') {
       this.step = 'error';
-      this.error = 'Pago rechazado: la pasarela simulada declinó esta tarjeta (4000…0002).';
+      this.error = 'Tu banco rechazó el pago. Prueba otra tarjeta.';
       return;
     }
     this.startProcessingAndTopUp();

@@ -8,6 +8,8 @@ import { GameCoverComponent } from '../../shared/game-cover/game-cover.component
 import { LibraryService, CheckoutResult } from '../../services/library.service';
 import { WalletService } from '../../services/wallet.service';
 import { EventsService } from '../../services/events.service';
+import { AuthService } from '../../services/auth.service';
+import { LocaleService } from '../../services/locale.service';
 import { SimulatedCardFormComponent } from '../../shared/simulated-card/simulated-card-form.component';
 import {
   PaymentProcessingComponent,
@@ -38,6 +40,8 @@ export class PaymentComponent implements OnInit, OnDestroy {
   private librarySvc = inject(LibraryService);
   private walletSvc = inject(WalletService);
   private events = inject(EventsService);
+  private auth = inject(AuthService);
+  private localeSvc = inject(LocaleService);
   private router = inject(Router);
   private cdr = inject(ChangeDetectorRef);
 
@@ -47,12 +51,15 @@ export class PaymentComponent implements OnInit, OnDestroy {
   paying = false;
   message = '';
   error = '';
+  billingCountry = '';
 
   couponCode = '';
   couponApplied = 0;
   couponMessage = '';
   couponError = '';
-  paymentMethod: PayMethod = 'sandbox';
+  couponOpen = false;
+
+  paymentMethod: PayMethod = 'card';
   step: PayStep = 'methods';
   processPhase: ProcessPhase = 'validating';
 
@@ -63,6 +70,12 @@ export class PaymentComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.events.track('checkout_view');
+    this.localeSvc.myLocale$.subscribe(loc => {
+      this.billingCountry = loc.name || loc.country_name || loc.country_code || '';
+      this.cdr.detectChanges();
+    });
+    this.localeSvc.refresh();
+
     this.walletSvc.getWallet().subscribe({
       next: w => {
         this.walletBalance = w.balance;
@@ -96,16 +109,31 @@ export class PaymentComponent implements OnInit, OnDestroy {
     this.clearTimers();
   }
 
+  get isAdmin(): boolean {
+    return this.auth.isAdmin();
+  }
+
   get currency(): string {
     return this.cart?.currency || 'USD';
   }
 
-  get merchandise(): number {
+  /** Precio de lista antes de ofertas de tienda. */
+  get subtotal(): number {
+    if (!this.cart) return 0;
+    return this.cart.subtotal > 0 ? this.cart.subtotal : this.cart.total;
+  }
+
+  get storeDiscount(): number {
+    return this.cart?.discount_total ?? 0;
+  }
+
+  /** Subtotal tras ofertas de tienda (antes de cupón e impuestos). */
+  get afterStoreDiscount(): number {
     return this.cart?.total ?? 0;
   }
 
   get taxable(): number {
-    return Math.max(0, Math.round((this.merchandise - this.couponApplied) * 100) / 100);
+    return Math.max(0, Math.round((this.afterStoreDiscount - this.couponApplied) * 100) / 100);
   }
 
   get taxRate(): number {
@@ -118,6 +146,10 @@ export class PaymentComponent implements OnInit, OnDestroy {
 
   get finalTotal(): number {
     return Math.round((this.taxable + this.taxAmount) * 100) / 100;
+  }
+
+  get taxesIncluded(): boolean {
+    return this.taxRate === 0;
   }
 
   get walletAllowed(): boolean {
@@ -154,6 +186,16 @@ export class PaymentComponent implements OnInit, OnDestroy {
     }
   }
 
+  selectMethod(method: PayMethod): void {
+    if (method === 'wallet' && !this.walletCanPay) return;
+    this.paymentMethod = method;
+    this.error = '';
+  }
+
+  toggleCoupon(): void {
+    this.couponOpen = !this.couponOpen;
+  }
+
   private finishLoad(): void {
     if (!this.cartReady || !this.walletReady) return;
     this.loading = false;
@@ -183,7 +225,7 @@ export class PaymentComponent implements OnInit, OnDestroy {
       },
       error: err => {
         this.couponApplied = 0;
-        this.couponError = err?.error?.detail || 'Cupón no válido';
+        this.couponError = err?.error?.detail || 'Código no válido';
         this.syncPaymentMethod();
         this.cdr.detectChanges();
       },
@@ -198,7 +240,6 @@ export class PaymentComponent implements OnInit, OnDestroy {
     this.syncPaymentMethod();
   }
 
-  /** CTA principal según método. */
   startPay(): void {
     if (!this.cart || this.payDisabled) return;
     this.error = '';
@@ -206,7 +247,7 @@ export class PaymentComponent implements OnInit, OnDestroy {
 
     if (this.paymentMethod === 'wallet') {
       if (!this.walletCanPay) {
-        this.error = `Saldo insuficiente. Te faltan ${this.money(this.walletMissing)}.`;
+        this.error = `Saldo insuficiente. Necesitas ${this.money(this.walletMissing)} más.`;
         return;
       }
       this.step = 'wallet_confirm';
@@ -218,12 +259,11 @@ export class PaymentComponent implements OnInit, OnDestroy {
       return;
     }
 
-    // sandbox / stripe: flujo inmediato existente (stripe puede redirigir)
     this.runCheckout(this.paymentMethod);
   }
 
   cancelConfirm(): void {
-    this.step = 'methods';
+    this.goToMethods();
   }
 
   confirmWalletPay(): void {
@@ -232,16 +272,14 @@ export class PaymentComponent implements OnInit, OnDestroy {
 
   onCardPay(result: CardSimulationResult): void {
     if (result === 'invalid') {
-      this.error = 'Número de tarjeta inválido.';
+      this.error = 'Revisa los datos de la tarjeta e inténtalo de nuevo.';
       return;
     }
     if (result === 'decline') {
-      this.error = 'Pago rechazado: la pasarela simulada declinó esta tarjeta. Tu carrito se mantiene intacto.';
-      this.step = 'methods';
-      this.cdr.detectChanges();
+      this.error = 'Tu banco rechazó el pago. Prueba otra tarjeta o usa tu cartera.';
+      this.goToMethods();
       return;
     }
-    // Tras simulación exitosa → fulfill por path sandbox existente
     this.runSimulatedProcess('sandbox');
   }
 
@@ -304,7 +342,7 @@ export class PaymentComponent implements OnInit, OnDestroy {
         const detail = err?.error?.detail;
         this.error = typeof detail === 'string'
           ? detail
-          : (detail?.message || 'No se pudo procesar el pago');
+          : (detail?.message || 'No se pudo procesar el pago. Inténtalo de nuevo.');
         this.cdr.detectChanges();
       },
     });
@@ -312,16 +350,37 @@ export class PaymentComponent implements OnInit, OnDestroy {
 
   payLabel(): string {
     if (this.paying || this.step === 'processing') return 'Procesando...';
-    if (this.paymentMethod === 'wallet') return 'Continuar con cartera';
-    if (this.paymentMethod === 'card') return 'Pagar con tarjeta';
-    if (this.paymentMethod === 'stripe') return 'Pagar con Stripe';
-    return 'Completar compra';
+    return `Pagar ${this.money(this.finalTotal)}`;
+  }
+
+  get backLabel(): string {
+    if (this.step === 'card' || this.step === 'wallet_confirm') {
+      return 'Volver a métodos de pago';
+    }
+    return 'Volver al carrito';
+  }
+
+  get canGoBack(): boolean {
+    return this.step !== 'processing';
+  }
+
+  goToMethods(): void {
+    this.clearTimers();
+    this.step = 'methods';
+    this.error = '';
+    this.paying = false;
+    this.pendingMethod = null;
+    this.cdr.detectChanges();
   }
 
   back(): void {
+    if (this.step === 'processing') return;
     if (this.step === 'card' || this.step === 'wallet_confirm') {
-      this.step = 'methods';
-      this.error = '';
+      this.goToMethods();
+      return;
+    }
+    if (this.step === 'done') {
+      this.router.navigate(['/my-library']);
       return;
     }
     this.router.navigate(['/my-cart']);
