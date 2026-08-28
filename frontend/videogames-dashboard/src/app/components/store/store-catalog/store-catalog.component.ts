@@ -44,6 +44,14 @@ export class StoreCatalogComponent implements OnInit, OnDestroy {
   private sidebarPinned = false;
   private sidebarCloseTimer: ReturnType<typeof setTimeout> | null = null;
 
+  /** Estado abierto/cerrado de cada sección del acordeón (persistente en sesión). */
+  sectionsOpen: { price: boolean; genre: boolean; platform: boolean; order: boolean } = {
+    price: true,
+    genre: true,
+    platform: false,
+    order: false,
+  };
+
   readonly orderOptions = [
     { value: 'rating',     label: 'Rating' },
     { value: 'metacritic', label: 'Metacritic' },
@@ -199,6 +207,24 @@ export class StoreCatalogComponent implements OnInit, OnDestroy {
   }
 
   onOrderChange(): void { this.page = 0; this.fetchGames(); }
+
+  selectOrder(v: string): void {
+    this.orderBy = v;
+    this.onOrderChange();
+  }
+
+  toggleSection(key: 'price' | 'genre' | 'platform' | 'order'): void {
+    this.sectionsOpen[key] = !this.sectionsOpen[key];
+  }
+
+  get activeFilterCount(): number {
+    let n = 0;
+    if (this.selectedPrice) n++;
+    if (this.selectedGenre) n++;
+    if (this.selectedPlatform) n++;
+    if (this.search && this.search.trim()) n++;
+    return n;
+  }
 
   clearFilters(): void {
     this.selectedGenre = '';

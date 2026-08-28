@@ -12,63 +12,116 @@
 
     <aside class="sidebar" [class.is-open]="sidebarOpen" [attr.aria-hidden]="!sidebarOpen">
       <div class="sidebar-head">
-        <span class="sidebar-title">Filtros</span>
-        <button type="button" class="sidebar-close" (click)="toggleSidebar()" aria-label="Cerrar filtros">
-          <mat-icon class="gm-icon-sm">close</mat-icon>
+        <span class="sidebar-title">
+          Filtros <span class="filter-count" *ngIf="activeFilterCount > 0">({{ activeFilterCount }})</span>
+        </span>
+        <div class="sidebar-head-actions">
+          <button type="button" class="sidebar-reset" *ngIf="hasActiveFilters" (click)="clearFilters()">
+            Restablecer
+          </button>
+          <button type="button" class="sidebar-close" (click)="toggleSidebar()" aria-label="Cerrar filtros">
+            <mat-icon class="gm-icon-sm">close</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="kw-search">
+        <mat-icon class="gm-icon-sm kw-icon">search</mat-icon>
+        <input
+          type="text"
+          class="kw-input"
+          placeholder="Palabras clave"
+          [ngModel]="search"
+          (ngModelChange)="onSearchInput($event)"
+          aria-label="Buscar por palabras clave">
+      </div>
+
+      <div class="filter-section" [class.open]="sectionsOpen.price">
+        <button type="button" class="section-header" (click)="toggleSection('price')" [attr.aria-expanded]="sectionsOpen.price">
+          <span class="section-title">Precio</span>
+          <span class="section-badge" *ngIf="selectedPrice">1</span>
+          <mat-icon class="gm-icon-sm section-chevron">expand_more</mat-icon>
         </button>
-      </div>
-
-      <div class="filter-group">
-        <label class="filter-label">Precio</label>
-        <div class="checkbox-list">
-          <button
-            *ngFor="let opt of [{v:'',l:'Todos'},{v:'free',l:'Gratis'},{v:'paid',l:'De pago'}]"
-            class="check-item"
-            [class.active]="selectedPrice === opt.v || (opt.v === '' && selectedPrice === '')"
-            (click)="selectPrice(opt.v)">
-            <span class="check-box" [class.checked]="selectedPrice === opt.v || (opt.v === '' && selectedPrice === '')">
-              <mat-icon class="gm-icon-sm">check</mat-icon>
-            </span>
-            {{ opt.l }}
-          </button>
+        <div class="section-body" *ngIf="sectionsOpen.price">
+          <div class="checkbox-list">
+            <button
+              *ngFor="let opt of [{v:'',l:'Todos'},{v:'free',l:'Gratis'},{v:'paid',l:'De pago'}]"
+              class="check-item"
+              [class.active]="selectedPrice === opt.v || (opt.v === '' && selectedPrice === '')"
+              (click)="selectPrice(opt.v)">
+              <span class="check-box" [class.checked]="selectedPrice === opt.v || (opt.v === '' && selectedPrice === '')">
+                <mat-icon class="gm-icon-sm">check</mat-icon>
+              </span>
+              {{ opt.l }}
+            </button>
+          </div>
         </div>
       </div>
 
-      <div class="filter-group" *ngIf="allGenres.length > 0">
-        <label class="filter-label">Género</label>
-        <div class="checkbox-list scrollable">
-          <button
-            *ngFor="let g of allGenres"
-            class="check-item"
-            [class.active]="selectedGenre === g"
-            (click)="selectGenre(g)">
-            <span class="check-box" [class.checked]="selectedGenre === g">
-              <mat-icon class="gm-icon-sm">check</mat-icon>
-            </span>
-            {{ g }}
-          </button>
+      <div class="filter-section" [class.open]="sectionsOpen.genre" *ngIf="allGenres.length > 0">
+        <button type="button" class="section-header" (click)="toggleSection('genre')" [attr.aria-expanded]="sectionsOpen.genre">
+          <span class="section-title">Género</span>
+          <span class="section-badge" *ngIf="selectedGenre">1</span>
+          <mat-icon class="gm-icon-sm section-chevron">expand_more</mat-icon>
+        </button>
+        <div class="section-body" *ngIf="sectionsOpen.genre">
+          <div class="checkbox-list scrollable">
+            <button
+              *ngFor="let g of allGenres"
+              class="check-item"
+              [class.active]="selectedGenre === g"
+              (click)="selectGenre(g)">
+              <span class="check-box" [class.checked]="selectedGenre === g">
+                <mat-icon class="gm-icon-sm">check</mat-icon>
+              </span>
+              {{ g }}
+            </button>
+          </div>
         </div>
       </div>
 
-      <div class="filter-group" *ngIf="allPlatforms.length > 0">
-        <label class="filter-label">Plataforma</label>
-        <div class="checkbox-list scrollable">
-          <button
-            *ngFor="let p of allPlatforms"
-            class="check-item"
-            [class.active]="selectedPlatform === p"
-            (click)="selectPlatform(p)">
-            <span class="check-box" [class.checked]="selectedPlatform === p">
-              <mat-icon class="gm-icon-sm">check</mat-icon>
-            </span>
-            {{ p }}
-          </button>
+      <div class="filter-section" [class.open]="sectionsOpen.platform" *ngIf="allPlatforms.length > 0">
+        <button type="button" class="section-header" (click)="toggleSection('platform')" [attr.aria-expanded]="sectionsOpen.platform">
+          <span class="section-title">Plataforma</span>
+          <span class="section-badge" *ngIf="selectedPlatform">1</span>
+          <mat-icon class="gm-icon-sm section-chevron">expand_more</mat-icon>
+        </button>
+        <div class="section-body" *ngIf="sectionsOpen.platform">
+          <div class="checkbox-list scrollable">
+            <button
+              *ngFor="let p of allPlatforms"
+              class="check-item"
+              [class.active]="selectedPlatform === p"
+              (click)="selectPlatform(p)">
+              <span class="check-box" [class.checked]="selectedPlatform === p">
+                <mat-icon class="gm-icon-sm">check</mat-icon>
+              </span>
+              {{ p }}
+            </button>
+          </div>
         </div>
       </div>
 
-      <button *ngIf="hasActiveFilters" class="btn-clear" (click)="clearFilters()">
-        Limpiar filtros
-      </button>
+      <div class="filter-section" [class.open]="sectionsOpen.order">
+        <button type="button" class="section-header" (click)="toggleSection('order')" [attr.aria-expanded]="sectionsOpen.order">
+          <span class="section-title">Ordenar por</span>
+          <mat-icon class="gm-icon-sm section-chevron">expand_more</mat-icon>
+        </button>
+        <div class="section-body" *ngIf="sectionsOpen.order">
+          <div class="checkbox-list">
+            <button
+              *ngFor="let o of orderOptions"
+              class="check-item"
+              [class.active]="orderBy === o.value"
+              (click)="selectOrder(o.value)">
+              <span class="check-box round" [class.checked]="orderBy === o.value">
+                <mat-icon class="gm-icon-sm">check</mat-icon>
+              </span>
+              {{ o.label }}
+            </button>
+          </div>
+        </div>
+      </div>
     </aside>
   </div>
 

@@ -209,22 +209,38 @@ body {
   overflow-x: clip;
 }
 
+// Por debajo de ~1600px el clúster derecho (con email + etiquetas) aprieta a los
+// tabs: colapsamos a solo ícono los ítems menos críticos (Acerca de, Regalos),
+// el nombre de país y el email del avatar, priorizando que los 6 tabs de tienda
+// queden siempre visibles. Por encima de 1600px hay sitio de sobra.
+@media (max-width: 1600px) {
+  .navbar.store-mode {
+    .navbar-auth .cluster-label { display: none; }
+    .navbar-auth .region-label { display: none; }
+    .navbar-auth .about-trigger .chevron-icon { display: none; }
+    // Con el clúster tan cargado, el email infla la barra: en store dejamos solo
+    // el avatar (el nombre sigue visible en el propio menú de usuario).
+    .navbar-auth .user-name { display: none; }
+    .navbar-auth .wallet-link { padding-left: 0.4rem; padding-right: 0.4rem; }
+  }
+}
+
 .navbar-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 2rem;
-  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  gap: 0.75rem;
 }
 
 .steam-tabs {
   display: flex;
-  gap: 0.35rem;
-  flex: 1;
-  justify-content: center;
+  gap: 0.2rem;
+  flex: 1 1 auto;
+  justify-content: flex-start;
   align-items: center;
   min-width: 0;
-  overflow-x: clip;
+  flex-wrap: nowrap;
 
   .dashboard-back-link {
     color: var(--steam-accent);
@@ -232,11 +248,12 @@ body {
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.02em;
-    padding: 0.45rem 0.85rem;
+    padding: 0.45rem 0.7rem;
     border: 1px solid rgba(99, 102, 241, 0.35);
     border-radius: 4px;
-    margin-right: 0.75rem;
+    margin-right: 0.5rem;
     white-space: nowrap;
+    flex-shrink: 0;
     transition: background 0.15s, color 0.15s;
     display: inline-flex;
     align-items: center;
@@ -253,9 +270,11 @@ body {
     text-decoration: none;
     font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
-    padding: 0.45rem 1rem;
+    letter-spacing: 0.03em;
+    padding: 0.45rem 0.6rem;
     border-radius: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
     transition: color 0.15s, background 0.15s;
 
     &:hover { color: var(--steam-text-primary); background: var(--surface-hover); }
@@ -303,9 +322,10 @@ body {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.35rem;
   min-width: 0;
-  flex-shrink: 1;
+  flex: 0 1 auto;
+  flex-shrink: 0;
 
   .steam-cart, .wallet-link, .gifts-link {
     color: var(--steam-text-secondary) !important;
@@ -585,6 +605,7 @@ body {
 
 // ── Acerca de / Idioma (utilidades del navbar) ─────────────────────────────
 .about-menu, .lang-menu, .mega-menu { position: relative; }
+.steam-tabs .mega-menu { flex-shrink: 0; }
 
 .about-trigger, .lang-trigger {
   display: inline-flex;
@@ -673,17 +694,18 @@ body {
 .mega-menu-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   background: transparent;
   border: none;
   color: var(--steam-text-muted);
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 0.45rem 0.85rem;
+  letter-spacing: 0.03em;
+  padding: 0.45rem 0.6rem;
   border-radius: 2px;
   cursor: pointer;
   white-space: nowrap;
+  flex-shrink: 0;
   transition: color 0.15s, background 0.15s;
 
   &:hover, &[aria-expanded="true"] {
@@ -777,6 +799,7 @@ body {
 .navbar-brand {
   font-size: 1.05rem;
   font-weight: 700;
+  flex-shrink: 0;
   // Ya no está fijo: desde la Fase 3, .navbar (modo admin) también lee los
   // tokens de tema (ver arriba), así que el texto debe seguirlos. El modo
   // .store-mode tiene su propio override más abajo con --steam-text-secondary.

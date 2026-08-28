@@ -36,7 +36,7 @@
   bottom: 0;
   width: 16px;
   z-index: 2;
-  background: linear-gradient(90deg, rgba(10, 10, 20, 0.95), rgba(10, 10, 20, 0.35));
+  background: linear-gradient(90deg, var(--steam-bg-tertiary), transparent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -55,7 +55,7 @@
   }
 
   &:hover {
-    background: linear-gradient(90deg, var(--auth-bg-primary), color-mix(in srgb, var(--auth-border-color) 60%, transparent));
+    background: linear-gradient(90deg, var(--steam-bg-tertiary), color-mix(in srgb, var(--steam-border-color) 60%, transparent));
     .edge-hint { opacity: 1; }
   }
 
@@ -77,8 +77,8 @@
   bottom: 0;
   width: 270px;
   z-index: 1;
-  background: var(--auth-bg-primary);
-  border-right: 1px solid var(--auth-border-color);
+  background: var(--steam-bg-secondary);
+  border-right: 1px solid var(--steam-border-color);
   padding: 16px 18px 28px;
   overflow-y: auto;
   box-shadow: 8px 0 28px rgba(0, 0, 0, 0.45);
@@ -108,15 +108,46 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 18px;
+  gap: 8px;
+  margin-bottom: 16px;
 }
 
 .sidebar-title {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--steam-text-primary);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+
+  .filter-count {
+    color: var(--accent);
+    font-weight: 700;
+  }
+}
+
+.sidebar-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sidebar-reset {
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--steam-text-secondary);
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 5px;
+  transition: color 0.15s, background 0.15s;
+
+  &:hover {
+    color: var(--accent-secondary);
+    background: rgba(99, 102, 241, 0.12);
+  }
 }
 
 .sidebar-close {
@@ -124,14 +155,104 @@
   align-items: center;
   justify-content: center;
   background: transparent;
-  border: 1px solid var(--steam-bg-secondary);
-  color: var(--auth-text-secondary);
+  border: 1px solid var(--steam-border-color);
+  color: var(--steam-text-secondary);
   border-radius: 6px;
   width: 32px;
   height: 32px;
   cursor: pointer;
+  flex-shrink: 0;
 
   &:hover { color: var(--steam-text-primary); border-color: var(--steam-accent); }
+}
+
+// ── Buscador "Palabras clave" ─────────────────────────────────────────────────
+
+.kw-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--steam-bg-tertiary);
+  border: 1px solid var(--steam-border-color);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 18px;
+  transition: border-color 0.2s;
+
+  &:focus-within { border-color: var(--accent); }
+
+  .kw-icon { color: var(--brand-data); flex-shrink: 0; }
+
+  .kw-input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--steam-text-primary);
+    font-size: 0.9rem;
+
+    &::placeholder { color: var(--steam-text-muted); }
+  }
+}
+
+// ── Secciones en acordeón ─────────────────────────────────────────────────────
+
+.filter-section {
+  border-bottom: 1px solid var(--steam-border-color);
+
+  &:last-child { border-bottom: none; }
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 14px 2px;
+  color: var(--steam-text-primary);
+  text-align: left;
+
+  .section-title {
+    flex: 1;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .section-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: var(--accent);
+    color: var(--text-on-accent);
+    font-size: 0.68rem;
+    font-weight: 800;
+  }
+
+  .section-chevron {
+    color: var(--steam-text-muted);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  &:hover .section-title { color: var(--accent); }
+}
+
+.filter-section.open .section-header .section-chevron {
+  transform: rotate(180deg);
+}
+
+.section-body {
+  padding: 0 2px 14px;
 }
 
 // ── Toggle (siempre visible: desktop + móvil) ──────────────────────────────────
@@ -144,23 +265,25 @@
   z-index: 46;
   align-items: center;
   gap: 8px;
-  background: var(--auth-accent);
-  color: var(--steam-text-primary);
+  background: var(--accent);
+  color: var(--text-on-accent);
   border: none;
   border-radius: 999px;
   padding: 12px 16px;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(233, 69, 96, 0.4);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+
+  &:hover { background: var(--accent-secondary); }
 }
 
 .toggle-badge {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--steam-accent);
-  box-shadow: 0 0 0 2px var(--auth-accent);
+  background: var(--brand-data);
+  box-shadow: 0 0 0 2px var(--accent);
 }
 
 .sidebar-backdrop {
@@ -207,24 +330,26 @@
 
 .check-item {
   display: flex; align-items: center; gap: 9px;
-  background: none; border: none; color: var(--auth-text-secondary);
-  font-size: 0.82rem; cursor: pointer; padding: 5px 6px;
+  background: none; border: none; color: var(--steam-text-secondary);
+  font-size: 0.82rem; cursor: pointer; padding: 6px 6px;
   border-radius: 4px; text-align: left; width: 100%;
   transition: color 0.15s, background 0.15s;
 
-  &:hover { color: var(--auth-text-primary); background: rgba(233,69,96,0.08); }
-  &.active { color: var(--auth-text-primary); }
+  &:hover { color: var(--steam-text-primary); background: rgba(99, 102, 241, 0.1); }
+  &.active { color: var(--steam-text-primary); }
 }
 
 .check-box {
-  width: 16px; height: 16px; border: 1.5px solid var(--auth-border-color);
+  width: 16px; height: 16px; border: 1.5px solid var(--steam-border-color);
   border-radius: 3px; display: flex; align-items: center;
   justify-content: center; font-size: 0.6rem; flex-shrink: 0;
   color: transparent; background: transparent;
   transition: border-color 0.15s, background 0.15s;
 
+  &.round { border-radius: 50%; }
+
   &.checked {
-    background: var(--auth-accent); border-color: var(--auth-accent); color: var(--auth-text-primary);
+    background: var(--accent); border-color: var(--accent); color: var(--text-on-accent);
   }
 }
 

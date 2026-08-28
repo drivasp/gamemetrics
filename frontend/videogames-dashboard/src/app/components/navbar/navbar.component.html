@@ -122,7 +122,8 @@
           class="about-trigger"
           (click)="toggleAbout($event)"
           [attr.aria-expanded]="aboutOpen">
-          {{ 'NAVBAR.ABOUT_TRIGGER' | translate }}
+          <mat-icon class="gm-icon-sm about-icon">info</mat-icon>
+          <span class="cluster-label">{{ 'NAVBAR.ABOUT_TRIGGER' | translate }}</span>
           <mat-icon class="gm-icon-sm chevron-icon" [class.open]="aboutOpen">expand_more</mat-icon>
         </button>
         <div class="about-dropdown" *ngIf="aboutOpen" (click)="$event.stopPropagation()">
@@ -241,7 +242,8 @@
 
       <a *ngIf="user && isStoreArea" routerLink="/my-gifts" routerLinkActive="active" class="gifts-link"
          [class.has-pending]="giftPending > 0">
-        {{ 'NAVBAR.GIFTS' | translate }}
+        <mat-icon class="gm-icon-sm">card_giftcard</mat-icon>
+        <span class="cluster-label">{{ 'NAVBAR.GIFTS' | translate }}</span>
         <span class="gift-badge" *ngIf="giftPending > 0">{{ giftPending }}</span>
       </a>
 
