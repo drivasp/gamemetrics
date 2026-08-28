@@ -24,12 +24,12 @@ html {
   --warning: #f59e0b;
   --text-on-accent: #ffffff;
 
-  // Steam / precios — acentos fijos de marca
-  --steam-sale-green: #4c6b22;
-  --steam-cta-green: #75b022;
-  --steam-cta-blue: #06bfff;
-  --steam-cta-blue-dark: #2d73ff;
-  --steam-orange-badge: #c45500;
+  // Tienda / commerce — acentos fijos de marca GameMetrics
+  --steam-sale-green: #0e9f6e;
+  --steam-cta-green: #10b981;
+  --steam-cta-blue: #06b6d4;
+  --steam-cta-blue-dark: #4f46e5;
+  --steam-orange-badge: #f59e0b;
   --price-free: #00d4aa;
   --discord-brand: #5865f2;
 
@@ -102,28 +102,27 @@ html.theme-light {
 }
 
 // ── Familia "Steam" — tienda, carrito, checkout, biblioteca, wallet, gifts,
-// social (amigos/familia), partner, soporte, logros. Acentos de marca fijos
-// (azul/verde Steam), fondos/texto por tema con la misma convención que la
-// familia base de arriba.
+// social (amigos/familia), partner, soporte, logros. Tokens legacy --steam-*;
+// valores alineados a la marca GameMetrics (índigo/cian/navy).
 :root {
-  --steam-accent: #66c0f4;
-  --steam-price: #beee11;
-  --steam-negative: #ff6b6b;
+  --steam-accent: #6366f1;
+  --steam-price: #10b981;
+  --steam-negative: #ef4444;
 }
 
 html.theme-dark {
-  --steam-bg-primary: #171a21;
-  --steam-bg-secondary: #1b2838;
-  --steam-bg-tertiary: #2a475e;
-  --steam-border-color: #2a475e;
+  --steam-bg-primary: #0f0f1a;
+  --steam-bg-secondary: #1a1a2e;
+  --steam-bg-tertiary: #22223a;
+  --steam-border-color: #2a2a3e;
   --steam-text-primary: #ffffff;
   --steam-text-secondary: #c7d5e0;
   --steam-text-muted: #8f98a0;
-  --steam-dropdown-bg: #1b2838;
-  --steam-dropdown-border: #3d4450;
-  --steam-mega-bg: linear-gradient(160deg, #1b1b3a 0%, #12121f 60%);
-  --steam-mega-border: #2f2f57;
-  --steam-epic-dropdown-bg: #1c1c22;
+  --steam-dropdown-bg: #1a1a2e;
+  --steam-dropdown-border: #2a2a3e;
+  --steam-mega-bg: linear-gradient(160deg, #1a1a2e 0%, #0f0f1a 60%);
+  --steam-mega-border: #2a2a3e;
+  --steam-epic-dropdown-bg: #1a1a2e;
 }
 
 html.theme-light {
@@ -193,6 +192,8 @@ body {
   &.store-mode {
     background: linear-gradient(90deg, var(--steam-bg-primary) 0%, var(--steam-bg-secondary) 50%, var(--steam-bg-primary) 100%);
     border-bottom-color: var(--steam-border-color);
+    max-width: 100%;
+    overflow-x: clip;
 
     .navbar-brand { color: var(--steam-text-secondary); }
     .brand-accent {
@@ -201,6 +202,11 @@ body {
       -webkit-text-fill-color: transparent;
     }
   }
+}
+
+.navbar.store-mode .navbar-top {
+  min-width: 0;
+  overflow-x: clip;
 }
 
 .navbar-top {
@@ -217,6 +223,8 @@ body {
   flex: 1;
   justify-content: center;
   align-items: center;
+  min-width: 0;
+  overflow-x: clip;
 
   .dashboard-back-link {
     color: var(--steam-accent);
@@ -225,7 +233,7 @@ body {
     font-weight: 700;
     letter-spacing: 0.02em;
     padding: 0.45rem 0.85rem;
-    border: 1px solid rgba(102, 192, 244, 0.35);
+    border: 1px solid rgba(99, 102, 241, 0.35);
     border-radius: 4px;
     margin-right: 0.75rem;
     white-space: nowrap;
@@ -236,7 +244,7 @@ body {
 
     &:hover {
       color: var(--steam-text-primary);
-      background: rgba(102, 192, 244, 0.15);
+      background: rgba(99, 102, 241, 0.15);
     }
   }
 
@@ -251,7 +259,7 @@ body {
     transition: color 0.15s, background 0.15s;
 
     &:hover { color: var(--steam-text-primary); background: var(--surface-hover); }
-    &.active { color: var(--steam-text-primary); background: rgba(103,193,245,0.15); }
+    &.active { color: var(--steam-text-primary); background: rgba(99, 102, 241, 0.15); }
   }
 }
 
@@ -287,7 +295,7 @@ body {
   &:hover {
     color: var(--steam-accent);
     border-color: var(--steam-accent);
-    background: rgba(102, 192, 244, 0.1);
+    background: rgba(99, 102, 241, 0.1);
   }
 }
 
@@ -296,6 +304,8 @@ body {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  min-width: 0;
+  flex-shrink: 1;
 
   .steam-cart, .wallet-link, .gifts-link {
     color: var(--steam-text-secondary) !important;
@@ -455,12 +465,12 @@ body {
     transition: background 0.12s;
 
     &:hover {
-      background: rgba(103, 193, 245, 0.2);
+      background: rgba(99, 102, 241, 0.2);
       color: var(--steam-text-primary);
     }
 
     &.active {
-      background: rgba(103, 193, 245, 0.12);
+      background: rgba(99, 102, 241, 0.12);
       color: var(--steam-text-primary);
     }
 
@@ -626,7 +636,7 @@ body {
   font-size: 0.85rem;
   transition: background 0.12s, color 0.12s;
 
-  &:hover { background: rgba(103, 193, 245, 0.2); color: var(--steam-text-primary); }
+  &:hover { background: rgba(99, 102, 241, 0.2); color: var(--steam-text-primary); }
 }
 
 .lang-option {
@@ -644,7 +654,7 @@ body {
   cursor: pointer;
   transition: background 0.12s, color 0.12s;
 
-  &:hover { background: rgba(103, 193, 245, 0.2); color: var(--steam-text-primary); }
+  &:hover { background: rgba(99, 102, 241, 0.2); color: var(--steam-text-primary); }
 
   &.active {
     color: var(--steam-accent);
