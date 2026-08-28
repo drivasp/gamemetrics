@@ -22,6 +22,16 @@ html {
   --positive: #10b981;
   --negative: #ef4444;
   --warning: #f59e0b;
+  --text-on-accent: #ffffff;
+
+  // Steam / precios — acentos fijos de marca
+  --steam-sale-green: #4c6b22;
+  --steam-cta-green: #75b022;
+  --steam-cta-blue: #06bfff;
+  --steam-cta-blue-dark: #2d73ff;
+  --steam-orange-badge: #c45500;
+  --price-free: #00d4aa;
+  --discord-brand: #5865f2;
 
   // Fallback dark (igual a .theme-dark) para el instante antes de que
   // ThemeService aplique la clase real en <html>. Default oscuro.
@@ -32,6 +42,9 @@ html {
   --text-primary: #e0e0e0;
   --text-secondary: #aaa;
   --text-muted: #888;
+  --surface-hover: rgba(255, 255, 255, 0.06);
+  --overlay-backdrop: rgba(0, 0, 0, 0.45);
+  --shadow-color: rgba(0, 0, 0, 0.5);
 }
 
 html.theme-dark {
@@ -42,6 +55,23 @@ html.theme-dark {
   --text-primary: #e0e0e0;
   --text-secondary: #aaa;
   --text-muted: #888;
+  --surface-hover: rgba(255, 255, 255, 0.06);
+  --overlay-backdrop: rgba(0, 0, 0, 0.45);
+  --shadow-color: rgba(0, 0, 0, 0.5);
+  --status-running-bg: #0f1a2e;
+  --status-running-border: #2563eb;
+  --status-running-text: #60a5fa;
+  --status-ok-bg: #0a1a0f;
+  --status-ok-border: #16a34a;
+  --status-ok-text: #4ade80;
+  --status-error-bg: #1a0a0a;
+  --status-error-border: #dc2626;
+  --status-error-text: #f87171;
+  --status-running-badge-bg: #1e3a5f;
+  --status-ok-badge-bg: #14532d;
+  --status-error-badge-bg: #450a0a;
+  --log-muted: #5a5a7a;
+  --log-running: #93c5fd;
 }
 
 html.theme-light {
@@ -52,6 +82,23 @@ html.theme-light {
   --text-primary: #1a1a2e;
   --text-secondary: #555;
   --text-muted: #777;
+  --surface-hover: rgba(26, 26, 46, 0.06);
+  --overlay-backdrop: rgba(15, 15, 26, 0.35);
+  --shadow-color: rgba(15, 15, 26, 0.12);
+  --status-running-bg: #eff6ff;
+  --status-running-border: #3b82f6;
+  --status-running-text: #1d4ed8;
+  --status-ok-bg: #f0fdf4;
+  --status-ok-border: #16a34a;
+  --status-ok-text: #15803d;
+  --status-error-bg: #fef2f2;
+  --status-error-border: #dc2626;
+  --status-error-text: #b91c1c;
+  --status-running-badge-bg: #dbeafe;
+  --status-ok-badge-bg: #dcfce7;
+  --status-error-badge-bg: #fee2e2;
+  --log-muted: #6b7280;
+  --log-running: #2563eb;
 }
 
 // ── Familia "Steam" — tienda, carrito, checkout, biblioteca, wallet, gifts,
@@ -72,6 +119,11 @@ html.theme-dark {
   --steam-text-primary: #ffffff;
   --steam-text-secondary: #c7d5e0;
   --steam-text-muted: #8f98a0;
+  --steam-dropdown-bg: #1b2838;
+  --steam-dropdown-border: #3d4450;
+  --steam-mega-bg: linear-gradient(160deg, #1b1b3a 0%, #12121f 60%);
+  --steam-mega-border: #2f2f57;
+  --steam-epic-dropdown-bg: #1c1c22;
 }
 
 html.theme-light {
@@ -82,6 +134,11 @@ html.theme-light {
   --steam-text-primary: #16202b;
   --steam-text-secondary: #3d4f5f;
   --steam-text-muted: #6b7684;
+  --steam-dropdown-bg: #ffffff;
+  --steam-dropdown-border: #d7dee7;
+  --steam-mega-bg: linear-gradient(160deg, #ffffff 0%, #eef0f7 60%);
+  --steam-mega-border: #dde1ea;
+  --steam-epic-dropdown-bg: #ffffff;
 }
 
 // ── Familia "Auth/Carmesí" — modal de login/registro, perfil, catálogo de
@@ -117,18 +174,13 @@ html.theme-light {
   box-sizing: border-box;
 }
 
-// Fijo (NO usa los tokens de tema): el resto de la app (Dashboard, Empresa,
-// Dimensiones, Tienda...) está diseñado a mano para un fondo oscuro fijo y
-// no fue rediseñado en este piloto. Si body leyera --bg-primary, cambiaría
-// de blanco/oscuro con el toggle y esas páginas quedarían con su propio
-// texto/tarjetas oscuros ilegibles sobre un fondo claro que no esperan.
-// Los componentes de reportes SÍ leen var(--bg-primary) directamente en su
-// propio contenedor raíz (.reports-page / .viewer-page) y por eso sí cambian.
+// Fondo base de toda la app: responde al toggle de tema.
 body {
-  background: #0f0f1a;
-  color: #e0e0e0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   min-height: 100vh;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .navbar {
@@ -140,11 +192,11 @@ body {
 
   &.store-mode {
     background: linear-gradient(90deg, var(--steam-bg-primary) 0%, var(--steam-bg-secondary) 50%, var(--steam-bg-primary) 100%);
-    border-bottom-color: #000;
+    border-bottom-color: var(--steam-border-color);
 
     .navbar-brand { color: var(--steam-text-secondary); }
     .brand-accent {
-      background: linear-gradient(90deg, #66c0f4, #1a9fff);
+      background: linear-gradient(90deg, var(--steam-accent), var(--steam-cta-blue));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -198,7 +250,7 @@ body {
     border-radius: 2px;
     transition: color 0.15s, background 0.15s;
 
-    &:hover { color: var(--steam-text-primary); background: rgba(255,255,255,0.06); }
+    &:hover { color: var(--steam-text-primary); background: var(--surface-hover); }
     &.active { color: var(--steam-text-primary); background: rgba(103,193,245,0.15); }
   }
 }
@@ -257,7 +309,7 @@ body {
     align-items: center;
     gap: 4px;
 
-    &:hover { background: rgba(255,255,255,0.08); }
+    &:hover { background: var(--surface-hover); }
     &.active { color: var(--steam-accent) !important; }
   }
 
@@ -287,7 +339,7 @@ body {
     transition: background 0.15s, color 0.15s;
 
     &:hover, &[aria-expanded="true"] {
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--surface-hover);
       color: var(--steam-text-primary);
     }
 
@@ -332,7 +384,7 @@ body {
     border: 1px solid var(--steam-border-color);
     border-radius: 3px;
     z-index: 320;
-    box-shadow: 0 0 12px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 0 12px var(--shadow-color);
     padding: 4px 0 6px;
 
     header {
@@ -403,7 +455,7 @@ body {
     transition: background 0.12s;
 
     &:hover {
-      background: #67c1f533;
+      background: rgba(103, 193, 245, 0.2);
       color: var(--steam-text-primary);
     }
 
@@ -449,8 +501,8 @@ body {
 
     .gift-badge {
       display: inline-block;
-      background: #c45500;
-      color: #fff;
+      background: var(--steam-orange-badge);
+      color: var(--text-on-accent);
       font-size: 0.68rem;
       font-weight: 800;
       min-width: 16px;
@@ -464,7 +516,7 @@ body {
   }
 
   .steam-cart .cart-badge {
-    background: #4c6b22;
+    background: var(--steam-sale-green);
     color: var(--steam-price);
     font-size: 0.7rem;
     padding: 1px 6px;
@@ -486,7 +538,7 @@ body {
 
   .notif-badge {
     position: absolute; top: 0; right: 0;
-    background: #c45500; color: #fff; font-size: 0.62rem; font-weight: 800;
+    background: var(--steam-orange-badge); color: var(--text-on-accent); font-size: 0.62rem; font-weight: 800;
     min-width: 14px; padding: 0 4px; border-radius: 10px;
   }
 
@@ -495,7 +547,7 @@ body {
     width: min(340px, 90vw);
     background: var(--steam-bg-secondary); border: 1px solid var(--steam-border-color);
     border-radius: 8px; z-index: 300;
-    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+    box-shadow: 0 12px 32px var(--shadow-color);
     overflow: hidden;
 
     header {
@@ -513,7 +565,7 @@ body {
     &.unread { background: rgba(102,192,244,0.08); }
     h4 { margin: 0 0 3px; color: var(--steam-text-primary); font-size: 0.82rem; }
     p { margin: 0; color: var(--steam-text-muted); font-size: 0.75rem; line-height: 1.35; }
-    &:hover { background: #0f3460; }
+    &:hover { background: var(--auth-border-color); }
   }
 
   .notif-dropdown .empty {
@@ -530,7 +582,7 @@ body {
   gap: 4px;
   background: transparent;
   border: none;
-  color: #c7d5e0;
+  color: var(--steam-text-secondary);
   font-size: 0.82rem;
   font-weight: 500;
   padding: 0.35rem 0.55rem;
@@ -539,8 +591,8 @@ body {
   transition: background 0.15s, color 0.15s;
 
   &:hover, &[aria-expanded="true"] {
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
+    background: var(--surface-hover);
+    color: var(--steam-text-primary);
   }
 }
 
@@ -550,12 +602,12 @@ body {
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  background: #1b2838;
-  border: 1px solid #3d4450;
+  background: var(--steam-dropdown-bg);
+  border: 1px solid var(--steam-dropdown-border);
   border-radius: 6px;
   min-width: 170px;
   z-index: 320;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 8px 24px var(--shadow-color);
   overflow: hidden;
   padding: 4px 0;
   animation: dropdown-in 0.15s ease;
@@ -569,12 +621,12 @@ body {
 .about-dropdown a {
   display: block;
   padding: 9px 14px;
-  color: #c7d5e0;
+  color: var(--steam-text-secondary);
   text-decoration: none;
   font-size: 0.85rem;
   transition: background 0.12s, color 0.12s;
 
-  &:hover { background: #67c1f533; color: #fff; }
+  &:hover { background: rgba(103, 193, 245, 0.2); color: var(--steam-text-primary); }
 }
 
 .lang-option {
@@ -585,22 +637,22 @@ body {
   width: 100%;
   background: none;
   border: none;
-  color: #c7d5e0;
+  color: var(--steam-text-secondary);
   padding: 9px 14px;
   font-size: 0.85rem;
   text-align: left;
   cursor: pointer;
   transition: background 0.12s, color 0.12s;
 
-  &:hover { background: #67c1f533; color: #fff; }
+  &:hover { background: rgba(103, 193, 245, 0.2); color: var(--steam-text-primary); }
 
   &.active {
-    color: #66c0f4;
+    color: var(--steam-accent);
     font-weight: 600;
   }
 
   mat-icon {
-    color: #66c0f4;
+    color: var(--steam-accent);
     font-size: 16px !important;
     width: 16px !important;
     height: 16px !important;
@@ -614,7 +666,7 @@ body {
   gap: 6px;
   background: transparent;
   border: none;
-  color: #8f98a0;
+  color: var(--steam-text-muted);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -625,8 +677,8 @@ body {
   transition: color 0.15s, background 0.15s;
 
   &:hover, &[aria-expanded="true"] {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.06);
+    color: var(--steam-text-primary);
+    background: var(--surface-hover);
   }
 }
 
@@ -635,10 +687,10 @@ body {
   top: calc(100% + 10px);
   left: 0;
   width: min(720px, 90vw);
-  background: linear-gradient(160deg, #1b1b3a 0%, #12121f 60%);
-  border: 1px solid #2f2f57;
+  background: var(--steam-mega-bg);
+  border: 1px solid var(--steam-mega-border);
   border-radius: 10px;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 24px 48px var(--shadow-color);
   z-index: 340;
   padding: 24px;
   display: grid;
@@ -654,7 +706,7 @@ body {
   min-width: 0;
 
   h4 {
-    color: #8f98a0;
+    color: var(--steam-text-muted);
     font-size: 0.7rem;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -666,7 +718,7 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #c7d5e0;
+    color: var(--steam-text-secondary);
     text-decoration: none;
     font-size: 0.86rem;
     font-weight: 500;
@@ -674,11 +726,11 @@ body {
     border-radius: 6px;
     transition: background 0.15s, color 0.15s;
 
-    mat-icon { color: #6366f1; flex-shrink: 0; }
+    mat-icon { color: var(--accent); flex-shrink: 0; }
 
     &:hover {
       background: rgba(99, 102, 241, 0.14);
-      color: #fff;
+      color: var(--steam-text-primary);
     }
   }
 }
@@ -699,7 +751,7 @@ body {
   }
 
   .mega-col {
-    border-bottom: 1px solid #2a2a3e;
+    border-bottom: 1px solid var(--border-color);
     padding-bottom: 10px;
     margin-bottom: 6px;
 
@@ -726,7 +778,7 @@ body {
   &:hover { opacity: 0.9; }
 
   span.brand-accent {
-    background: linear-gradient(90deg, #6366f1, #a78bfa);
+    background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -753,14 +805,14 @@ body {
     }
 
     &.store-link {
-      color: #0078f2;
+      color: var(--steam-cta-blue-dark);
       font-weight: 600;
 
-      &:hover { background: var(--bg-tertiary); color: #66b3ff; }
+      &:hover { background: var(--bg-tertiary); color: var(--steam-accent); }
 
       &.active {
         background: var(--bg-tertiary);
-        color: #0078f2;
+        color: var(--steam-cta-blue-dark);
       }
     }
 
@@ -771,7 +823,7 @@ body {
       align-items: center;
       gap: 4px;
       .cart-badge {
-        background: #4c6b22;
+        background: var(--steam-sale-green);
         color: var(--steam-price);
         font-size: 0.7rem;
         padding: 1px 6px;
@@ -785,8 +837,8 @@ body {
 // ── Navbar auth area ──────────────────────────────────────────────────────────
 
 .btn-login {
-  background: linear-gradient(135deg, #e94560, #c73652);
-  border: none; border-radius: 6px; color: #fff;
+  background: linear-gradient(135deg, var(--auth-accent), var(--auth-accent));
+  border: none; border-radius: 6px; color: var(--text-on-accent);
   font-size: 0.85rem; font-weight: 700; padding: 7px 18px;
   cursor: pointer; transition: opacity 0.15s;
   &:hover { opacity: 0.88; }
@@ -840,7 +892,7 @@ body {
   justify-content: center;
   font-size: 0.82rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--text-on-accent);
   flex-shrink: 0;
 }
 
@@ -865,12 +917,12 @@ body {
   min-width: 300px;
   max-width: min(320px, 92vw);
   max-height: calc(100vh - 72px);
-  background: #1c1c22;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--steam-epic-dropdown-bg);
+  border: 1px solid var(--steam-border-color);
   border-radius: 10px;
   z-index: 250;
   overflow: hidden;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 16px 40px var(--shadow-color);
   display: flex;
   flex-direction: column;
 }
@@ -884,9 +936,9 @@ body {
 
 .epic-dropdown-footer {
   flex-shrink: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--steam-border-color);
   padding: 4px 0 8px;
-  background: #1c1c22;
+  background: var(--steam-epic-dropdown-bg);
 }
 
 .epic-section-label {
@@ -896,7 +948,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #8f98a0;
+  color: var(--steam-text-muted);
 }
 
 .epic-dropdown-item {
@@ -907,21 +959,21 @@ body {
   text-align: left;
   background: none;
   border: none;
-  color: #fff;
+  color: var(--steam-text-primary);
   text-decoration: none;
   padding: 11px 18px;
   cursor: pointer;
   transition: background 0.12s;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: var(--surface-hover);
   }
 
   > mat-icon:first-child {
     font-size: 1.25rem;
     width: 1.25rem;
     height: 1.25rem;
-    color: #a5b4fc;
+    color: var(--accent-secondary);
     flex-shrink: 0;
   }
 }
@@ -936,13 +988,13 @@ body {
   strong {
     font-size: 0.92rem;
     font-weight: 600;
-    color: #fff;
+    color: var(--steam-text-primary);
   }
 
   em {
     font-style: normal;
     font-size: 0.78rem;
-    color: #67e8f9;
+    color: var(--brand-data);
     font-weight: 500;
   }
 }
@@ -952,8 +1004,8 @@ body {
   height: 20px;
   padding: 0 6px;
   border-radius: 999px;
-  background: #6366f1;
-  color: #fff;
+  background: var(--accent);
+  color: var(--text-on-accent);
   font-size: 0.72rem;
   font-weight: 700;
   display: inline-flex;
@@ -965,19 +1017,19 @@ body {
   font-size: 0.95rem !important;
   width: 0.95rem !important;
   height: 0.95rem !important;
-  color: #8f98a0 !important;
+  color: var(--steam-text-muted) !important;
   flex-shrink: 0;
 }
 
 .epic-dropdown-divider {
   height: 1px;
   margin: 6px 0;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--steam-border-color);
 }
 
 .epic-signout {
   > mat-icon:first-child {
-    color: #f87171 !important;
+    color: var(--negative) !important;
   }
 }
 
@@ -985,11 +1037,11 @@ body {
   opacity: 0.72;
 
   > mat-icon:first-child {
-    color: #6b7280 !important;
+    color: var(--text-muted) !important;
   }
 
   .epic-item-text em {
-    color: #6b7280 !important;
+    color: var(--text-muted) !important;
   }
 
   &:hover {
@@ -1003,14 +1055,14 @@ body {
   gap: 6px;
   text-decoration: none;
 
-  .brand-icon { color: #e94560; }
+  .brand-icon { color: var(--auth-accent); }
 }
 
 .dropdown {
   position: absolute; top: calc(100% + 6px); right: 0;
   background: var(--bg-secondary); border: 1px solid var(--border-color);
   border-radius: 8px; min-width: 180px; z-index: 200;
-  overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  overflow: hidden; box-shadow: 0 8px 24px var(--shadow-color);
 }
 
 .dropdown-item {
@@ -1036,19 +1088,17 @@ body {
 
 .dropdown-divider { border: none; border-top: 1px solid var(--border-color); margin: 4px 0; }
 
-// Angular Material dark overrides -- fijos a propósito (no leen los tokens
-// de tema): Empresa/Dimensiones y otras pantallas siguen usando Material
-// sobre fondo oscuro fijo, fuera del alcance de este piloto.
+// Angular Material — lee tokens de tema para ambos modos.
 .mat-mdc-form-field {
-  --mdc-outlined-text-field-outline-color: #2a2a3e;
-  --mdc-outlined-text-field-focus-outline-color: #6366f1;
-  --mdc-outlined-text-field-label-text-color: #888;
-  --mdc-outlined-text-field-input-text-color: #e0e0e0;
+  --mdc-outlined-text-field-outline-color: var(--border-color);
+  --mdc-outlined-text-field-focus-outline-color: var(--accent);
+  --mdc-outlined-text-field-label-text-color: var(--text-muted);
+  --mdc-outlined-text-field-input-text-color: var(--text-primary);
 }
 
 .mat-mdc-paginator {
   background: transparent !important;
-  color: #aaa !important;
+  color: var(--text-secondary) !important;
 }
 
 .back, .btn-link.back-style {
